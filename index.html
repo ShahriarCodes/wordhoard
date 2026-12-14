@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wordhoard GRE vocab</title>
+<meta name="claude:search" content="A GRE vocabulary trainer built like a language-learning game. Walk a winding path of units and answer meaning, synonym, text completion, sentence equivalence, matching and spelling questions, then keep words fresh with spaced-repetition reviews. Courses include a core set of 120 words plus imported word groups. Tracks streaks, daily XP goals, hearts and per-word mastery, and syncs progress across devices for the signed-in owner. Similar to Duolingo-style drills for GRE verbal prep.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e8452c">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15121e);--ink:light-dark(#1d1a2b,#f3f0fa);--mute:light-dark(#6b6780,#a9a3be);--line:light-dark(#e6e3ee,#2f2a3e);--panel:light-dark(#f6f4fa,#1f1b2b);
+--red:#e8452c;--redd:#b8301b;--vi:light-dark(#5b3fd1,#8f78ff);--vid:light-dark(#40299f,#5b3fd1);--vibg:light-dark(#ece7ff,#2a2148);
+--ok:#1f9d57;--okd:#167a43;--okbg:light-dark(#dff5e8,#11301f);--okt:light-dark(#157240,#6fe3a3);
+--bad:#d93636;--badd:#a92222;--badbg:light-dark(#fde3e3,#3a1717);--badt:light-dark(#a92222,#ff9a9a);
+--sun:#ffc23d;--lock:light-dark(#dcd9e4,#3a3549);--lockd:light-dark(#bdb8ca,#29253a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--vi);outline-offset:2px}
+.btn{border:0;border-radius:16px;padding:12px 22px;min-height:50px;font-weight:700;background:var(--red);color:#fff;box-shadow:0 4px 0 var(--redd)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--redd)}
+.btn:disabled{background:var(--lock);color:var(--mute);box-shadow:0 4px 0 var(--lockd);cursor:default}
+.btn.gh{background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.vi{background:var(--vi);box-shadow:0 4px 0 var(--vid)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px max(16px,4vw)}
+#top h1{margin:0;font-size:24px;font-weight:800;color:var(--red);letter-spacing:-.5px;flex:1}
+.chip{display:flex;align-items:center;gap:6px;font-weight:800;font-size:16px}
+.chip svg{width:26px;height:26px}
+.fl .a{fill:var(--red)}.fl .b{fill:var(--sun)}.fl.off .a,.fl.off .b{fill:var(--lock)}
+#ring circle{fill:none;stroke-width:4}#ring .t{stroke:var(--line)}#ring .p{stroke:var(--sun);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dasharray .4s}
+.hrt{fill:var(--bad)}
+</style>
+<header id="top">
+  <h1>wordhoard</h1>
+  <div class="chip" title="Day streak"><svg class="fl" id="fl" viewBox="0 0 24 24"><path class="a" d="M12 1.5c1.2 4 6.5 6.2 6.5 12.5a6.5 6.5 0 0 1-13 0c0-3.2 2-5.3 3.2-6.4 0 2.1 1 3.2 2.1 3.2C10.8 6.6 9.8 4.6 12 1.5z"/><path class="b" d="M12 12c1 2 3.2 3 3.2 5.2a3.2 3.2 0 0 1-6.4 0c0-2.2 2.2-3.2 3.2-5.2z"/></svg><span id="hS">0</span></div>
+  <div class="chip" title="XP today toward your daily goal"><svg id="ring" viewBox="0 0 24 24"><circle class="t" cx="12" cy="12" r="9"/><circle class="p" cx="12" cy="12" r="9" stroke-dasharray="0 57"/></svg><span id="hX">0</span></div>
+  <div class="chip" title="Hearts"><svg viewBox="0 0 24 24"><path class="hrt" d="M12 21s-8.5-5.4-8.5-11.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.5 2.8C20.5 15.6 12 21 12 21z"/></svg><span id="hH">5</span></div>
+</header>
+
+<style>
+main{max-width:1060px;margin:0 auto;padding:12px max(16px,4vw) 120px}
+#home{display:grid;gap:36px}
+@media(min-width:920px){#home{grid-template-columns:minmax(0,1fr) 300px}}
+.ct{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:18px;scrollbar-width:thin}
+.ct button{flex:none;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);border-radius:14px;padding:8px 14px;min-height:50px;font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.ct button small{font-weight:500;color:var(--mute);font-size:13px}
+.ct button.on{border-color:var(--red);color:var(--red)}
+.ttl{margin:14px 0 0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:800}
+.sub{margin:8px 0 0;color:var(--mute)}
+.unit{margin-top:28px}
+.uh{background:var(--c);color:var(--ct);border-radius:20px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 5px 0 var(--cd)}
+.uh b{display:block;font-size:22px;font-weight:800;line-height:1.15}
+.uh span{font-size:14px;opacity:.92}
+.uh em{font-style:normal;font-weight:800;font-size:15px;background:rgb(0 0 0/.16);padding:4px 12px;border-radius:99px;flex:none}
+.nodes{display:flex;flex-direction:column;align-items:center;gap:26px;padding:44px 0 6px}
+.nd{position:relative;transform:translateX(var(--x));display:flex;flex-direction:column;align-items:center;gap:8px}
+.nd small{font-size:13px;color:var(--mute)}
+.node{width:78px;height:72px;border-radius:50%;border:0;background:var(--c);color:var(--ct);box-shadow:0 7px 0 var(--cd);display:grid;place-items:center}
+.node svg{width:34px;height:34px;fill:currentColor}
+.node.open:not(.cur){background:var(--bg);color:var(--c);border:4px solid var(--c)}
+.node.lock{background:var(--lock);box-shadow:0 7px 0 var(--lockd);color:var(--mute)}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 var(--cd)}
+.node.cur{outline:7px solid color-mix(in srgb,var(--c) 28%,transparent);outline-offset:6px}
+.bub{position:absolute;bottom:calc(100% + 18px);background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:800;padding:6px 16px;border-radius:12px;animation:bob 1.6s ease-in-out infinite;white-space:nowrap}
+.bub::after{content:'';position:absolute;left:50%;top:100%;border:8px solid transparent;border-top-color:var(--line);transform:translateX(-50%)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+#side{display:none}
+@media(min-width:920px){#side{display:grid;gap:18px;position:sticky;top:84px;align-self:start;margin-top:18px}}
+.card{border:2px solid var(--line);border-radius:20px;padding:18px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.gbar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.gbar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.big{font-size:44px;font-weight:800;line-height:1;margin:0}
+</style>
+<main>
+<section id="v-learn" class="view">
+  <div id="home">
+    <div>
+      <h2 class="ttl">GRE vocabulary path</h2>
+      <div class="ct" id="ct" role="tablist" aria-label="Courses"></div>
+      <p class="sub" id="lsub">120 high-frequency GRE words in 12 units. Two lessons and a unit test each.</p>
+      <div id="path"></div>
+    </div>
+    <aside id="side"></aside>
+  </div>
+</section>
+
+<style>
+.wrap{max-width:760px;margin:0 auto}
+.rc{background:var(--vi);color:#fff;border-radius:24px;padding:24px;box-shadow:0 6px 0 var(--vid);display:grid;gap:16px;margin-top:20px}
+.rc .big{font-size:64px}
+.rc p{margin:0}
+.rc .row{display:flex;gap:12px;flex-wrap:wrap}
+.rc .btn{background:#fff;color:var(--vid);box-shadow:0 4px 0 rgb(0 0 0/.25)}
+.rc .btn.gh{background:transparent;color:#fff;border-color:rgb(255 255 255/.5);box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{border:2px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:500}
+.how{display:grid;gap:10px;margin-top:28px}
+.how div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.how b{background:var(--panel);border-radius:10px;padding:6px 10px;text-align:center;font-size:14px}
+</style>
+<section id="v-review" class="view hide"><div class="wrap" id="rv"></div></section>
+
+<style>
+.wt{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 14px}
+.wt input{flex:1 1 220px;font-size:16px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--panel);min-height:48px}
+.wsel{font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel);min-height:48px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700;font-size:14px}
+.seg button.on{border-color:var(--vi);background:var(--vibg);color:var(--vi)}
+.wr{border-bottom:2px solid var(--line)}
+.wr summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 4px;cursor:pointer}
+.wr summary::-webkit-details-marker{display:none}
+.wr summary b{font-size:18px}.wr summary i{font-style:normal;color:var(--mute);font-size:14px;margin-left:6px}
+.wr summary .d{grid-column:1;color:var(--mute);font-size:15px}
+.mb{grid-row:1/3;grid-column:2;display:flex;gap:3px;align-self:center}
+.mb i{width:8px;height:22px;border-radius:3px;background:var(--line)}.mb i.f{background:var(--sun)}
+.wd{padding:0 4px 16px;display:grid;gap:10px}
+.wd p{margin:0}
+.wd .s{background:var(--panel);border-radius:12px;padding:10px 14px}
+.wd .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<section id="v-words" class="view hide"><div class="wrap">
+  <h2 class="ttl">Word bank</h2>
+  <div class="wt"><input id="wq" type="search" placeholder="Search words or meanings" aria-label="Search words"><select id="wc" aria-label="Course" class="wsel"></select><div class="seg" id="wf"></div></div>
+  <p class="sub" id="wn" style="margin:0 0 6px"></p>
+  <div id="wl"></div>
+  <button class="btn gh hide" id="wm" style="margin-top:16px">Show more</button>
+</div></section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:20px}
+.tile{border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.tile b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+.tile span{color:var(--mute);font-size:14px}
+.sec{margin-top:36px}
+.sec h3{font-size:20px;margin:0 0 12px}
+.bars{display:grid;gap:8px}
+.br{display:grid;grid-template-columns:90px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.br div{height:22px;background:var(--panel);border-radius:8px;overflow:hidden}
+.br div i{display:block;height:100%;border-radius:8px}
+.br em{font-style:normal;text-align:right;font-weight:700}
+.set{display:grid;gap:12px}
+.set label{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;min-height:56px}
+.set select{font-size:16px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--panel)}
+.set input[type=checkbox]{width:24px;height:24px;accent-color:var(--vi)}
+
+.auth{display:grid;gap:10px;margin-top:14px;max-width:520px}
+.auth input{font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--panel);min-height:48px}
+textarea{width:100%;min-height:90px;font-size:14px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--panel);font-family:ui-monospace,monospace}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+</style>
+<section id="v-me" class="view hide"><div class="wrap" id="me"></div></section>
+</main>
+
+<style>
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav button{flex:0 1 150px;border:0;background:none;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--mute);position:relative;min-height:60px}
+#nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#nav button.on{color:var(--red)}
+#dueB{position:absolute;top:4px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:12px;border-radius:99px;padding:0 6px;min-width:20px;text-align:center}
+</style>
+<nav id="nav">
+  <button data-v="learn" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Learn</button>
+  <button data-v="review"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg>Review<span id="dueB" class="hide"></span></button>
+  <button data-v="words"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/></svg>Words</button>
+  <button data-v="me"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Progress</button>
+</nav>
+
+<style>
+#ls{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
+#ls.on{display:flex}
+#lt{display:flex;align-items:center;gap:16px;padding:14px max(16px,4vw);max-width:820px;margin:0 auto;width:100%}
+#lx{width:44px;height:44px;border:0;background:none;color:var(--mute);display:grid;place-items:center;flex:none}
+#lx svg{width:26px;height:26px;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+#bar{flex:1;height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:99px;transition:width .3s}
+#q{flex:1;overflow:auto;padding:12px max(16px,4vw) 28px}
+#q>div{max-width:680px;margin:0 auto}
+.kind{margin:6px 0 6px;font-weight:800;font-size:14px;color:var(--vi)}
+.kind.nw{color:var(--red)}
+#q h2{font-size:clamp(22px,4vw,30px);line-height:1.2;margin:0 0 20px;font-weight:800;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#q h2 b{color:var(--red)}
+.opts{display:grid;gap:12px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 14px;background:var(--bg);min-height:58px;font-size:16px}
+.opt .k{flex:none;width:28px;height:28px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:13px;color:var(--mute)}
+.opt.sel{border-color:var(--vi);background:var(--vibg)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.sent{font-size:19px;line-height:1.65;background:var(--panel);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.blank{display:inline-block;width:5.5em;border-bottom:3px solid var(--ink);vertical-align:-3px}
+.hl{color:var(--red)}
+.defq{font-size:20px;background:var(--panel);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.hint{color:var(--mute);margin:-6px 0 16px}
+.spk{width:48px;height:48px;border-radius:14px;border:0;background:var(--vi);color:#fff;box-shadow:0 4px 0 var(--vid);display:inline-grid;place-items:center;flex:none}
+.spk svg{width:24px;height:24px}
+.iw{font-size:clamp(38px,8vw,56px);font-weight:800;line-height:1.05;margin:4px 0 4px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pos{color:var(--mute);margin:0 0 14px}
+.idef{font-size:21px;margin:0 0 16px}
+.syn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:15px}
+.syn span{border:2px solid var(--line);border-radius:99px;padding:3px 12px;color:var(--ink)}
+.tin{width:100%;font-size:24px;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--panel)}
+.tin.right{border-color:var(--ok);background:var(--okbg)}.tin.wrong{border-color:var(--bad);background:var(--badbg)}
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mg>div{display:grid;gap:12px;align-content:start}
+.mt{border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;background:var(--bg);padding:10px 12px;min-height:70px;font-size:14px;line-height:1.35}
+.mt.w{font-weight:800;font-size:17px}
+.mt.sel{border-color:var(--vi);background:var(--vibg)}
+.mt.right{border-color:var(--ok);background:var(--okbg);opacity:.55;cursor:default}
+.mt.wrong{border-color:var(--bad);background:var(--badbg)}
+#ft{border-top:2px solid var(--line);padding:16px max(16px,4vw) calc(16px + env(safe-area-inset-bottom,0px))}
+#ft.good{background:var(--okbg);border-color:transparent}#ft.bad{background:var(--badbg);border-color:transparent}
+#ft>div{max-width:680px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#fb{display:flex;gap:12px;align-items:center;flex:1 1 260px}
+#fb p{margin:2px 0 0;font-size:15px}
+#ft.good #fb{color:var(--okt)}#ft.bad #fb{color:var(--badt)}
+#fb b{font-size:19px}
+.fi{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
+.fi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#go{min-width:170px;flex:1 1 auto;max-width:260px}
+.okb{background:var(--ok)!important;box-shadow:0 4px 0 var(--okd)!important}
+.badb{background:var(--bad)!important;box-shadow:0 4px 0 var(--badd)!important}
+.fin{text-align:center;padding-top:4vh}
+.fin h2{justify-content:center;font-size:clamp(30px,6vw,44px)!important;color:var(--red)}
+.fin .tiles{max-width:520px;margin:20px auto}
+.fin p{color:var(--mute)}
+.medal{width:120px;height:120px;margin:0 auto}
+</style>
+<div id="ls" role="dialog" aria-modal="true" aria-label="Lesson">
+  <div id="lt"><button id="lx" aria-label="Quit lesson"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="bar"><i></i></div><div class="chip"><svg viewBox="0 0 24 24"><path class="hrt" d="M12 21s-8.5-5.4-8.5-11.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.5 2.8C20.5 15.6 12 21 12 21z"/></svg><span id="lH">5</span></div></div>
+  <div id="q"></div>
+  <div id="ft"><div><div id="fb"></div><button class="btn" id="go" disabled>Check</button></div></div>
+</div>
+
+<style>
+#md{position:fixed;inset:0;z-index:30;background:rgb(10 8 20/.55);display:none;place-items:center;padding:16px}
+#md.on{display:grid}
+#mc{background:var(--bg);border-radius:24px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 50px rgb(0 0 0/.3)}
+#mc h3{margin:0 0 8px;font-size:24px;line-height:1.15}
+#mc p{margin:0 0 14px;color:var(--mute)}
+#mc .row2 .btn{flex:1 1 140px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);text-align:center}
+#toast.on{opacity:1}
+</style>
+<div id="md"><div id="mc"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const W=[
+["ubiquitous","adj","present or found everywhere","Smartphones have become so ___ that a person without one draws stares.","omnipresent,pervasive","omni"],
+["ephemeral","adj","lasting a very short time","The ___ beauty of the cherry blossoms draws crowds for barely two weeks.","fleeting,transient","brief"],
+["laconic","adj","using very few words","His ___ reply, a single nod, told her nothing about how he felt.","terse,succinct","quiet"],
+["capricious","adj","given to sudden, unpredictable changes of mood or behavior","The ___ manager praised the plan on Monday and scrapped it on Tuesday.","fickle,mercurial","fickle"],
+["obdurate","adj","stubbornly refusing to change one's opinion","Despite the new evidence, the judge remained ___.","intransigent,obstinate","stubborn"],
+["prodigal","adj","spending money or resources freely and recklessly","The ___ heir burned through his inheritance in three years.","profligate,spendthrift","waste"],
+["enervate","v","to weaken or drain of energy","The long humid afternoon seemed to ___ everyone in the office.","debilitate,sap","weaken"],
+["lionize","v","to treat someone as a celebrity","The press was quick to ___ the young founder, ignoring the company's losses.","celebrate,glorify","praise"],
+["pedantic","adj","overly concerned with minor details or formal rules","The ___ reviewer spent more time on comma placement than on the argument itself.","nitpicking,punctilious","pedant"],
+["venerate","v","to regard with great respect","Many cultures ___ their elders as keepers of wisdom.","revere,esteem","revere"],
+["garrulous","adj","excessively talkative","The ___ passenger narrated his entire life story before the plane left the gate.","loquacious,voluble","talk"],
+["taciturn","adj","habitually quiet and reserved in speech","The ___ farmer rarely said more than a few words at dinner.","reticent,uncommunicative","quiet"],
+["esoteric","adj","understood by only a small group with specialized knowledge","The lecture was so ___ that only two people in the audience followed it.","arcane,abstruse","obscure"],
+["mollify","v","to calm or soothe someone's anger","The airline tried to ___ stranded travelers with meal vouchers.","placate,appease","placate"],
+["placate","v","to make less angry by making concessions","The senator tried to ___ protesters by promising a review.","pacify,appease","placate"],
+["ameliorate","v","to make something bad better","New drainage helped ___ the flooding in the lower town.","improve,alleviate","ease"],
+["exacerbate","v","to make a problem worse","Cutting the budget will only ___ the staffing shortage.","aggravate,worsen","worsen"],
+["assuage","v","to make an unpleasant feeling less intense","Nothing she said could ___ his guilt.","relieve,allay","ease"],
+["dogmatic","adj","insisting that one's beliefs are undeniably true","His ___ stance left no room for debate.","doctrinaire,opinionated","dogma"],
+["equivocate","v","to use vague language to avoid committing to anything","When asked about the layoffs, the CEO chose to ___.","prevaricate,hedge","evade"],
+["anomaly","n","something that deviates from what is normal","The warm day in January was a statistical ___, not a trend.","aberration,irregularity","anomaly"],
+["alacrity","n","brisk and cheerful readiness","She accepted the invitation with ___, already packing before the call ended.","eagerness,promptness","eager"],
+["apathy","n","lack of interest or concern","Voter ___ kept turnout below thirty percent.","indifference,unconcern","apathy"],
+["candor","n","the quality of being open and honest","I appreciated the doctor's ___ about the risks.","frankness,forthrightness","candor"],
+["hubris","n","excessive pride or self-confidence","The general's ___ led him to ignore his scouts' warnings.","arrogance,conceit","pride"],
+["paucity","n","the presence of something in very small amounts","The ___ of reliable data made any conclusion premature.","scarcity,dearth","scarce"],
+["dearth","n","a scarcity or lack of something","There is a ___ of affordable housing in the city.","shortage,paucity","scarce"],
+["zeal","n","great energy or enthusiasm for a cause","The new recruits attacked the project with ___.","fervor,ardor","zeal"],
+["acumen","n","the ability to make good judgments quickly","Her business ___ turned a failing shop into a regional chain.","shrewdness,astuteness","acumen"],
+["pragmatic","adj","dealing with things sensibly and realistically","Rather than chase the ideal design, they took a ___ approach and shipped what worked.","practical,realistic","pragmatic"],
+["austere","adj","severe or strict; without decoration","The monk's ___ cell held only a cot and a candle.","spartan,ascetic","austere"],
+["banal","adj","so lacking in originality as to be boring","The film's ___ dialogue undercut its striking visuals.","trite,hackneyed","dull"],
+["trite","adj","overused to the point of losing its impact","The speech was full of ___ phrases like 'think outside the box.'","clichéd,hackneyed","dull"],
+["cogent","adj","clear, logical, and convincing","She made a ___ case for raising the minimum wage.","convincing,persuasive","clear"],
+["didactic","adj","intended to teach, often in a preachy way","The novel's ___ tone made every chapter feel like a sermon.","moralizing,instructive","didactic"],
+["eclectic","adj","drawing from a wide range of sources","Her ___ playlist jumped from Bach to Afrobeat.","diverse,wide-ranging","varied"],
+["fastidious","adj","very attentive to detail and hard to please","The ___ chef rejected any plate with a smudge on the rim.","exacting,finicky","pedant"],
+["gregarious","adj","fond of company; sociable","The ___ host knew every guest by name.","sociable,outgoing","social"],
+["inimical","adj","harmful or hostile","Constant noise is ___ to concentration.","detrimental,hostile","harm"],
+["insipid","adj","lacking flavor, interest, or vigor","The soup was ___, and so was the conversation.","bland,vapid","dull"],
+["intransigent","adj","unwilling to change one's views or agree","Talks collapsed because both sides were ___.","uncompromising,obstinate","stubborn"],
+["irascible","adj","easily made angry","The ___ professor snapped at anyone who arrived late.","irritable,choleric","angry"],
+["lucid","adj","expressed clearly; easy to follow","Her ___ explanation made the proof suddenly obvious.","clear,intelligible","clear"],
+["magnanimous","adj","generous or forgiving, especially toward a rival","In a ___ gesture, the winner praised her opponent's campaign.","generous,benevolent","generous"],
+["mundane","adj","lacking interest; dull and ordinary","He longed to escape the ___ routine of commuting and paperwork.","humdrum,prosaic","dull"],
+["obsequious","adj","excessively eager to please or obey","The ___ waiter hovered so closely that the diners felt watched.","sycophantic,servile","fawn"],
+["opaque","adj","hard to understand; not transparent","The contract's ___ language hid several fees.","obscure,impenetrable","obscure"],
+["pervasive","adj","spreading widely throughout an area or group","A ___ sense of distrust hung over the meeting.","widespread,prevalent","omni"],
+["prosaic","adj","lacking poetic beauty; commonplace","The poet turned a ___ trip to the grocery store into an elegy.","ordinary,unimaginative","dull"],
+["quixotic","adj","idealistic in an unrealistic, impractical way","His ___ plan to end traffic with a single app never got funding.","unrealistic,idealistic","quixotic"],
+["recalcitrant","adj","stubbornly uncooperative toward authority","The ___ student refused every assignment.","defiant,unruly","stubborn"],
+["reticent","adj","not revealing one's thoughts readily","She was ___ about her past, changing the subject whenever it came up.","reserved,taciturn","quiet"],
+["sanguine","adj","optimistic, especially in a difficult situation","Despite the poor quarter, the CFO remained ___ about next year.","optimistic,upbeat","hopeful"],
+["soporific","adj","tending to induce sleep","The lecturer's ___ voice put half the room to sleep.","sleep-inducing,somnolent","sleep"],
+["spurious","adj","false, though appearing genuine","The study drew a ___ link between ice cream sales and drowning.","bogus,specious","false"],
+["tenuous","adj","very weak or slight","The connection between the two events is ___ at best.","flimsy,slender","weak"],
+["torpor","n","a state of physical or mental inactivity","After the holiday feast, the family sank into a contented ___.","lethargy,inertia","sluggish"],
+["vacillate","v","to waver between opinions or choices","He continued to ___ between law school and a coding bootcamp.","waver,dither","waver"],
+["venal","adj","open to bribery","The ___ official approved any permit for the right price.","corrupt,bribable","corrupt"],
+["vociferous","adj","loud and forceful in expressing opinions","The plan drew ___ opposition from local residents.","vehement,clamorous","loud"],
+["abate","v","to become less intense","We waited for the storm to ___ before driving home.","subside,wane","ease"],
+["aberrant","adj","departing from an accepted standard","Researchers flagged the ___ readings for review.","anomalous,deviant","anomaly"],
+["bolster","v","to support or strengthen","Strong sales numbers helped ___ investor confidence.","reinforce,buttress","support"],
+["burgeon","v","to grow or expand quickly","The startup scene began to ___ after the new tax incentives.","flourish,proliferate","grow"],
+["castigate","v","to reprimand severely","The editor was quick to ___ reporters who missed deadlines.","chastise,berate","scold"],
+["censure","v","to express severe formal disapproval of","The board voted to ___ the director for misusing funds.","condemn,reprimand","scold"],
+["conciliatory","adj","intended to make peace or win back goodwill","After the argument, he sent a ___ email offering to split the work.","appeasing,placatory","placate"],
+["corroborate","v","to confirm or give support to a claim","Two witnesses were able to ___ her account.","substantiate,verify","confirm"],
+["deference","n","humble submission and respect","Out of ___ to the elders, the youngest spoke last.","respect,submission","revere"],
+["denigrate","v","to criticize unfairly; to belittle","It is easy to ___ the work of others while producing none yourself.","disparage,belittle","belittle"],
+["diatribe","n","a forceful and bitter verbal attack","His blog post was a ten-page ___ against modern architecture.","tirade,harangue","tirade"],
+["diffident","adj","modest or shy from a lack of self-confidence","The ___ intern hesitated to share her idea, which turned out to be the best one.","timid,self-effacing","quiet"],
+["disparate","adj","essentially different in kind","The book weaves together ___ threads of history, biology, and economics.","dissimilar,divergent","varied"],
+["dissemble","v","to conceal one's true motives or feelings","Asked where the money went, he chose to ___.","dissimulate,feign","evade"],
+["ebullient","adj","cheerful and full of energy","The ___ crowd sang all the way home.","exuberant,buoyant","cheer"],
+["enigma","n","a person or thing that is mysterious","Even to his closest friends, the reclusive author remained a complete ___.","mystery,puzzle","enigma"],
+["erudite","adj","having or showing great knowledge","The ___ historian could quote primary sources from memory.","learned,scholarly","learned"],
+["exculpate","v","to clear from blame","New DNA evidence served to ___ the accused.","exonerate,absolve","clear"],
+["extol","v","to praise enthusiastically","Critics were quick to ___ the novel as the best debut of the decade.","laud,acclaim","praise"],
+["feckless","adj","lacking initiative or strength of character","The ___ committee met for months and decided nothing.","ineffectual,incompetent","feckless"],
+["fervent","adj","having or showing passionate intensity","She is a ___ supporter of public libraries.","ardent,passionate","zeal"],
+["frugal","adj","sparing or economical with money or food","Their ___ habits let them retire at forty.","thrifty,economical","frugal"],
+["futile","adj","incapable of producing any useful result","Arguing with the automated phone system proved ___.","fruitless,pointless","futile"],
+["iconoclast","n","a person who attacks cherished beliefs or institutions","The young economist was a true ___, questioning every textbook assumption.","rebel,dissenter","rebel"],
+["impetuous","adj","acting quickly without thought or care","His ___ decision to quit by text surprised everyone.","rash,impulsive","rash"],
+["indolent","adj","wanting to avoid activity or exertion; lazy","The ___ cat moved only to follow the patch of sunlight.","lazy,slothful","sluggish"],
+["ingenuous","adj","innocent and unsuspecting","Her ___ trust in strangers worried her parents.","naive,guileless","naive"],
+["laud","v","to praise highly","Scientists continue to ___ her work on vaccine design.","acclaim,extol","praise"],
+["malleable","adj","easily influenced or shaped","Young children's opinions are highly ___.","pliable,impressionable","pliable"],
+["nascent","adj","just coming into existence","The ___ industry had few regulations and fewer profits.","emerging,budding","new"],
+["penchant","n","a strong liking or inclination","He has a ___ for long, overcomplicated metaphors.","fondness,proclivity","liking"],
+["perfunctory","adj","carried out with minimal effort or reflection","The guard gave our passports a ___ glance and waved us through.","cursory,superficial","cursory"],
+["placid","adj","calm and peaceful","The lake was ___ at dawn, without a single ripple.","tranquil,serene","calm"],
+["precipitate","v","to cause something to happen suddenly","The scandal helped ___ the minister's resignation.","trigger,hasten","trigger"],
+["profligate","adj","recklessly extravagant or wasteful","The ___ government ran deficits even in boom years.","wasteful,prodigal","waste"],
+["prudent","adj","acting with care and thought for the future","It would be ___ to back up your files before the update.","judicious,sensible","prudent"],
+["repudiate","v","to refuse to accept or be associated with","The party moved to ___ the candidate's remarks.","disavow,reject","revoke"],
+["rescind","v","to revoke or cancel officially","The university decided to ___ the offer after the scandal broke.","revoke,repeal","revoke"],
+["sagacious","adj","having keen judgment; wise","The ___ investor sold months before the crash.","shrewd,astute","acumen"],
+["stolid","adj","calm and showing little emotion","The ___ guard did not flinch as the crowd shouted.","impassive,unemotional","calm"],
+["sycophant","n","a person who flatters someone powerful for personal gain","The king kept every ___ who would tell him he was right.","flatterer,toady","fawn"],
+["tirade","n","a long angry speech of criticism","The coach launched into a ___ about effort after the loss.","rant,diatribe","tirade"],
+["tractable","adj","easy to control or influence","The once-rebellious horse became ___ after months of patient training.","docile,manageable","pliable"],
+["truculent","adj","eager to argue or fight; aggressively defiant","The ___ customer demanded to see the manager within seconds.","belligerent,combative","angry"],
+["undermine","v","to weaken gradually or secretly","Constant leaks began to ___ trust within the team.","subvert,sabotage","undermine"],
+["vindicate","v","to clear of blame or prove right","The final results seemed to ___ her unpopular strategy.","justify,exonerate","clear"],
+["whimsical","adj","playfully quaint or fanciful","The café's ___ decor included teacups hanging from the ceiling.","fanciful,playful","fickle"],
+["zealot","n","a person who is fanatical in pursuit of ideals","Only a ___ would picket a bakery over the shape of its bagels.","fanatic,extremist","zealot"],
+["obviate","v","to remove a need or difficulty","The new software should ___ the need for manual data entry.","eliminate,preclude","obviate"],
+["mitigate","v","to make less severe","Sea walls can ___ the damage from storm surges.","alleviate,lessen","ease"],
+["prevaricate","v","to speak evasively; to avoid the truth","When pressed for a date, the contractor began to ___.","dodge,equivocate","evade"],
+["ostentatious","adj","designed to impress or attract notice","The ___ mansion had a gold-plated fountain in the driveway.","showy,flamboyant","showy"],
+["reconcile","v","to make two ideas or facts compatible","It was hard to ___ his generous words with his stingy actions.","harmonize,square","reconcile"],
+["sporadic","adj","occurring at irregular intervals","Power returned, but service remained ___ for weeks.","intermittent,occasional","sporadic"],
+["stymie","v","to prevent or hinder progress","Red tape continued to ___ the bridge project.","thwart,impede","hinder"],
+["tortuous","adj","full of twists; excessively complex","The ___ mountain road took three hours to drive.","winding,convoluted","twisty"],
+["vex","v","to annoy or worry","Small software bugs can ___ even the most patient engineers.","irk,exasperate","annoy"],
+["wary","adj","cautious about possible dangers","Investors grew ___ of the company's rosy forecasts.","leery,cautious","wary"],
+["inchoate","adj","just begun and not fully formed","Her ideas for the thesis were still ___, more hunch than argument.","rudimentary,embryonic","new"],
+["idiosyncratic","adj","peculiar to an individual","His ___ habit of reading books backward amused his friends.","peculiar,eccentric","quirky"]
+];
+const POS={adj:'adjective',n:'noun',v:'verb',adv:'adverb',prep:'preposition'};
+const SHEETS=['Groups 1-8','Groups 9-16','Groups 17-24','Groups 25-32','Groups 33-38'];
+const words=W.map((a,i)=>({w:a[0],p:a[1],pl:POS[a[1]],d:a[2],s:a[3],syn:a[4].split(','),g:a[5],f:'',nb:false,fm:[],c:'core',u:'u'+Math.floor(i/10)}));
+let byW={},COURSES=[],gm='loading';
+const STOP=new Set('that this with from into than then them they their there have having being been very something someone often usually especially also which what when while about without within other others such more most less much make made making person people thing things state quality kind manner acting given used using unable able showing show shows great excessively overly extremely highly typically particularly someone'.split(' '));
+const cw=d=>new Set((d.toLowerCase().match(/[a-z]{4,}/g)||[]).filter(t=>!STOP.has(t)));
+function index(){byW={};words.forEach(x=>{byW[x.w]=x;if(!x.k)x.k=cw(x.d)})}
+const near=(a,b)=>{if(a.d.toLowerCase().includes(b.w)||b.d.toLowerCase().includes(a.w))return true;let n=0;for(const t of a.k)if(b.k.has(t))n++;return n>=2&&n/Math.max(1,Math.min(a.k.size,b.k.size))>=.34};
+function buildCourses(){
+ COURSES=[{id:'core',name:'Core 120',units:[]}];
+ for(let u=0;u<12;u++)COURSES[0].units.push({key:String(u),title:'Unit '+(u+1),ws:words.filter(x=>x.u==='u'+u).map(x=>x.w),core:true});
+ SHEETS.forEach((nm,si)=>{const xs=words.filter(x=>x.c==='s'+si);if(!xs.length)return;const gs=[...new Set(xs.map(x=>x.u))];COURSES.push({id:'s'+si,name:nm,units:gs.map(g=>({key:g,title:'Group '+g.slice(1),ws:xs.filter(x=>x.u===g).map(x=>x.w)}))})});
+ COURSES.forEach(c=>{c.nodes=[];c.units.forEach((un,ui)=>{
+  if(un.core)c.nodes.push({id:un.key+'a',ui,k:'lesson',ws:un.ws.slice(0,5),lab:'Words 1 to 5'},{id:un.key+'b',ui,k:'lesson',ws:un.ws.slice(5),lab:'Words 6 to 10'},{id:un.key+'t',ui,k:'test',ws:un.ws,lab:'Unit test'});
+  else{for(let k=0;k*5<un.ws.length;k++)c.nodes.push({id:un.key+'-'+k,ui,k:'lesson',ws:un.ws.slice(k*5,k*5+5),lab:`Words ${k*5+1} to ${Math.min(un.ws.length,k*5+5)}`});c.nodes.push({id:un.key+'-t',ui,k:'test',ws:un.ws,lab:'Group test'})}})})}
+index();buildCourses();
+const COL=[['#e8452c','#b8301b','#fff'],['#5b3fd1','#40299f','#fff'],['#0e8a8a','#086363','#fff'],['#ffc23d','#cf930c','#1d1a2b']];
+const ICON={
+ star:'<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>',
+ crown:'<svg viewBox="0 0 24 24"><path d="M3 7.5l4.6 4L12 4l4.4 7.5 4.6-4-2 11.5H5z"/></svg>',
+ spk:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ no:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+const KEY='wordhoard-gre-v1';
+const DAY=864e5,IV=[0,1,3,7,16,35,90];
+const blank=()=>({words:{},done:{},xp:{},total:0,streak:0,last:'',hearts:5,hday:'',goal:30,sound:true,all:false,course:'core',wc:'all'});
+let S=blank(),L=null,qid=0,view='learn',wf='all',wlim=150;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuf(a).slice(0,n);
+const one=a=>a[Math.random()*a.length|0];
+const dk=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return dk(d)};
+const load=()=>{try{const r=localStorage.getItem(KEY);if(r)return Object.assign(blank(),JSON.parse(r))}catch(e){}return blank()};
+const save=(bump=true)=>{if(bump)S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(bump)push()};
+const rec=w=>S.words[w]||(S.words[w]={b:0,due:0,c:0,x:0});
+const box=w=>S.words[w]?S.words[w].b:0;
+const seen=()=>words.filter(x=>box(x.w)>0);
+const dueL=()=>{const n=Date.now();return seen().filter(x=>S.words[x.w].due<=n)};
+const streakNow=()=>(S.last===dk()||S.last===yest())?S.streak:0;
+const today=()=>S.xp[dk()]||0;
+const lvl=b=>b===0?'New':b<3?'Learning':b<5?'Familiar':'Mastered';
+const daily=()=>{if(S.hday!==dk()){S.hday=dk();S.hearts=5;save(false)}};
+const course=()=>COURSES.find(c=>c.id===S.course);
+const cname=x=>x.c==='core'?'Core unit '+(+x.u.slice(1)+1):'Group '+x.u.slice(1);
+
+let ac;
+const tone=(fs,d=.09,type='sine',vol=.07)=>{if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;fs.forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d*1.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*2);t+=d})}catch(e){}};
+const SND={ok:()=>tone([660,880]),bad:()=>tone([200,160],.13,'square',.035),win:()=>tone([523,659,784,1046],.11),tap:()=>tone([440],.04,'sine',.03)};
+const say=w=>{try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+
+function modal(title,body,acts){$('mc').innerHTML=`<h3>${title}</h3><p>${body}</p><div class="row2">${acts.map((a,i)=>`<button class="btn ${a.c||''}" data-i="${i}">${a.l}</button>`).join('')}</div>`;$('md').classList.add('on');$('mc').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('md').classList.remove('on');const f=acts[+b.dataset.i].f;if(f)f()});$('mc').querySelector('button').focus()}
+
+/* questions */
+const sd=x=>{let d=x.d.split(';')[0].trim().replace(/\.$/,'');if(d.length>120)d=d.slice(0,d.lastIndexOf(' ',117))+'…';return d.charAt(0).toUpperCase()+d.slice(1)};
+const okT=(x,t)=>!((t==='syn'||t==='se')&&!x.syn.length)&&!(t==='cloze'&&x.nb);
+const fit=(x,ts)=>{const a=ts.filter(t=>okT(x,t));return one(a.length?a:['mcq','rev'])};
+const others=(t,n,same=true)=>pick(words.filter(x=>x.w!==t.w&&x.g!==t.g&&(!same||x.p===t.p)&&!t.syn.includes(x.w)&&!x.syn.includes(t.w)&&!near(t,x)),n);
+const Q={
+ intro:x=>({t:'intro',w:x.w}),
+ mcq:x=>({t:'mcq',w:x.w,opts:shuf([x,...others(x,3,false)]).map(o=>({v:o.w,l:sd(o)})),ans:x.w}),
+ rev:x=>({t:'rev',w:x.w,opts:shuf([x,...others(x,3)]).map(o=>({v:o.w,l:o.w})),ans:x.w}),
+ syn:x=>{const s=x.syn[0];const ds=[...new Set(others(x,6).filter(o=>o.syn.length).map(o=>o.syn[0]))].filter(v=>v!==s).slice(0,3);return{t:'syn',w:x.w,opts:shuf([s,...ds]).map(v=>({v,l:v})),ans:s}},
+ cloze:x=>({t:'cloze',w:x.w,opts:shuf([x,...others(x,3)]).map(o=>({v:o.w,l:o.w})),ans:x.w}),
+ se:x=>{const s=x.syn[0];const ds=others(x,4).map(o=>o.w).filter(v=>v!==s);return{t:'se',w:x.w,opts:shuf([x.w,s,...ds]).map(v=>({v,l:v})),ans:[x.w,s]}},
+ type:x=>({t:'type',w:x.w,ans:x.w}),
+ match:xs=>({t:'match',ws:xs.map(x=>x.w)})
+};
+const typeFor=x=>{const b=box(x.w);return b<=1?fit(x,['mcq','rev']):b===2?fit(x,['cloze','syn','rev']):fit(x,['type','se','cloze'])};
+function buildLesson(xs){const it=[];xs.forEach(x=>{if(box(x.w)===0)it.push(Q.intro(x));it.push(Q.mcq(x))});if(xs.length>=3)it.push(Q.match(pick(xs,4)));shuf(xs).forEach(x=>it.push(Q[fit(x,['cloze','rev','syn'])](x)));const sy=xs.filter(x=>x.syn.length);it.push(sy.length?Q.se(one(sy)):Q.type(one(xs)));return it}
+function buildTest(xs){const it=shuf(xs).slice(0,12).map(x=>Q[fit(x,['cloze','se','type','rev','syn'])](x));if(xs.length>=3)it.splice(Math.min(5,it.length),0,Q.match(pick(xs,4)));return it}
+function buildReview(xs){const it=shuf(xs).map(x=>Q[typeFor(x)](x));if(xs.length>=4)it.splice(Math.min(3,it.length),0,Q.match(pick(xs,4)));return it}
+function reviewList(weak){const sn=seen();if(!sn.length)return[];const sc=x=>{const r=S.words[x.w];return r.b*3-r.x+Math.random()};let d=weak?[]:dueL().sort((a,b)=>S.words[a.w].due-S.words[b.w].due);if(d.length<8){const rest=sn.filter(x=>!d.includes(x)).sort((a,b)=>sc(a)-sc(b));d=d.concat(rest.slice(0,8-d.length))}return d.slice(0,10)}
+
+/* session */
+function startSession(mode,xs,node){daily();if(!xs.length)return;if(mode!=='review'&&S.hearts<=0){noHearts();return}
+ const items=mode==='lesson'?buildLesson(xs):mode==='test'?buildTest(xs):buildReview(xs);
+ L={mode,node,items:items.map(q=>({...q,id:++qid})),i:0,wrong:new Set(),graded:new Set(),rq:new Set(),ok:0,n:0,t0:Date.now(),applied:false,end:false};
+ $('ls').classList.add('on');document.body.style.overflow='hidden';renderQ()}
+const sent=(x,fill)=>esc(x.s).replace('___',fill?`<b class="hl">${esc(x.f||x.w)}</b>`:'<span class="blank" aria-label="blank"></span>');
+const optsH=q=>`<div class="opts${q.t==='se'?' two':''}">${q.opts.map((o,j)=>`<button class="opt" data-v="${esc(o.v)}"><span class="k">${j+1}</span><span>${esc(o.l)}</span></button>`).join('')}</div>`;
+const spk=w=>`<button class="spk" data-say="${esc(w)}" aria-label="Hear ${esc(w)}">${ICON.spk}</button>`;
+function hearts(){$('lH').textContent=L&&L.mode==='review'?'Free':S.hearts}
+function renderQ(){const q=L.items[L.i],x=byW[q.w];L.sel=q.t==='se'?[]:null;L.done=false;
+ $('bar').firstChild.style.width=(L.i/L.items.length*100)+'%';hearts();
+ $('ft').className='';$('fb').innerHTML='';const go=$('go');go.className='btn';go.disabled=true;go.textContent='Check';
+ let h='';
+ if(q.t==='intro')h=`<p class="kind nw">New word</p><div class="iw">${esc(x.w)}${spk(x.w)}</div><p class="pos">${esc(x.pl)}</p><p class="idef">${esc(x.d)}</p><p class="sent">${sent(x,true)}</p>${x.syn.length?`<div class="syn">Similar words ${x.syn.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}${x.fm.length?`<div class="syn">Related forms ${x.fm.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}`;
+ if(q.t==='mcq')h=`<p class="kind">Meaning</p><h2><span>What does <b>${esc(x.w)}</b> mean?</span>${spk(x.w)}</h2>${optsH(q)}`;
+ if(q.t==='rev')h=`<p class="kind">Recall</p><h2>Which word means this?</h2><p class="defq">${esc(x.d)}</p>${optsH(q)}`;
+ if(q.t==='syn')h=`<p class="kind">Synonym</p><h2><span>Closest in meaning to <b>${esc(x.w)}</b></span></h2>${optsH(q)}`;
+ if(q.t==='cloze')h=`<p class="kind">Text completion</p><h2>Pick the word that best completes the sentence</h2><p class="sent">${sent(x)}</p>${x.f?'<p class="hint">The blank may need a different ending, such as &#8209;ed or &#8209;ing.</p>':''}${optsH(q)}`;
+ if(q.t==='se')h=`<p class="kind">Sentence equivalence</p><h2>Pick the two words that complete the sentence and give it the same meaning</h2><p class="sent">${sent(x)}</p>${optsH(q)}`;
+ if(q.t==='type')h=x.nb?`<p class="kind">Spell it</p><h2>Type the word that means this</h2><p class="defq">${esc(x.d)}</p><p class="hint">Starts with “${esc(x.w[0])}”.</p><input class="tin" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">`
+  :`<p class="kind">Spell it</p><h2>Type the missing word</h2><p class="sent">${sent(x)}</p><p class="hint">Means ${esc(sd(x).toLowerCase())}. Starts with “${esc(x.w[0])}”. The base form is fine.</p><input class="tin" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">`;
+ if(q.t==='match'){const l=shuf(q.ws),r=shuf(q.ws);h=`<p class="kind">Match</p><h2>Tap the matching pairs</h2><div class="mg"><div>${l.map(w=>`<button class="mt w" data-k="${esc(w)}" data-s="w">${esc(w)}</button>`).join('')}</div><div>${r.map(w=>`<button class="mt" data-k="${esc(w)}" data-s="d">${esc(sd(byW[w]))}</button>`).join('')}</div></div>`;L.m={a:null,left:q.ws.length,miss:false};go.textContent='Match all pairs'}
+ $('q').innerHTML=`<div>${h}</div>`;$('q').scrollTop=0;
+ if(q.t==='intro'){L.done=true;go.disabled=false;go.textContent='Continue';go.focus()}
+ if(q.t==='type'){const ti=$('ti');ti.oninput=()=>go.disabled=!ti.value.trim();setTimeout(()=>ti.focus(),30)}
+}
+function fbShow(ok,title,sub){$('ft').className=ok?'good':'bad';$('fb').innerHTML=`<div class="fi">${ok?ICON.ok:ICON.no}</div><div><b>${title}</b>${sub?`<p>${sub}</p>`:''}</div>`;const go=$('go');go.disabled=false;go.textContent='Continue';go.className='btn '+(ok?'okb':'badb');go.focus()}
+function loseHeart(){if(L.mode==='review')return;S.hearts=Math.max(0,S.hearts-1);save();hearts();head()}
+function check(){const q=L.items[L.i],x=byW[q.w];let ok;
+ if(q.t==='type'){const ti=$('ti'),v=ti.value.trim().toLowerCase();ok=v===q.ans||(!!x.f&&v===x.f.toLowerCase());ti.disabled=true;ti.classList.add(ok?'right':'wrong')}
+ else if(q.t==='se')ok=L.sel.length===2&&q.ans.every(a=>L.sel.includes(a));
+ else ok=L.sel===q.ans;
+ if(q.opts)$('q').querySelectorAll('.opt').forEach(b=>{const v=b.dataset.v,isA=Array.isArray(q.ans)?q.ans.includes(v):v===q.ans;if(isA)b.classList.add('right');else if(b.classList.contains('sel'))b.classList.add('wrong');b.disabled=true});
+ L.done=true;L.n++;L.graded.add(q.w);
+ if(ok){L.ok++;SND.ok()}else{L.wrong.add(q.w);SND.bad();loseHeart();if(!L.rq.has(q.id)){const nq={...Q[q.t](x),id:++qid};L.rq.add(q.id);L.rq.add(nq.id);L.items.push(nq)}}
+ const ans=Array.isArray(q.ans)?q.ans.join(' and '):q.ans;
+ fbShow(ok,ok?one(['Nicely done','Correct','Spot on','Exactly right']):'Answer: '+esc(ans),`<b>${esc(x.w)}</b> (${esc(x.pl)}) ${esc(sd(x))}`)}
+function matchTap(b){const a=L.m.a;SND.tap();
+ if(!a||a.dataset.s===b.dataset.s){if(a)a.classList.remove('sel');L.m.a=b;b.classList.add('sel');return}
+ a.classList.remove('sel');L.m.a=null;
+ if(a.dataset.k===b.dataset.k){[a,b].forEach(z=>{z.classList.add('right');z.disabled=true});L.graded.add(b.dataset.k);SND.ok();
+  if(--L.m.left===0){L.n++;if(!L.m.miss)L.ok++;L.done=true;fbShow(!L.m.miss,L.m.miss?'All matched, with slips':'All pairs matched','')}}
+ else{[a,b].forEach(z=>{z.classList.add('wrong');setTimeout(()=>z.classList.remove('wrong'),450)});SND.bad();L.m.miss=true;L.wrong.add((a.dataset.s==='w'?a:b).dataset.k);loseHeart();
+  if(L.mode!=='review'&&S.hearts<=0){L.done=true;L.n++;fbShow(false,'Out of hearts','')}}}
+function applySRS(){if(L.applied)return;L.applied=true;const n=Date.now();
+ L.graded.forEach(w=>{const r=rec(w);r.t=n;if(L.wrong.has(w)){r.x++;r.b=1;r.due=n}else{r.c++;r.b=Math.min(6,r.b+1);r.due=n+IV[r.b]*DAY}});save()}
+function next(){if(L.end){close();return}if(L.mode!=='review'&&S.hearts<=0){applySRS();noHearts();return}L.i++;if(L.i>=L.items.length)finish();else renderQ()}
+function finish(){applySRS();const base={lesson:10,test:20,review:10}[L.mode],perfect=L.wrong.size===0,xp=base+(perfect?5:0),before=today();
+ S.xp[dk()]=before+xp;S.total+=xp;
+ if(S.last!==dk()){S.streak=S.last===yest()?S.streak+1:1;S.last=dk()}
+ if(L.node)S.done[L.node.id]=true;
+ if(L.mode==='review')S.hearts=Math.min(5,S.hearts+1);
+ save();SND.win();L.end=true;
+ const acc=L.n?Math.round(L.ok/L.n*100):100,sec=Math.round((Date.now()-L.t0)/1000),goal=before<S.goal&&today()>=S.goal;
+ const title={lesson:'Lesson complete',test:'Test passed',review:'Review done'}[L.mode];
+ $('bar').firstChild.style.width='100%';
+ $('q').innerHTML=`<div class="fin"><svg class="medal" viewBox="0 0 120 120"><circle cx="60" cy="64" r="44" fill="#ffc23d"/><circle cx="60" cy="64" r="34" fill="#ffd970"/><path d="M60 40l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#e8452c"/><path d="M38 22l14 22M82 22L68 44" stroke="#5b3fd1" stroke-width="10" stroke-linecap="round"/></svg><h2>${title}</h2>
+ <div class="tiles"><div class="tile"><b>+${xp}</b><span>XP${perfect?' with perfect bonus':''}</span></div><div class="tile"><b>${acc}%</b><span>Accuracy</span></div><div class="tile"><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b><span>Time</span></div></div>
+ ${goal?`<p>Daily goal reached. Streak now ${streakNow()} ${streakNow()===1?'day':'days'}.</p>`:''}
+ ${L.wrong.size?`<p>Queued for review: ${[...L.wrong].map(esc).join(', ')}</p>`:''}
+ ${L.mode==='review'?'<p>You earned back a heart.</p>':''}</div>`;
+ $('ft').className='';$('fb').innerHTML='';const go=$('go');go.className='btn';go.disabled=false;go.textContent='Continue';go.focus()}
+function close(){$('ls').classList.remove('on');document.body.style.overflow='';L=null;renderAll()}
+function noHearts(){modal('Out of hearts','Hearts refill to 5 each day. A review session wins one back right now and never costs hearts.',
+ seen().length?[{l:'Review now',c:'vi',f:()=>{if(L)close();startSession('review',reviewList(false))}},{l:'Later',c:'gh',f:()=>{if(L)close()}}]:[{l:'OK',c:'gh',f:()=>{if(L)close()}}])}
+
+/* views */
+function head(){const st=streakNow();$('hS').textContent=st;$('fl').classList.toggle('off',st===0);$('hX').textContent=today();
+ const p=Math.min(1,today()/S.goal)*56.5;document.querySelector('#ring .p').setAttribute('stroke-dasharray',p+' 57');$('hH').textContent=S.hearts;
+ const d=dueL().length;$('dueB').textContent=d;$('dueB').classList.toggle('hide',!d)}
+const unlocked=(c,i)=>S.all||i===0||!!S.done[c.nodes[i-1].id];
+function renderTabs(){const tabs=[{id:'core',name:'Core 120'},...SHEETS.map((n,i)=>({id:'s'+i,name:n}))];
+ $('ct').innerHTML=tabs.map(t=>{const c=COURSES.find(x=>x.id===t.id);const sm=c?`${c.nodes.filter(n=>S.done[n.id]).length} of ${c.nodes.length} done`:gm==='fail'?'Could not load':'Loading';return `<button role="tab" aria-selected="${S.course===t.id}" class="${S.course===t.id?'on':''}" data-c="${t.id}">${t.name}<small>${sm}</small></button>`}).join('')}
+function renderPath(){renderTabs();const c=course();
+ if(!c){$('lsub').textContent=gm==='fail'?'The word groups file did not load. Reload the page to try again.':'Loading word groups from your vocab sheet.';$('path').innerHTML='';return}
+ const nw=c.units.reduce((a,u)=>a+u.ws.length,0);
+ $('lsub').textContent=c.id==='core'?'120 high-frequency GRE words in 12 units. Two lessons and a unit test each.':`${c.name} from your vocab sheet. ${nw} words in ${c.units.length} ${c.units.length===1?'group':'groups'}, five per lesson, then a group test. Words already in Core 120 are left out.`;
+ let h='',cur=-1;for(let i=0;i<c.nodes.length;i++)if(unlocked(c,i)&&!S.done[c.nodes[i].id]){cur=i;break}
+ c.units.forEach((un,ui)=>{const col=COL[ui%4],ns=c.nodes.filter(n=>n.ui===ui),dn=ns.filter(n=>S.done[n.id]).length;
+  h+=`<section class="unit" style="--c:${col[0]};--cd:${col[1]};--ct:${col[2]}"><div class="uh"><div><b>${un.title}</b><span>${un.ws.slice(0,3).map(esc).join(', ')}${un.ws.length>3?` and ${un.ws.length-3} more`:''}</span></div><em>${dn}/${ns.length}</em></div><div class="nodes">`;
+  ns.forEach(n=>{const i=c.nodes.indexOf(n),off=Math.round(Math.sin(i*1.15)*72),st=S.done[n.id]?'done':unlocked(c,i)?'open':'lock',ic=st==='lock'?'lock':st==='done'?'check':n.k==='test'?'crown':'star';
+   h+=`<div class="nd" style="--x:${off}px">${i===cur?'<span class="bub">Start</span>':''}<button class="node ${st}${i===cur?' cur':''}" data-n="${i}" aria-label="${un.title}, ${n.lab}, ${st==='lock'?'locked':st==='done'?'complete':'open'}">${ICON[ic]}</button><small>${n.lab}</small></div>`});
+  h+='</div></section>'});
+ $('path').innerHTML=h}
+function renderSide(){const d=dueL().length,t=today(),sn=seen().length,ms=words.filter(x=>box(x.w)>=5).length;
+ $('side').innerHTML=`<div class="card"><h3>Daily goal</h3><p>${t>=S.goal?'Done for today. Extra XP still counts.':`${S.goal-t} XP to go today`}</p><div class="gbar"><i style="width:${Math.min(100,t/S.goal*100)}%"></i></div><p>${t} of ${S.goal} XP</p></div>
+ <div class="card"><h3>Review</h3><p>${sn?`${d} ${d===1?'word is':'words are'} due. Reviews cost no hearts.`:'Finish a lesson to start building your review queue.'}</p>${sn?`<button class="btn vi" data-act="rev">Start review</button>`:''}</div>
+ <div class="card"><p class="big">${sn}<span style="font-size:20px;color:var(--mute)"> / ${words.length}</span></p><p style="margin:6px 0 0">words learned, ${ms} mastered</p></div>`}
+const HOW=[['Get it right','The word moves up a level and comes back later. Gaps grow from 1 day to 3, 7, 16, 35 and 90 days.'],['Miss it','The word drops to level 1 and is due again right away.'],['Mastered','Level 5 and up. You have recalled it correctly across weeks.']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+function renderReview(){const sn=seen(),d=dueL();
+ if(!sn.length){$('rv').innerHTML=`<h2 class="ttl">Review</h2><p class="sub">Nothing to review yet. Finish your first lesson and the words you meet will start showing up here on a schedule.</p><div class="how">${HOW}</div>`;return}
+ $('rv').innerHTML=`<h2 class="ttl">Review</h2><div class="rc"><div><p class="big">${d.length}</p><p>${d.length===1?'word is':'words are'} due now</p></div><div class="row"><button class="btn" data-act="rev">${d.length?'Start review':'Practice anyway'}</button><button class="btn gh" data-act="weak">Drill weakest words</button></div><p style="opacity:.9;font-size:14px">Reviews pull from every course, never cost hearts, and finishing one wins a heart back.</p></div>
+ ${d.length?`<div class="chips">${d.slice(0,40).map(x=>`<span>${esc(x.w)}</span>`).join('')}</div>`:''}
+ <div class="sec"><h3>How spacing works</h3><div class="how">${HOW}</div></div>`}
+const WF=[['all','All'],['New','New'],['Learning','Learning'],['Familiar','Familiar'],['Mastered','Mastered']];
+function renderWords(){$('wf').innerHTML=WF.map(f=>`<button data-f="${f[0]}" class="${wf===f[0]?'on':''}">${f[1]}</button>`).join('');
+ $('wc').innerHTML=[['all','All courses'],...COURSES.map(c=>[c.id,c.name])].map(o=>`<option value="${o[0]}"${S.wc===o[0]?' selected':''}>${o[1]}</option>`).join('');
+ const q=$('wq').value.trim().toLowerCase();
+ const xs=words.filter(x=>(S.wc==='all'||x.c===S.wc)&&(wf==='all'||lvl(box(x.w))===wf)&&(!q||x.w.includes(q)||x.d.toLowerCase().includes(q)||x.syn.some(s=>s.includes(q))));
+ $('wn').textContent=`${xs.length} ${xs.length===1?'word':'words'}${gm==='loading'?', more loading':''}`;
+ $('wl').innerHTML=xs.length?xs.slice(0,wlim).map(x=>{const r=S.words[x.w]||{b:0,c:0,x:0};return `<details class="wr"><summary><span><b>${esc(x.w)}</b><i>${esc(x.pl)}</i></span><span class="d">${esc(sd(x))}</span><span class="mb" title="${lvl(r.b)}">${[1,2,3,4,5,6].map(k=>`<i class="${r.b>=k?'f':''}"></i>`).join('')}</span></summary><div class="wd"><p>${esc(x.d)}</p><p class="s">${sent(x,true)}</p>${x.syn.length?`<p>Similar: ${x.syn.map(esc).join(', ')}</p>`:''}${x.fm.length?`<p>Related forms: ${x.fm.map(esc).join(', ')}</p>`:''}<div class="row">${spk(x.w)}<span>${lvl(r.b)} · ${cname(x)} · ${r.c} right, ${r.x} missed</span></div></div></details>`}).join(''):'<p class="empty">No words match.</p>';
+ $('wm').classList.toggle('hide',xs.length<=wlim)}
+function renderMe(){const sn=seen().length,ms=words.filter(x=>box(x.w)>=5).length;
+ const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push([i===0?'Today':d.toLocaleDateString(undefined,{weekday:'short'}),S.xp[dk(d)]||0])}
+ const mx=Math.max(S.goal,...days.map(d=>d[1]));
+ const cnt=['New','Learning','Familiar','Mastered'].map(l=>[l,words.filter(x=>lvl(box(x.w))===l).length]);
+ const cc={New:'var(--lock)',Learning:'var(--red)',Familiar:'var(--vi)',Mastered:'var(--sun)'};
+ $('me').innerHTML=`<h2 class="ttl">Your progress</h2><div class="tiles"><div class="tile"><b>${streakNow()}</b><span>Day streak</span></div><div class="tile"><b>${S.total}</b><span>Total XP</span></div><div class="tile"><b>${sn}</b><span>Words learned of ${words.length}</span></div><div class="tile"><b>${ms}</b><span>Mastered</span></div></div>
+ <div class="sec"><h3>Last 7 days</h3><div class="bars">${days.map(d=>`<div class="br"><span>${d[0]}</span><div><i style="width:${d[1]/mx*100}%;background:${d[1]>=S.goal?'var(--sun)':'var(--red)'}"></i></div><em>${d[1]}</em></div>`).join('')}</div></div>
+ <div class="sec"><h3>Word levels</h3><div class="bars">${cnt.map(c=>`<div class="br"><span>${c[0]}</span><div><i style="width:${c[1]/words.length*100}%;background:${cc[c[0]]}"></i></div><em>${c[1]}</em></div>`).join('')}</div></div>
+ <div class="sec"><h3>Settings</h3><div class="set">
+  <label for="sg">Daily goal<select id="sg">${[10,20,30,50,80].map(g=>`<option value="${g}"${S.goal===g?' selected':''}>${g} XP</option>`).join('')}</select></label>
+  <label for="ss">Sound effects<input type="checkbox" id="ss"${S.sound?' checked':''}></label>
+  <label for="sa">Unlock every lesson<input type="checkbox" id="sa"${S.all?' checked':''}></label>
+ </div></div>
+ <div class="sec"><h3>Sync across devices</h3><p class="sub" id="sy" style="margin:0"></p><div id="syf"></div></div>
+ <div class="sec"><h3>Move progress by code</h3><p class="sub" style="margin:0 0 10px">A manual backup. Copy the code here and paste it on another device or copy of the app.</p>
+  <textarea id="bk" aria-label="Progress code" placeholder="Paste a progress code here to restore"></textarea>
+  <div class="row2"><button class="btn vi" id="bc">Copy my code</button><button class="btn gh" id="br">Restore from code</button><button class="btn gh" id="bx">Reset all progress</button></div></div>`;
+ syncUI();
+ $('sg').onchange=e=>{S.goal=+e.target.value;save();renderAll()};
+ $('ss').onchange=e=>{S.sound=e.target.checked;save()};
+ $('sa').onchange=e=>{S.all=e.target.checked;save();renderAll()};
+ $('bc').onclick=()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('bk').value=c;try{navigator.clipboard.writeText(c).then(()=>toast('Code copied'),()=>toast('Select the code and copy it'))}catch(e){toast('Select the code and copy it')}};
+ $('br').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));if(!o||typeof o.words!=='object')throw 0;S=Object.assign(blank(),o);S.reset=Date.now();daily();save();renderAll();toast('Progress restored')}catch(e){toast('That code did not work')}};
+ $('bx').onclick=()=>modal('Reset everything?','Streak, XP and every word level go back to zero. This cannot be undone.',[{l:'Keep my progress',c:'gh'},{l:'Reset',f:()=>{S=blank();S.reset=Date.now();daily();save();renderAll();toast('Progress reset')}}])}
+function renderAll(){daily();head();if(view==='learn'){renderPath();renderSide()}if(view==='review')renderReview();if(view==='words')renderWords();if(view==='me')renderMe()}
+function show(v){view=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0);wlim=150;renderAll();if(v==='learn')toCur()}
+function toCur(){const c=document.querySelector('.node.cur');if(c&&c.getBoundingClientRect().top>innerHeight*.7)c.scrollIntoView({block:'center'})}
+function openNode(i){const c=course(),n=c&&c.nodes[i];if(!n)return;if(!unlocked(c,i)){toast('Finish the step before this one to open it');return}
+ const un=c.units[n.ui],lab=`${un.title}, ${n.lab.toLowerCase()}`;
+ const body=(n.k==='test'?`${n.ws.length>12?'12 of these words, picked at random, ':'All these words '}in harder formats. `:'')+n.ws.map(esc).join(', ');
+ modal(lab,body,[{l:(S.done[n.id]?'Practice again':'Start')+` +${n.k==='test'?20:10} XP`,f:()=>startSession(n.k,n.ws.map(w=>byW[w]),n)},{l:'Not now',c:'gh'}])}
+
+/* events */
+document.addEventListener('click',e=>{const t=e.target;
+ const nb=t.closest('#nav button');if(nb){show(nb.dataset.v);return}
+ const tb=t.closest('#ct button');if(tb){S.course=tb.dataset.c;save();renderPath();window.scrollTo(0,0);setTimeout(toCur,30);return}
+ const nd=t.closest('.node');if(nd){openNode(+nd.dataset.n);return}
+ const a=t.closest('[data-act]');if(a){startSession('review',reviewList(a.dataset.act==='weak'));return}
+ const f=t.closest('#wf button');if(f){wf=f.dataset.f;wlim=150;renderWords();return}
+ const sp=t.closest('[data-say]');if(sp){e.preventDefault();say(sp.dataset.say);return}
+ if(!L||!t.closest('#q'))return;
+ if(L.done)return;const q=L.items[L.i];
+ const o=t.closest('.opt');if(o){const v=o.dataset.v;SND.tap();
+  if(q.t==='se'){const k=L.sel.indexOf(v);if(k>=0)L.sel.splice(k,1);else{if(L.sel.length>=2)L.sel.shift();L.sel.push(v)}$('q').querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',L.sel.includes(b.dataset.v)));$('go').disabled=L.sel.length!==2}
+  else{L.sel=v;$('q').querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',b===o));$('go').disabled=false}return}
+ const m=t.closest('.mt');if(m&&!m.disabled)matchTap(m)});
+$('go').onclick=()=>{if(!L)return;if(L.done)next();else check()};
+$('lx').onclick=()=>{if(!L)return;if(L.end){close();return}modal('Quit this lesson?','Answers so far still count toward your review schedule, but you will not get XP or complete the step.',[{l:'Keep going',c:'vi'},{l:'Quit',c:'gh',f:()=>{applySRS();close()}}])};
+$('wq').oninput=()=>{wlim=150;renderWords()};
+$('wc').onchange=e=>{S.wc=e.target.value;wlim=150;save();renderWords()};
+$('wm').onclick=()=>{wlim+=150;renderWords()};
+document.addEventListener('keydown',e=>{if(!L||$('md').classList.contains('on'))return;
+ if(e.key==='Enter'){if(!$('go').disabled){e.preventDefault();$('go').click()}return}
+ if(e.target.tagName==='INPUT')return;
+ const n=+e.key;if(n>=1&&n<=9){const b=$('q').querySelectorAll('.opt,.mt')[n-1];if(b&&!b.disabled)b.click()}
+ if(e.key==='Escape')$('lx').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('md').classList.contains('on'))$('md').classList.remove('on')});
+
+
+/* cloud sync: one private document per signed-in person */
+const SY={ref:null,st:'local',busy:false,dirty:false,t:0,pt:0,un:null,email:''};
+const SYT={local:'Off. Progress is saved on this device only. Use the progress code below to move it by hand.',signedout:'Sign in to keep your progress in your account and pick it up on any device. Without an account, progress stays on this device.',connecting:'Connecting to your Claude account…',ready:'On. Progress saves to your account, so it follows you to any phone or laptop where you sign in.',slow:'Can’t reach sync right now. Progress is safe on this device and syncs when the connection comes back.',error:'Sync stopped on this visit. Progress is still saved on this device. Reload later to try again.'};
+function syncUI(){const e=$('sy');if(!e)return;e.textContent=SYT[SY.st]+(SY.email&&SY.st!=='signedout'?' Signed in as '+SY.email+'.':'');
+ const f=$('syf');if(!f)return;const A=window.WH_AUTH;
+ if(!A){f.innerHTML='';return}
+ if(SY.st==='signedout')f.innerHTML='<div class="auth"><input id="ae" type="email" autocomplete="email" placeholder="Email" aria-label="Email"><input id="ap" type="password" autocomplete="current-password" placeholder="Password, 6 or more characters" aria-label="Password"><div class="row2"><button class="btn vi" id="ain">Sign in</button><button class="btn gh" id="aup">Create account</button><button class="btn gh" id="are">Forgot password</button></div></div>';
+ else f.innerHTML='<div class="row2"><button class="btn gh" id="aout">Sign out</button></div>';
+ const go=(fn,ok)=>async()=>{const em=($('ae')||{}).value||'',pw=($('ap')||{}).value||'';try{await fn(em.trim(),pw);if(ok)toast(ok)}catch(x){toast(AERR[x&&x.code]||'That did not work. Check your connection and try again.')}};
+ if($('ain'))$('ain').onclick=go(A.signIn,'Signed in');
+ if($('aup'))$('aup').onclick=go(A.signUp,'Account created');
+ if($('are'))$('are').onclick=go(e=>A.reset(e),'Reset email sent');
+ if($('aout'))$('aout').onclick=go(()=>A.signOut(),'Signed out')}
+const AERR={'auth/invalid-email':'That email address looks wrong.','auth/missing-email':'Type your email first.','auth/missing-password':'Type your password.','auth/weak-password':'Use at least 6 characters.','auth/email-already-in-use':'That email already has an account. Sign in instead.','auth/invalid-credential':'Email or password is wrong.','auth/wrong-password':'Email or password is wrong.','auth/user-not-found':'No account with that email. Create one.','auth/too-many-requests':'Too many tries. Wait a minute.','auth/network-request-failed':'No connection right now.'};
+function attach(ref,email){if(SY.un){try{SY.un()}catch(e){}SY.un=null}clearTimeout(SY.t);SY.email=email||'';
+ if(!ref){SY.ref=null;SY.st=window.WH_AUTH?'signedout':'local';syncUI();return}
+ SY.ref=ref;SY.st='connecting';syncUI();
+ SY.t=setTimeout(()=>{if(SY.st==='connecting'){SY.st='slow';syncUI()}},10000);
+ SY.un=ref.onSnapshot(onRemote,()=>{clearTimeout(SY.t);SY.st='error';syncUI()})}
+window.addEventListener('wh-cloud',e=>{const d=e.detail;attach(d&&d.ref,d&&d.email)});
+function merge(a,b){
+ if((b.reset||0)>(a.ts||0))return Object.assign(blank(),b);
+ if((a.reset||0)>(b.ts||0))return a;
+ const o=Object.assign(blank(),(b.ts||0)>(a.ts||0)?b:a);
+ o.words={...(a.words||{})};for(const[w,r]of Object.entries(b.words||{})){const l=o.words[w];if(!l||(r.t||0)>(l.t||0))o.words[w]=r}
+ o.done={...(a.done||{}),...(b.done||{})};
+ o.xp={...(a.xp||{})};for(const[d,v]of Object.entries(b.xp||{}))o.xp[d]=Math.max(o.xp[d]||0,v);
+ o.total=Math.max(a.total||0,b.total||0,Object.values(o.xp).reduce((x,y)=>x+y,0));
+ const al=a.last||'',bl=b.last||'';o.last=al>bl?al:bl;o.streak=al===bl?Math.max(a.streak||0,b.streak||0):(al>bl?a.streak:b.streak);
+ const ah=a.hday||'',bh=b.hday||'';if(ah!==bh){const n=ah>bh?a:b;o.hday=n.hday;o.hearts=n.hearts}else{o.hday=ah;o.hearts=Math.min(a.hearts??5,b.hearts??5)}
+ o.ts=Math.max(a.ts||0,b.ts||0);o.reset=Math.max(a.reset||0,b.reset||0);return o}
+function push(){if(!SY.ref||SY.st!=='ready')return;clearTimeout(SY.pt);SY.pt=setTimeout(doPush,1500)}
+async function doPush(){if(SY.busy){SY.dirty=true;return}SY.busy=true;
+ try{await SY.ref.set({s:JSON.stringify(S),ts:S.ts||0})}catch(e){if(e&&e.code==='unavailable')setTimeout(push,5000);else{SY.st='error';syncUI()}}
+ SY.busy=false;if(SY.dirty){SY.dirty=false;doPush()}}
+function onRemote(snap){if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+ clearTimeout(SY.t);const first=SY.st!=='ready';SY.st='ready';syncUI();
+ if(!snap.exists){if(first&&S.ts)push();return}
+ let r;try{r=JSON.parse(snap.data().s)}catch(e){return}
+ if(!r||typeof r.words!=='object'||(r.ts||0)===(S.ts||0)&&!first)return;
+ const m=merge(S,r),before=JSON.stringify(S);
+ if(JSON.stringify(m)!==before){S=m;daily();save(false);if(!L)renderAll()}
+ if(JSON.stringify(S)!==JSON.stringify(r)){S.ts=Date.now();save(false);push()}}
+async function initSync(){try{if(!window.claude||!window.claude.use){syncUI();return}
+ const db=await window.claude.use('db'),u=await window.claude.use('user'),id=u&&await u.id();
+ if(!db||!id){SY.st='local';syncUI();return}
+ attach(db.doc('data/users/'+id+'/progress'),'')}catch(e){SY.st='local';syncUI()}}
+
+/* data + boot */
+function loadGroups(){fetch('gregmat.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{const have=new Set(words.map(x=>x.w));a.forEach(e=>{if(have.has(e[0]))return;words.push({w:e[0],p:e[1],pl:e[2],d:e[3],s:e[4],syn:[],g:e[0],f:e[5],c:'s'+e[6],u:'g'+e[7],fm:e[8]||[],nb:e.length>9})});index();buildCourses();gm='ok';if(!L)renderAll()}).catch(()=>{gm='fail';if(!L)renderAll()})}
+const start=d=>{S=d&&d.S?Object.assign(blank(),d.S):load();daily();renderAll();setTimeout(toCur,50);loadGroups();initSync()};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script type="module" src="cloud.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
