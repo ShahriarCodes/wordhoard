@@ -1,5 +1,5 @@
 // Bump this name whenever you change any file, so installed copies pick up the new version.
-const CACHE = 'wordhoard-v3';
+const CACHE = 'wordhoard-v4';
 const FILES = ['./', 'index.html', 'gregmat.json', 'cloud.js', 'firebase-config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 // Only these other hosts get cached (Firebase SDK files and fonts). Firebase data traffic is never cached.
 const CDN = ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
