@@ -12,14 +12,13 @@ if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
     const db = F.initializeFirestore(app, { localCache: F.persistentLocalCache() });
 
     window.WH_AUTH = {
+      google: () => A.signInWithPopup(auth, new A.GoogleAuthProvider()),
       signIn: (e, p) => A.signInWithEmailAndPassword(auth, e, p),
       signUp: (e, p) => A.createUserWithEmailAndPassword(auth, e, p),
       signOut: () => A.signOut(auth),
       reset: e => A.sendPasswordResetEmail(auth, e)
     };
-    // Show the sign-in form straight away; onAuthStateChanged replaces it once Firebase knows.
-    window.dispatchEvent(new CustomEvent('wh-cloud', { detail: null }));
-
+    // Firebase keeps the session on this device, so each person signs in once per device.
     A.onAuthStateChanged(auth, user => {
       if (!user) { window.dispatchEvent(new CustomEvent('wh-cloud', { detail: null })); return; }
       const ref = F.doc(db, 'users', user.uid);
@@ -28,7 +27,7 @@ if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
         onSnapshot: (next, err) => F.onSnapshot(ref,
           s => next({ exists: s.exists(), data: () => s.data(), metadata: s.metadata }), err)
       };
-      window.dispatchEvent(new CustomEvent('wh-cloud', { detail: { ref: wrapped, email: user.email } }));
+      window.dispatchEvent(new CustomEvent('wh-cloud', { detail: { ref: wrapped, email: user.email, uid: user.uid } }));
     });
   } catch (e) {
     console.warn('Sync unavailable', e);
