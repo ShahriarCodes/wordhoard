@@ -1071,9 +1071,9 @@ async function initSync(){try{if(!window.claude||!window.claude.use){syncUI();re
  attach(db.doc('data/users/'+id+'/progress'),'')}catch(e){SY.st='local';syncUI()}}
 
 /* data + boot */
-function loadGroups(){fetch('gregmat.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{const have=new Set(words.map(x=>x.w));a.forEach(e=>{if(have.has(e[0]))return;words.push({w:e[0],p:e[1],pl:e[2],d:e[3],s:e[4],syn:[],ant:[],mn:'',root:'',nu:'',g:e[0],f:e[5],c:'s'+e[6],u:'g'+e[7],fm:e[8]||[],nb:e.length>9})});index();buildCourses();gm='ok';if(!L&&!CX)renderAll()}).catch(()=>{gm='fail';if(!L&&!CX)renderAll()})}
-async function loadCore(){const r=await fetch('data/core.json');if(!r.ok)throw new Error('core '+r.status);const j=await r.json();j.words.forEach(e=>words.push(fromCore(e)));index();buildCourses();
- fetch('data/games.json').then(r=>r.ok?r.json():null).then(g=>{if(g)GAMES=g;if(!L&&!CX&&(view==='play'||view==='home'))renderAll()}).catch(()=>{})}
+function loadGroups(){fetch('gregmat.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{const have=new Set(words.map(x=>x.w));a.forEach(e=>{if(have.has(e[0]))return;words.push({w:e[0],p:e[1],pl:e[2],d:e[3],s:e[4],syn:[],ant:[],mn:'',root:'',nu:'',g:e[0],f:e[5],c:'s'+e[6],u:'g'+e[7],fm:e[8]||[],nb:e.length>9})});index();buildCourses();gm='ok';if(!L&&!CX)renderAll()}).catch(()=>{gm='fail';if(!L&&!CX)renderAll()})}
+async function loadCore(){const r=await fetch('data/core.json',{cache:'no-cache'});if(!r.ok)throw new Error('core '+r.status);const j=await r.json();j.words.forEach(e=>words.push(fromCore(e)));index();buildCourses();
+ fetch('data/games.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(g=>{if(g)GAMES=g;if(!L&&!CX&&(view==='play'||view==='home'))renderAll()}).catch(()=>{})}
 const start=async d=>{S=d&&d.S?Object.assign(blank(),d.S):load();daily();applyTheme();
  try{await loadCore()}catch(e){$('boot').innerHTML='<h2 class="ttl">Words did not load</h2><p class="sub">Check your connection and reload. If you opened index.html straight from a folder, run it from a local server instead.</p>';return}
  $('boot').remove();$('lg').innerHTML=LOGO;$('glg').innerHTML=LOGO;show(view);setTimeout(toCur,50);loadGroups();initSync()};
@@ -1082,6 +1082,13 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 }
 </script>
 <script type="module" src="cloud.js?v=6"></script>
-<script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>
+/* Service worker: checks for a new version on every load and when the tab comes back, then reloads once it takes over (after any open lesson). */
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+ const had=!!navigator.serviceWorker.controller;let done=false;
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||done)return;done=true;
+  const go=()=>{const ls=document.getElementById('ls'),cx=document.getElementById('cx');if((ls&&ls.classList.contains('on'))||(cx&&cx.classList.contains('on'))){setTimeout(go,2000);return}location.reload()};go()})}
+</script>
 </body>
 </html>
