@@ -27,7 +27,7 @@ if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
         onSnapshot: (next, err) => F.onSnapshot(ref,
           s => next({ exists: s.exists(), data: () => s.data(), metadata: s.metadata }), err)
       };
-      window.dispatchEvent(new CustomEvent('wh-cloud', { detail: { ref: wrapped, email: user.email, uid: user.uid } }));
+      window.dispatchEvent(new CustomEvent('wh-cloud', { detail: { ref: wrapped, email: user.email, uid: user.uid, name: user.displayName || '' } }));
     });
   } catch (e) {
     console.warn('Sync unavailable', e);

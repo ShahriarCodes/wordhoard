@@ -1,0 +1,325 @@
+{
+ "version": 1,
+ "connections": [
+  {
+   "groups": [
+    {
+     "label": "Talk too much",
+     "words": [
+      "garrulous",
+      "loquacious",
+      "voluble",
+      "verbose"
+     ]
+    },
+    {
+     "label": "Use few words",
+     "words": [
+      "laconic",
+      "terse",
+      "pithy",
+      "taciturn"
+     ]
+    },
+    {
+     "label": "Refuse to budge",
+     "words": [
+      "obdurate",
+      "intransigent",
+      "recalcitrant",
+      "obstinate"
+     ]
+    },
+    {
+     "label": "Heap praise on",
+     "words": [
+      "lionize",
+      "extol",
+      "laud",
+      "venerate"
+     ]
+    }
+   ]
+  },
+  {
+   "groups": [
+    {
+     "label": "Make a bad thing better",
+     "words": [
+      "ameliorate",
+      "mitigate",
+      "alleviate",
+      "assuage"
+     ]
+    },
+    {
+     "label": "Calm someone down",
+     "words": [
+      "placate",
+      "mollify",
+      "pacify",
+      "appease"
+     ]
+    },
+    {
+     "label": "Harmful",
+     "words": [
+      "pernicious",
+      "deleterious",
+      "noxious",
+      "inimical"
+     ]
+    },
+    {
+     "label": "Scold harshly",
+     "words": [
+      "castigate",
+      "chastise",
+      "berate",
+      "upbraid"
+     ]
+    }
+   ]
+  },
+  {
+   "groups": [
+    {
+     "label": "Dull and unoriginal",
+     "words": [
+      "banal",
+      "trite",
+      "hackneyed",
+      "pedestrian"
+     ]
+    },
+    {
+     "label": "Lazy or sluggish",
+     "words": [
+      "indolent",
+      "lethargic",
+      "sluggish",
+      "languid"
+     ]
+    },
+    {
+     "label": "Bubbly and cheerful",
+     "words": [
+      "ebullient",
+      "buoyant",
+      "vivacious",
+      "jocund"
+     ]
+    },
+    {
+     "label": "Ready to fight",
+     "words": [
+      "truculent",
+      "belligerent",
+      "pugnacious",
+      "contentious"
+     ]
+    }
+   ]
+  },
+  {
+   "groups": [
+    {
+     "label": "Done in secret",
+     "words": [
+      "clandestine",
+      "covert",
+      "surreptitious",
+      "furtive"
+     ]
+    },
+    {
+     "label": "Hard to understand",
+     "words": [
+      "esoteric",
+      "arcane",
+      "abstruse",
+      "recondite"
+     ]
+    },
+    {
+     "label": "Crystal clear",
+     "words": [
+      "lucid",
+      "limpid",
+      "pellucid",
+      "intelligible"
+     ]
+    },
+    {
+     "label": "Fake",
+     "words": [
+      "spurious",
+      "bogus",
+      "phony",
+      "counterfeit"
+     ]
+    }
+   ]
+  },
+  {
+   "groups": [
+    {
+     "label": "Waste money",
+     "words": [
+      "prodigal",
+      "profligate",
+      "spendthrift",
+      "extravagant"
+     ]
+    },
+    {
+     "label": "Tight with money",
+     "words": [
+      "parsimonious",
+      "miserly",
+      "penurious",
+      "stinting"
+     ]
+    },
+    {
+     "label": "Generous",
+     "words": [
+      "magnanimous",
+      "munificent",
+      "benevolent",
+      "beneficent"
+     ]
+    },
+    {
+     "label": "Careful about danger",
+     "words": [
+      "wary",
+      "chary",
+      "circumspect",
+      "vigilant"
+     ]
+    }
+   ]
+  },
+  {
+   "groups": [
+    {
+     "label": "Gone fast",
+     "words": [
+      "ephemeral",
+      "transient",
+      "evanescent",
+      "transitory"
+     ]
+    },
+    {
+     "label": "Changes on a whim",
+     "words": [
+      "capricious",
+      "mercurial",
+      "fickle",
+      "volatile"
+     ]
+    },
+    {
+     "label": "Just beginning",
+     "words": [
+      "nascent",
+      "inchoate",
+      "fledgling",
+      "rudimentary"
+     ]
+    },
+    {
+     "label": "Full of themselves",
+     "words": [
+      "haughty",
+      "imperious",
+      "pretentious",
+      "sanctimonious"
+     ]
+    }
+   ]
+  },
+  {
+   "groups": [
+    {
+     "label": "Suck up to power",
+     "words": [
+      "obsequious",
+      "sycophant",
+      "fawn",
+      "grovel"
+     ]
+    },
+    {
+     "label": "Coax or sweet-talk",
+     "words": [
+      "cajole",
+      "wheedle",
+      "inveigle",
+      "beguile"
+     ]
+    },
+    {
+     "label": "Attack in words",
+     "words": [
+      "excoriate",
+      "lambaste",
+      "denounce",
+      "decry"
+     ]
+    },
+    {
+     "label": "Praise publicly",
+     "words": [
+      "acclaim",
+      "laud",
+      "tout",
+      "extol"
+     ]
+    }
+   ]
+  },
+  {
+   "groups": [
+    {
+     "label": "Take it back",
+     "words": [
+      "rescind",
+      "recant",
+      "repudiate",
+      "abjure"
+     ]
+    },
+    {
+     "label": "Get in the way",
+     "words": [
+      "stymie",
+      "impede",
+      "hamper",
+      "hinder"
+     ]
+    },
+    {
+     "label": "Boldly brave",
+     "words": [
+      "audacious",
+      "intrepid",
+      "plucky",
+      "mettlesome"
+     ]
+    },
+    {
+     "label": "Shy or timid",
+     "words": [
+      "diffident",
+      "timorous",
+      "retiring",
+      "skittish"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2430 @@
+{
+ "version": 1,
+ "course": "Core 120",
+ "words": [
+  {
+   "word": "ubiquitous",
+   "partOfSpeech": "adjective",
+   "definition": "present or found everywhere",
+   "sentence": "Smartphones have become so ___ that a person without one draws stares.",
+   "synonyms": [
+    "omnipresent",
+    "pervasive"
+   ],
+   "antonyms": [
+    "rare",
+    "scarce"
+   ],
+   "mnemonic": "You see it everywhere: \"you-BIQUITY\", it follows YOU wherever you go.",
+   "root": "Latin ubique, everywhere",
+   "nuance": "Ubiquitous means found everywhere. Pervasive means spreading through every part of something.",
+   "family": "omni",
+   "unit": 1,
+   "image": "data/img/ubiquitous.webp"
+  },
+  {
+   "word": "ephemeral",
+   "partOfSpeech": "adjective",
+   "definition": "lasting a very short time",
+   "sentence": "The ___ beauty of the cherry blossoms draws crowds for barely two weeks.",
+   "synonyms": [
+    "fleeting",
+    "transient"
+   ],
+   "antonyms": [
+    "enduring",
+    "permanent",
+    "lasting"
+   ],
+   "mnemonic": "Mayflies belong to the order Ephemeroptera and live about one day as adults.",
+   "root": "Greek ephemeros, lasting a day",
+   "nuance": "Ephemeral is extremely brief by nature. Transient means passing through or temporary.",
+   "family": "brief",
+   "unit": 1,
+   "image": "data/img/ephemeral.webp"
+  },
+  {
+   "word": "laconic",
+   "partOfSpeech": "adjective",
+   "definition": "using very few words",
+   "sentence": "His ___ reply, a single nod, told her nothing about how he felt.",
+   "synonyms": [
+    "terse",
+    "succinct"
+   ],
+   "antonyms": [
+    "verbose",
+    "garrulous",
+    "loquacious"
+   ],
+   "mnemonic": "LACK-onic: LACKS words.",
+   "root": "From Laconia, home of the blunt-speaking Spartans",
+   "nuance": "Laconic means few words by style. Taciturn means quiet by temperament. Reticent means holding back thoughts.",
+   "family": "quiet",
+   "unit": 1,
+   "image": "data/img/laconic.webp"
+  },
+  {
+   "word": "capricious",
+   "partOfSpeech": "adjective",
+   "definition": "given to sudden, unpredictable changes of mood or behavior",
+   "sentence": "The ___ manager praised the plan on Monday and scrapped it on Tuesday.",
+   "synonyms": [
+    "fickle",
+    "mercurial"
+   ],
+   "antonyms": [
+    "steady",
+    "constant",
+    "predictable"
+   ],
+   "mnemonic": "Picture a goat (Italian capra) leaping in random directions on a whim.",
+   "root": "Italian capriccio, a sudden whim",
+   "nuance": "Capricious means sudden, unpredictable changes. Whimsical means playful fancy without the instability.",
+   "family": "fickle",
+   "unit": 1,
+   "image": "data/img/capricious.webp"
+  },
+  {
+   "word": "obdurate",
+   "partOfSpeech": "adjective",
+   "definition": "stubbornly refusing to change one's opinion",
+   "sentence": "Despite the new evidence, the judge remained ___.",
+   "synonyms": [
+    "intransigent",
+    "obstinate"
+   ],
+   "antonyms": [
+    "yielding",
+    "amenable",
+    "tractable"
+   ],
+   "mnemonic": "OB-DURA-te: DURAble as rock, it will not budge.",
+   "root": "Latin durus, hard",
+   "nuance": "Obdurate adds hard-heartedness. Intransigent refuses to compromise in a negotiation. Recalcitrant resists authority.",
+   "family": "stubborn",
+   "unit": 1,
+   "image": "data/img/obdurate.webp"
+  },
+  {
+   "word": "prodigal",
+   "partOfSpeech": "adjective",
+   "definition": "spending money or resources freely and recklessly",
+   "sentence": "The ___ heir burned through his inheritance in three years.",
+   "synonyms": [
+    "profligate",
+    "spendthrift"
+   ],
+   "antonyms": [
+    "frugal",
+    "thrifty",
+    "parsimonious"
+   ],
+   "mnemonic": "The prodigal son in the Bible story blew his whole inheritance.",
+   "root": "Latin prodigus, wasteful",
+   "nuance": "Prodigal and profligate both waste. Profligate also suggests moral looseness.",
+   "family": "waste",
+   "unit": 1,
+   "image": "data/img/prodigal.webp"
+  },
+  {
+   "word": "enervate",
+   "partOfSpeech": "verb",
+   "definition": "to weaken or drain of energy",
+   "sentence": "The long humid afternoon seemed to ___ everyone in the office.",
+   "synonyms": [
+    "debilitate",
+    "sap"
+   ],
+   "antonyms": [
+    "energize",
+    "invigorate"
+   ],
+   "mnemonic": "It looks like ENERGIZE but means the opposite: it takes the nerve out (e-NERVE-ate).",
+   "root": "Latin e, out, plus nervus, sinew",
+   "nuance": "A classic GRE trap. Enervate never means energize.",
+   "family": "weaken",
+   "unit": 1,
+   "image": "data/img/enervate.webp"
+  },
+  {
+   "word": "lionize",
+   "partOfSpeech": "verb",
+   "definition": "to treat someone as a celebrity",
+   "sentence": "The press was quick to ___ the young founder, ignoring the company's losses.",
+   "synonyms": [
+    "celebrate",
+    "glorify"
+   ],
+   "antonyms": [
+    "belittle",
+    "denigrate"
+   ],
+   "mnemonic": "Treat someone like a LION, king of the jungle.",
+   "root": "",
+   "nuance": "Lionize means treat as a celebrity. Extol and laud mean praise in words. Venerate means deep, often religious respect.",
+   "family": "praise",
+   "unit": 1,
+   "image": "data/img/lionize.webp"
+  },
+  {
+   "word": "pedantic",
+   "partOfSpeech": "adjective",
+   "definition": "overly concerned with minor details or formal rules",
+   "sentence": "The ___ reviewer spent more time on comma placement than on the argument itself.",
+   "synonyms": [
+    "nitpicking",
+    "punctilious"
+   ],
+   "antonyms": [
+    "flexible",
+    "easygoing"
+   ],
+   "mnemonic": "The pedant is the friend who corrects your grammar in a condolence text.",
+   "root": "Italian pedante, a schoolmaster",
+   "nuance": "Pedantic shows off rules and trivia. Fastidious means exacting standards and being hard to please.",
+   "family": "pedant",
+   "unit": 1,
+   "image": "data/img/pedantic.webp"
+  },
+  {
+   "word": "venerate",
+   "partOfSpeech": "verb",
+   "definition": "to regard with great respect",
+   "sentence": "Many cultures ___ their elders as keepers of wisdom.",
+   "synonyms": [
+    "revere",
+    "esteem"
+   ],
+   "antonyms": [
+    "despise",
+    "scorn"
+   ],
+   "mnemonic": "You VENERATE the VENERABLE old monk.",
+   "root": "Latin venerari, to worship",
+   "nuance": "Venerate is reverence. Lionize is celebrity treatment.",
+   "family": "revere",
+   "unit": 1,
+   "image": "data/img/venerate.webp"
+  },
+  {
+   "word": "garrulous",
+   "partOfSpeech": "adjective",
+   "definition": "excessively talkative",
+   "sentence": "The ___ passenger narrated his entire life story before the plane left the gate.",
+   "synonyms": [
+    "loquacious",
+    "voluble"
+   ],
+   "antonyms": [
+    "taciturn",
+    "laconic",
+    "reticent"
+   ],
+   "mnemonic": "GARRULOUS sounds like GARGLE: words gargle out nonstop.",
+   "root": "Latin garrire, to chatter",
+   "nuance": "Garrulous means rambling about trivial things. Loquacious is talkative and more neutral. Vociferous means loud.",
+   "family": "talk",
+   "unit": 2,
+   "image": "data/img/garrulous.webp"
+  },
+  {
+   "word": "taciturn",
+   "partOfSpeech": "adjective",
+   "definition": "habitually quiet and reserved in speech",
+   "sentence": "The ___ farmer rarely said more than a few words at dinner.",
+   "synonyms": [
+    "reticent",
+    "uncommunicative"
+   ],
+   "antonyms": [
+    "garrulous",
+    "loquacious",
+    "voluble"
+   ],
+   "mnemonic": "TACIT + TURN: never takes a turn to talk, stays tacit.",
+   "root": "Latin tacere, to be silent",
+   "nuance": "Taciturn is a temperament. Laconic is a speaking style.",
+   "family": "quiet",
+   "unit": 2,
+   "image": "data/img/taciturn.webp"
+  },
+  {
+   "word": "esoteric",
+   "partOfSpeech": "adjective",
+   "definition": "understood by only a small group with specialized knowledge",
+   "sentence": "The lecture was so ___ that only two people in the audience followed it.",
+   "synonyms": [
+    "arcane",
+    "abstruse"
+   ],
+   "antonyms": [
+    "mainstream",
+    "accessible",
+    "popular"
+   ],
+   "mnemonic": "ESO means inner in Greek: knowledge for the inner circle only.",
+   "root": "Greek esoteros, inner",
+   "nuance": "Esoteric means limited to insiders. Arcane means secret or mysterious. Abstruse means hard to understand.",
+   "family": "obscure",
+   "unit": 2,
+   "image": "data/img/esoteric.webp"
+  },
+  {
+   "word": "mollify",
+   "partOfSpeech": "verb",
+   "definition": "to calm or soothe someone's anger",
+   "sentence": "The airline tried to ___ stranded travelers with meal vouchers.",
+   "synonyms": [
+    "placate",
+    "appease"
+   ],
+   "antonyms": [
+    "provoke",
+    "enrage",
+    "incense"
+   ],
+   "mnemonic": "Molly the nanny softens (Latin mollis, soft) every tantrum.",
+   "root": "Latin mollis, soft",
+   "nuance": "Mollify softens anger. Placate makes concessions to calm someone. Appease gives in to demands.",
+   "family": "placate",
+   "unit": 2,
+   "image": "data/img/mollify.webp"
+  },
+  {
+   "word": "placate",
+   "partOfSpeech": "verb",
+   "definition": "to make less angry by making concessions",
+   "sentence": "The senator tried to ___ protesters by promising a review.",
+   "synonyms": [
+    "pacify",
+    "appease"
+   ],
+   "antonyms": [
+    "provoke",
+    "antagonize",
+    "enrage"
+   ],
+   "mnemonic": "PLACE A CAKE in front of an angry person.",
+   "root": "Latin placare, to calm",
+   "nuance": "Placate calms someone by giving them something.",
+   "family": "placate",
+   "unit": 2,
+   "image": "data/img/placate.webp"
+  },
+  {
+   "word": "ameliorate",
+   "partOfSpeech": "verb",
+   "definition": "to make something bad better",
+   "sentence": "New drainage helped ___ the flooding in the lower town.",
+   "synonyms": [
+    "improve",
+    "alleviate"
+   ],
+   "antonyms": [
+    "worsen",
+    "exacerbate"
+   ],
+   "mnemonic": "MELIOR means better (French meilleur): ameliorate makes it better.",
+   "root": "Latin melior, better",
+   "nuance": "Ameliorate improves a bad situation. Mitigate makes it less severe. Assuage eases a feeling.",
+   "family": "ease",
+   "unit": 2,
+   "image": "data/img/ameliorate.webp"
+  },
+  {
+   "word": "exacerbate",
+   "partOfSpeech": "verb",
+   "definition": "to make a problem worse",
+   "sentence": "Cutting the budget will only ___ the staffing shortage.",
+   "synonyms": [
+    "aggravate",
+    "worsen"
+   ],
+   "antonyms": [
+    "ameliorate",
+    "mitigate",
+    "alleviate"
+   ],
+   "mnemonic": "EX-ACERB-ate: adds ACERBIC acid to the wound.",
+   "root": "Latin acerbus, harsh",
+   "nuance": "Exacerbate makes an existing problem worse. It cannot create one from nothing.",
+   "family": "worsen",
+   "unit": 2,
+   "image": "data/img/exacerbate.webp"
+  },
+  {
+   "word": "assuage",
+   "partOfSpeech": "verb",
+   "definition": "to make an unpleasant feeling less intense",
+   "sentence": "Nothing she said could ___ his guilt.",
+   "synonyms": [
+    "relieve",
+    "allay"
+   ],
+   "antonyms": [
+    "intensify",
+    "aggravate"
+   ],
+   "mnemonic": "A SWEET (Latin suavis) drink assuages your thirst.",
+   "root": "Latin suavis, sweet",
+   "nuance": "Assuage targets feelings and appetites: guilt, thirst, fear.",
+   "family": "ease",
+   "unit": 2,
+   "image": "data/img/assuage.webp"
+  },
+  {
+   "word": "dogmatic",
+   "partOfSpeech": "adjective",
+   "definition": "insisting that one's beliefs are undeniably true",
+   "sentence": "His ___ stance left no room for debate.",
+   "synonyms": [
+    "doctrinaire",
+    "opinionated"
+   ],
+   "antonyms": [
+    "open-minded",
+    "flexible"
+   ],
+   "mnemonic": "DOGMA is a rule you are told never to question.",
+   "root": "Greek dogma, belief",
+   "nuance": "Dogmatic insists its beliefs are true. Obdurate and intransigent refuse to change or compromise.",
+   "family": "dogma",
+   "unit": 2,
+   "image": "data/img/dogmatic.webp"
+  },
+  {
+   "word": "equivocate",
+   "partOfSpeech": "verb",
+   "definition": "to use vague language to avoid committing to anything",
+   "sentence": "When asked about the layoffs, the CEO chose to ___.",
+   "synonyms": [
+    "prevaricate",
+    "hedge"
+   ],
+   "antonyms": [
+    "commit",
+    "clarify"
+   ],
+   "mnemonic": "EQUI-VOCAL: two equal voices, so nobody can pin down which one you meant.",
+   "root": "Latin aequus, equal, plus vocare, to call",
+   "nuance": "Equivocate uses ambiguous words. Prevaricate dodges or bends the truth. Dissemble hides real feelings.",
+   "family": "evade",
+   "unit": 2,
+   "image": "data/img/equivocate.webp"
+  },
+  {
+   "word": "anomaly",
+   "partOfSpeech": "noun",
+   "definition": "something that deviates from what is normal",
+   "sentence": "The warm day in January was a statistical ___, not a trend.",
+   "synonyms": [
+    "aberration",
+    "irregularity"
+   ],
+   "antonyms": [
+    "norm",
+    "standard"
+   ],
+   "mnemonic": "A-NOMALY: not normal (Greek a, not, plus homalos, even).",
+   "root": "Greek anomalia, unevenness",
+   "nuance": "Anomaly is the thing. Aberrant is the adjective for straying from the norm.",
+   "family": "anomaly",
+   "unit": 3,
+   "image": "data/img/anomaly.webp"
+  },
+  {
+   "word": "alacrity",
+   "partOfSpeech": "noun",
+   "definition": "brisk and cheerful readiness",
+   "sentence": "She accepted the invitation with ___, already packing before the call ended.",
+   "synonyms": [
+    "eagerness",
+    "promptness"
+   ],
+   "antonyms": [
+    "reluctance",
+    "apathy"
+   ],
+   "mnemonic": "Sounds like \"all-a-quickly\": eager and fast.",
+   "root": "Latin alacer, brisk",
+   "nuance": "Alacrity is cheerful readiness, not just speed.",
+   "family": "eager",
+   "unit": 3,
+   "image": "data/img/alacrity.webp"
+  },
+  {
+   "word": "apathy",
+   "partOfSpeech": "noun",
+   "definition": "lack of interest or concern",
+   "sentence": "Voter ___ kept turnout below thirty percent.",
+   "synonyms": [
+    "indifference",
+    "unconcern"
+   ],
+   "antonyms": [
+    "enthusiasm",
+    "zeal",
+    "interest"
+   ],
+   "mnemonic": "A-PATHY: without pathos, without feeling.",
+   "root": "Greek a, without, plus pathos, feeling",
+   "nuance": "Apathy is lack of interest. Torpor is lack of activity.",
+   "family": "apathy",
+   "unit": 3,
+   "image": "data/img/apathy.webp"
+  },
+  {
+   "word": "candor",
+   "partOfSpeech": "noun",
+   "definition": "the quality of being open and honest",
+   "sentence": "I appreciated the doctor's ___ about the risks.",
+   "synonyms": [
+    "frankness",
+    "forthrightness"
+   ],
+   "antonyms": [
+    "deceit",
+    "duplicity",
+    "evasiveness"
+   ],
+   "mnemonic": "Like a CANDID camera: no acting, just the honest truth.",
+   "root": "Latin candidus, white or pure",
+   "nuance": "Candor is honest openness. Ingenuous is innocent openness.",
+   "family": "candor",
+   "unit": 3,
+   "image": "data/img/candor.webp"
+  },
+  {
+   "word": "hubris",
+   "partOfSpeech": "noun",
+   "definition": "excessive pride or self-confidence",
+   "sentence": "The general's ___ led him to ignore his scouts' warnings.",
+   "synonyms": [
+    "arrogance",
+    "conceit"
+   ],
+   "antonyms": [
+    "humility",
+    "modesty"
+   ],
+   "mnemonic": "The Greek hero's pride right before the gods knock him down.",
+   "root": "Greek hybris, outrageous pride",
+   "nuance": "Hubris is pride that invites a fall. Arrogance is general superiority.",
+   "family": "pride",
+   "unit": 3,
+   "image": "data/img/hubris.webp"
+  },
+  {
+   "word": "paucity",
+   "partOfSpeech": "noun",
+   "definition": "the presence of something in very small amounts",
+   "sentence": "The ___ of reliable data made any conclusion premature.",
+   "synonyms": [
+    "scarcity",
+    "dearth"
+   ],
+   "antonyms": [
+    "abundance",
+    "profusion",
+    "plethora"
+   ],
+   "mnemonic": "A PAUper's city has very little of anything.",
+   "root": "Latin paucus, few",
+   "nuance": "Paucity and dearth both mean too little. Dearth more often describes something needed.",
+   "family": "scarce",
+   "unit": 3,
+   "image": "data/img/paucity.webp"
+  },
+  {
+   "word": "dearth",
+   "partOfSpeech": "noun",
+   "definition": "a scarcity or lack of something",
+   "sentence": "There is a ___ of affordable housing in the city.",
+   "synonyms": [
+    "shortage",
+    "paucity"
+   ],
+   "antonyms": [
+    "abundance",
+    "glut",
+    "surplus"
+   ],
+   "mnemonic": "DEARTH is one letter from DEATH: death by shortage.",
+   "root": "Old English, from dear (costly): scarce things cost more",
+   "nuance": "Dearth stresses a painful lack.",
+   "family": "scarce",
+   "unit": 3,
+   "image": "data/img/dearth.webp"
+  },
+  {
+   "word": "zeal",
+   "partOfSpeech": "noun",
+   "definition": "great energy or enthusiasm for a cause",
+   "sentence": "The new recruits attacked the project with ___.",
+   "synonyms": [
+    "fervor",
+    "ardor"
+   ],
+   "antonyms": [
+    "apathy",
+    "indifference"
+   ],
+   "mnemonic": "A zealot is a person with far too much zeal.",
+   "root": "Greek zelos, eager rivalry",
+   "nuance": "Zeal is the energy. A zealot is the person who has too much of it.",
+   "family": "zeal",
+   "unit": 3,
+   "image": "data/img/zeal.webp"
+  },
+  {
+   "word": "acumen",
+   "partOfSpeech": "noun",
+   "definition": "the ability to make good judgments quickly",
+   "sentence": "Her business ___ turned a failing shop into a regional chain.",
+   "synonyms": [
+    "shrewdness",
+    "astuteness"
+   ],
+   "antonyms": [
+    "ineptitude",
+    "obtuseness"
+   ],
+   "mnemonic": "ACU-MEN: ACUTE MENtal sharpness.",
+   "root": "Latin acuere, to sharpen",
+   "nuance": "Acumen is quick, sharp judgment, often in business. Sagacious is wisdom over the long view.",
+   "family": "acumen",
+   "unit": 3,
+   "image": "data/img/acumen.webp"
+  },
+  {
+   "word": "pragmatic",
+   "partOfSpeech": "adjective",
+   "definition": "dealing with things sensibly and realistically",
+   "sentence": "Rather than chase the ideal design, they took a ___ approach and shipped what worked.",
+   "synonyms": [
+    "practical",
+    "realistic"
+   ],
+   "antonyms": [
+    "idealistic",
+    "quixotic",
+    "impractical"
+   ],
+   "mnemonic": "PRAGMATIC: PRActical MATters first.",
+   "root": "Greek pragma, deed",
+   "nuance": "Pragmatic is the opposite of quixotic.",
+   "family": "pragmatic",
+   "unit": 3,
+   "image": "data/img/pragmatic.webp"
+  },
+  {
+   "word": "austere",
+   "partOfSpeech": "adjective",
+   "definition": "severe or strict; without decoration",
+   "sentence": "The monk's ___ cell held only a cot and a candle.",
+   "synonyms": [
+    "spartan",
+    "ascetic"
+   ],
+   "antonyms": [
+    "ornate",
+    "lavish",
+    "luxurious"
+   ],
+   "mnemonic": "AUSTERE sounds like A-STERN: stern and bare.",
+   "root": "Greek austeros, harsh",
+   "nuance": "Austere means severe and plain. Spartan means bare essentials. Ascetic means self-denial for spiritual reasons.",
+   "family": "austere",
+   "unit": 4,
+   "image": "data/img/austere.webp"
+  },
+  {
+   "word": "banal",
+   "partOfSpeech": "adjective",
+   "definition": "so lacking in originality as to be boring",
+   "sentence": "The film's ___ dialogue undercut its striking visuals.",
+   "synonyms": [
+    "trite",
+    "hackneyed"
+   ],
+   "antonyms": [
+    "original",
+    "novel",
+    "fresh"
+   ],
+   "mnemonic": "BANAL like BANANA: the most ordinary fruit in every lunchbox.",
+   "root": "French banal, common to all",
+   "nuance": "Banal is boring because unoriginal. Trite is overused to death. Insipid is bland. Mundane is everyday. Prosaic is unpoetic.",
+   "family": "dull",
+   "unit": 4,
+   "image": "data/img/banal.webp"
+  },
+  {
+   "word": "trite",
+   "partOfSpeech": "adjective",
+   "definition": "overused to the point of losing its impact",
+   "sentence": "The speech was full of ___ phrases like 'think outside the box.'",
+   "synonyms": [
+    "clichéd",
+    "hackneyed"
+   ],
+   "antonyms": [
+    "original",
+    "fresh",
+    "novel"
+   ],
+   "mnemonic": "TRITE: TRIed and Tired.",
+   "root": "Latin tritus, worn out",
+   "nuance": "Trite is worn out from overuse, like a cliché.",
+   "family": "dull",
+   "unit": 4,
+   "image": "data/img/trite.webp"
+  },
+  {
+   "word": "cogent",
+   "partOfSpeech": "adjective",
+   "definition": "clear, logical, and convincing",
+   "sentence": "She made a ___ case for raising the minimum wage.",
+   "synonyms": [
+    "convincing",
+    "persuasive"
+   ],
+   "antonyms": [
+    "weak",
+    "unconvincing",
+    "specious"
+   ],
+   "mnemonic": "A cogent argument makes the COGS in your brain click: you are convinced.",
+   "root": "Latin cogere, to compel",
+   "nuance": "Cogent means convincing. Lucid means easy to follow. An argument can be lucid but not cogent.",
+   "family": "clear",
+   "unit": 4,
+   "image": "data/img/cogent.webp"
+  },
+  {
+   "word": "didactic",
+   "partOfSpeech": "adjective",
+   "definition": "intended to teach, often in a preachy way",
+   "sentence": "The novel's ___ tone made every chapter feel like a sermon.",
+   "synonyms": [
+    "moralizing",
+    "instructive"
+   ],
+   "antonyms": [
+    "entertaining"
+   ],
+   "mnemonic": "DIDACTIC: \"DID you get the lesson?\" on every page.",
+   "root": "Greek didaskein, to teach",
+   "nuance": "Didactic often carries a preachy tone.",
+   "family": "didactic",
+   "unit": 4,
+   "image": "data/img/didactic.webp"
+  },
+  {
+   "word": "eclectic",
+   "partOfSpeech": "adjective",
+   "definition": "drawing from a wide range of sources",
+   "sentence": "Her ___ playlist jumped from Bach to Afrobeat.",
+   "synonyms": [
+    "diverse",
+    "wide-ranging"
+   ],
+   "antonyms": [
+    "uniform",
+    "homogeneous",
+    "narrow"
+   ],
+   "mnemonic": "ECLECTIC like ELECT: you elect pieces from many sources.",
+   "root": "Greek eklegein, to pick out",
+   "nuance": "Eclectic means drawn from many sources. Disparate means fundamentally different from each other.",
+   "family": "varied",
+   "unit": 4,
+   "image": "data/img/eclectic.webp"
+  },
+  {
+   "word": "fastidious",
+   "partOfSpeech": "adjective",
+   "definition": "very attentive to detail and hard to please",
+   "sentence": "The ___ chef rejected any plate with a smudge on the rim.",
+   "synonyms": [
+    "exacting",
+    "finicky"
+   ],
+   "antonyms": [
+    "careless",
+    "sloppy",
+    "slovenly"
+   ],
+   "mnemonic": "So fussy that even fast food has to be perfect.",
+   "root": "Latin fastidium, disgust",
+   "nuance": "Fastidious means exacting and hard to please. Pedantic means showing off rules.",
+   "family": "pedant",
+   "unit": 4,
+   "image": "data/img/fastidious.webp"
+  },
+  {
+   "word": "gregarious",
+   "partOfSpeech": "adjective",
+   "definition": "fond of company; sociable",
+   "sentence": "The ___ host knew every guest by name.",
+   "synonyms": [
+    "sociable",
+    "outgoing"
+   ],
+   "antonyms": [
+    "antisocial",
+    "reclusive",
+    "introverted"
+   ],
+   "mnemonic": "GREG is always out with his flock (Latin grex) of friends.",
+   "root": "Latin grex, flock",
+   "nuance": "Gregarious means loves company. Congenial means pleasant to be with.",
+   "family": "social",
+   "unit": 4,
+   "image": "data/img/gregarious.webp"
+  },
+  {
+   "word": "inimical",
+   "partOfSpeech": "adjective",
+   "definition": "harmful or hostile",
+   "sentence": "Constant noise is ___ to concentration.",
+   "synonyms": [
+    "detrimental",
+    "hostile"
+   ],
+   "antonyms": [
+    "friendly",
+    "beneficial",
+    "favorable"
+   ],
+   "mnemonic": "IN-IMICAL sounds like ENEMY-cal: enemy-like.",
+   "root": "Latin inimicus, enemy",
+   "nuance": "Inimical means harmful or hostile. Pernicious means harmful in a subtle way.",
+   "family": "harm",
+   "unit": 4,
+   "image": "data/img/inimical.webp"
+  },
+  {
+   "word": "insipid",
+   "partOfSpeech": "adjective",
+   "definition": "lacking flavor, interest, or vigor",
+   "sentence": "The soup was ___, and so was the conversation.",
+   "synonyms": [
+    "bland",
+    "vapid"
+   ],
+   "antonyms": [
+    "flavorful",
+    "engaging",
+    "lively"
+   ],
+   "mnemonic": "IN-SIP-ID: one sip and there is no taste at all.",
+   "root": "Latin in, not, plus sapidus, tasty",
+   "nuance": "Insipid is bland. Banal is unoriginal.",
+   "family": "dull",
+   "unit": 4,
+   "image": "data/img/insipid.webp"
+  },
+  {
+   "word": "intransigent",
+   "partOfSpeech": "adjective",
+   "definition": "unwilling to change one's views or agree",
+   "sentence": "Talks collapsed because both sides were ___.",
+   "synonyms": [
+    "uncompromising",
+    "obstinate"
+   ],
+   "antonyms": [
+    "flexible",
+    "compromising",
+    "amenable"
+   ],
+   "mnemonic": "IN-TRANS-igent: refuses every TRANSaction, will not deal.",
+   "root": "Latin in, not, plus transigere, to come to terms",
+   "nuance": "Intransigent is about refusing to compromise.",
+   "family": "stubborn",
+   "unit": 5,
+   "image": "data/img/intransigent.webp"
+  },
+  {
+   "word": "irascible",
+   "partOfSpeech": "adjective",
+   "definition": "easily made angry",
+   "sentence": "The ___ professor snapped at anyone who arrived late.",
+   "synonyms": [
+    "irritable",
+    "choleric"
+   ],
+   "antonyms": [
+    "even-tempered",
+    "placid",
+    "calm"
+   ],
+   "mnemonic": "IRA-scible: easily stirred to IRE.",
+   "root": "Latin ira, anger",
+   "nuance": "Irascible means quick-tempered by nature. Truculent means itching for a fight.",
+   "family": "angry",
+   "unit": 5,
+   "image": "data/img/irascible.webp"
+  },
+  {
+   "word": "lucid",
+   "partOfSpeech": "adjective",
+   "definition": "expressed clearly; easy to follow",
+   "sentence": "Her ___ explanation made the proof suddenly obvious.",
+   "synonyms": [
+    "clear",
+    "intelligible"
+   ],
+   "antonyms": [
+    "opaque",
+    "obscure",
+    "muddled"
+   ],
+   "mnemonic": "LUCID, like LUCENT: light shines straight through.",
+   "root": "Latin lux, light",
+   "nuance": "Lucid means easy to follow. Cogent means convincing.",
+   "family": "clear",
+   "unit": 5,
+   "image": "data/img/lucid.webp"
+  },
+  {
+   "word": "magnanimous",
+   "partOfSpeech": "adjective",
+   "definition": "generous or forgiving, especially toward a rival",
+   "sentence": "In a ___ gesture, the winner praised her opponent's campaign.",
+   "synonyms": [
+    "generous",
+    "benevolent"
+   ],
+   "antonyms": [
+    "petty",
+    "vindictive",
+    "mean-spirited"
+   ],
+   "mnemonic": "MAGNA ANIMUS: a great soul, big enough to forgive a rival.",
+   "root": "Latin magnus, great, plus animus, soul",
+   "nuance": "Magnanimous means generous in spirit, especially to a rival. Munificent means generous with money.",
+   "family": "generous",
+   "unit": 5,
+   "image": "data/img/magnanimous.webp"
+  },
+  {
+   "word": "mundane",
+   "partOfSpeech": "adjective",
+   "definition": "lacking interest; dull and ordinary",
+   "sentence": "He longed to escape the ___ routine of commuting and paperwork.",
+   "synonyms": [
+    "humdrum",
+    "prosaic"
+   ],
+   "antonyms": [
+    "extraordinary",
+    "exotic",
+    "remarkable"
+   ],
+   "mnemonic": "MUNDANE sounds like MONDAY: ordinary routine.",
+   "root": "Latin mundus, world",
+   "nuance": "Mundane means everyday and dull.",
+   "family": "dull",
+   "unit": 5,
+   "image": "data/img/mundane.webp"
+  },
+  {
+   "word": "obsequious",
+   "partOfSpeech": "adjective",
+   "definition": "excessively eager to please or obey",
+   "sentence": "The ___ waiter hovered so closely that the diners felt watched.",
+   "synonyms": [
+    "sycophantic",
+    "servile"
+   ],
+   "antonyms": [
+    "domineering",
+    "assertive",
+    "haughty"
+   ],
+   "mnemonic": "OB-SEQU-ious: follows (Latin sequi) the boss everywhere.",
+   "root": "Latin sequi, to follow",
+   "nuance": "Obsequious describes the behavior. A sycophant is the person.",
+   "family": "fawn",
+   "unit": 5,
+   "image": "data/img/obsequious.webp"
+  },
+  {
+   "word": "opaque",
+   "partOfSpeech": "adjective",
+   "definition": "hard to understand; not transparent",
+   "sentence": "The contract's ___ language hid several fees.",
+   "synonyms": [
+    "obscure",
+    "impenetrable"
+   ],
+   "antonyms": [
+    "transparent",
+    "lucid",
+    "clear"
+   ],
+   "mnemonic": "You cannot see through a frosted window.",
+   "root": "Latin opacus, shaded",
+   "nuance": "Opaque means hard to see into or understand.",
+   "family": "obscure",
+   "unit": 5,
+   "image": "data/img/opaque.webp"
+  },
+  {
+   "word": "pervasive",
+   "partOfSpeech": "adjective",
+   "definition": "spreading widely throughout an area or group",
+   "sentence": "A ___ sense of distrust hung over the meeting.",
+   "synonyms": [
+    "widespread",
+    "prevalent"
+   ],
+   "antonyms": [
+    "rare",
+    "limited"
+   ],
+   "mnemonic": "PER + INVASIVE: invades every part.",
+   "root": "Latin pervadere, to go through",
+   "nuance": "Pervasive means spread throughout. Ubiquitous means found everywhere.",
+   "family": "omni",
+   "unit": 5,
+   "image": "data/img/pervasive.webp"
+  },
+  {
+   "word": "prosaic",
+   "partOfSpeech": "adjective",
+   "definition": "lacking poetic beauty; commonplace",
+   "sentence": "The poet turned a ___ trip to the grocery store into an elegy.",
+   "synonyms": [
+    "ordinary",
+    "unimaginative"
+   ],
+   "antonyms": [
+    "imaginative",
+    "poetic",
+    "inspired"
+   ],
+   "mnemonic": "PROSE-aic: plain prose, never poetry.",
+   "root": "Latin prosa, straightforward speech",
+   "nuance": "Prosaic means unimaginative.",
+   "family": "dull",
+   "unit": 5,
+   "image": "data/img/prosaic.webp"
+  },
+  {
+   "word": "quixotic",
+   "partOfSpeech": "adjective",
+   "definition": "idealistic in an unrealistic, impractical way",
+   "sentence": "His ___ plan to end traffic with a single app never got funding.",
+   "synonyms": [
+    "unrealistic",
+    "idealistic"
+   ],
+   "antonyms": [
+    "pragmatic",
+    "realistic",
+    "practical"
+   ],
+   "mnemonic": "Don Quixote charging at windmills he thinks are giants.",
+   "root": "From Cervantes' Don Quixote",
+   "nuance": "Quixotic means idealistic to the point of being impractical.",
+   "family": "quixotic",
+   "unit": 5,
+   "image": "data/img/quixotic.webp"
+  },
+  {
+   "word": "recalcitrant",
+   "partOfSpeech": "adjective",
+   "definition": "stubbornly uncooperative toward authority",
+   "sentence": "The ___ student refused every assignment.",
+   "synonyms": [
+    "defiant",
+    "unruly"
+   ],
+   "antonyms": [
+    "compliant",
+    "docile",
+    "tractable"
+   ],
+   "mnemonic": "RE-CALC: kicks back with the heel (Latin calx) like a mule.",
+   "root": "Latin recalcitrare, to kick back",
+   "nuance": "Recalcitrant resists authority or control.",
+   "family": "stubborn",
+   "unit": 6,
+   "image": "data/img/recalcitrant.webp"
+  },
+  {
+   "word": "reticent",
+   "partOfSpeech": "adjective",
+   "definition": "not revealing one's thoughts readily",
+   "sentence": "She was ___ about her past, changing the subject whenever it came up.",
+   "synonyms": [
+    "reserved",
+    "taciturn"
+   ],
+   "antonyms": [
+    "forthcoming",
+    "candid",
+    "communicative"
+   ],
+   "mnemonic": "RETICENT: RETains thoughts and keeps them in.",
+   "root": "Latin reticere, to keep silent",
+   "nuance": "Reticent means unwilling to share thoughts. Taciturn means quiet in general.",
+   "family": "quiet",
+   "unit": 6,
+   "image": "data/img/reticent.webp"
+  },
+  {
+   "word": "sanguine",
+   "partOfSpeech": "adjective",
+   "definition": "optimistic, especially in a difficult situation",
+   "sentence": "Despite the poor quarter, the CFO remained ___ about next year.",
+   "synonyms": [
+    "optimistic",
+    "upbeat"
+   ],
+   "antonyms": [
+    "pessimistic",
+    "gloomy",
+    "despondent"
+   ],
+   "mnemonic": "Rosy-cheeked with blood (Latin sanguis) and cheerfully optimistic.",
+   "root": "Latin sanguis, blood",
+   "nuance": "Sanguine means hopeful even when things look bad.",
+   "family": "hopeful",
+   "unit": 6,
+   "image": "data/img/sanguine.webp"
+  },
+  {
+   "word": "soporific",
+   "partOfSpeech": "adjective",
+   "definition": "tending to induce sleep",
+   "sentence": "The lecturer's ___ voice put half the room to sleep.",
+   "synonyms": [
+    "sleep-inducing",
+    "somnolent"
+   ],
+   "antonyms": [
+    "stimulating",
+    "invigorating"
+   ],
+   "mnemonic": "SOPOR means deep sleep: a soporific lecture.",
+   "root": "Latin sopor, deep sleep",
+   "nuance": "Soporific causes sleep. Somnolent means sleepy.",
+   "family": "sleep",
+   "unit": 6,
+   "image": "data/img/soporific.webp"
+  },
+  {
+   "word": "spurious",
+   "partOfSpeech": "adjective",
+   "definition": "false, though appearing genuine",
+   "sentence": "The study drew a ___ link between ice cream sales and drowning.",
+   "synonyms": [
+    "bogus",
+    "specious"
+   ],
+   "antonyms": [
+    "genuine",
+    "authentic",
+    "valid"
+   ],
+   "mnemonic": "SPURIOUS sounds like SPOOF-ious: a spoof, fake.",
+   "root": "Latin spurius, illegitimate",
+   "nuance": "Spurious means false. Specious means it looks right on the surface but is false.",
+   "family": "false",
+   "unit": 6,
+   "image": "data/img/spurious.webp"
+  },
+  {
+   "word": "tenuous",
+   "partOfSpeech": "adjective",
+   "definition": "very weak or slight",
+   "sentence": "The connection between the two events is ___ at best.",
+   "synonyms": [
+    "flimsy",
+    "slender"
+   ],
+   "antonyms": [
+    "strong",
+    "substantial",
+    "solid"
+   ],
+   "mnemonic": "Hanging by a thin (Latin tenuis) thread.",
+   "root": "Latin tenuis, thin",
+   "nuance": "Tenuous means flimsy or weak, like a link or claim.",
+   "family": "weak",
+   "unit": 6,
+   "image": "data/img/tenuous.webp"
+  },
+  {
+   "word": "torpor",
+   "partOfSpeech": "noun",
+   "definition": "a state of physical or mental inactivity",
+   "sentence": "After the holiday feast, the family sank into a contented ___.",
+   "synonyms": [
+    "lethargy",
+    "inertia"
+   ],
+   "antonyms": [
+    "vigor",
+    "energy",
+    "alacrity"
+   ],
+   "mnemonic": "The torpedo ray numbs its prey into torpor.",
+   "root": "Latin torpere, to be numb",
+   "nuance": "Torpor is inactivity. Apathy is lack of interest.",
+   "family": "sluggish",
+   "unit": 6,
+   "image": "data/img/torpor.webp"
+  },
+  {
+   "word": "vacillate",
+   "partOfSpeech": "verb",
+   "definition": "to waver between opinions or choices",
+   "sentence": "He continued to ___ between law school and a coding bootcamp.",
+   "synonyms": [
+    "waver",
+    "dither"
+   ],
+   "antonyms": [
+    "decide",
+    "commit"
+   ],
+   "mnemonic": "VACILLATE rhymes with OSCILLATE: it swings back and forth.",
+   "root": "Latin vacillare, to sway",
+   "nuance": "Vacillate means waver between choices. Equivocate means speak vaguely on purpose.",
+   "family": "waver",
+   "unit": 6,
+   "image": "data/img/vacillate.webp"
+  },
+  {
+   "word": "venal",
+   "partOfSpeech": "adjective",
+   "definition": "open to bribery",
+   "sentence": "The ___ official approved any permit for the right price.",
+   "synonyms": [
+    "corrupt",
+    "bribable"
+   ],
+   "antonyms": [
+    "incorruptible",
+    "honest",
+    "principled"
+   ],
+   "mnemonic": "VENAL like VENDING machine: put money in, get a favor out.",
+   "root": "Latin venalis, for sale",
+   "nuance": "Do not confuse venal (bribable) with venial (minor and forgivable).",
+   "family": "corrupt",
+   "unit": 6,
+   "image": "data/img/venal.webp"
+  },
+  {
+   "word": "vociferous",
+   "partOfSpeech": "adjective",
+   "definition": "loud and forceful in expressing opinions",
+   "sentence": "The plan drew ___ opposition from local residents.",
+   "synonyms": [
+    "vehement",
+    "clamorous"
+   ],
+   "antonyms": [
+    "quiet",
+    "silent",
+    "muted"
+   ],
+   "mnemonic": "VOICE-iferous: voice at full volume.",
+   "root": "Latin vox, voice, plus ferre, to carry",
+   "nuance": "Vociferous means loud and insistent. Garrulous means talkative.",
+   "family": "loud",
+   "unit": 6,
+   "image": "data/img/vociferous.webp"
+  },
+  {
+   "word": "abate",
+   "partOfSpeech": "verb",
+   "definition": "to become less intense",
+   "sentence": "We waited for the storm to ___ before driving home.",
+   "synonyms": [
+    "subside",
+    "wane"
+   ],
+   "antonyms": [
+    "intensify",
+    "escalate"
+   ],
+   "mnemonic": "The storm \"bated\" its breath and died down.",
+   "root": "Old French abattre, to beat down",
+   "nuance": "Abate is something easing on its own, like a storm or fever. Mitigate is something you do to reduce harm.",
+   "family": "ease",
+   "unit": 7,
+   "image": "data/img/abate.webp"
+  },
+  {
+   "word": "aberrant",
+   "partOfSpeech": "adjective",
+   "definition": "departing from an accepted standard",
+   "sentence": "Researchers flagged the ___ readings for review.",
+   "synonyms": [
+    "anomalous",
+    "deviant"
+   ],
+   "antonyms": [
+    "normal",
+    "typical"
+   ],
+   "mnemonic": "AB-ERR-ant: ERRS away from the norm.",
+   "root": "Latin errare, to wander",
+   "nuance": "Aberrant is the adjective. Anomaly is the noun.",
+   "family": "anomaly",
+   "unit": 7,
+   "image": "data/img/aberrant.webp"
+  },
+  {
+   "word": "bolster",
+   "partOfSpeech": "verb",
+   "definition": "to support or strengthen",
+   "sentence": "Strong sales numbers helped ___ investor confidence.",
+   "synonyms": [
+    "reinforce",
+    "buttress"
+   ],
+   "antonyms": [
+    "undermine",
+    "weaken"
+   ],
+   "mnemonic": "A bolster pillow props you up.",
+   "root": "Old English bolster, a long pillow",
+   "nuance": "Bolster means support or strengthen. Corroborate means confirm a claim.",
+   "family": "support",
+   "unit": 7,
+   "image": "data/img/bolster.webp"
+  },
+  {
+   "word": "burgeon",
+   "partOfSpeech": "verb",
+   "definition": "to grow or expand quickly",
+   "sentence": "The startup scene began to ___ after the new tax incentives.",
+   "synonyms": [
+    "flourish",
+    "proliferate"
+   ],
+   "antonyms": [
+    "wane",
+    "dwindle",
+    "shrink"
+   ],
+   "mnemonic": "A BURGER joint that grows from one shop to fifty.",
+   "root": "Old French burjon, bud",
+   "nuance": "Burgeon means grow quickly. Proliferate means multiply in number.",
+   "family": "grow",
+   "unit": 7,
+   "image": "data/img/burgeon.webp"
+  },
+  {
+   "word": "castigate",
+   "partOfSpeech": "verb",
+   "definition": "to reprimand severely",
+   "sentence": "The editor was quick to ___ reporters who missed deadlines.",
+   "synonyms": [
+    "chastise",
+    "berate"
+   ],
+   "antonyms": [
+    "praise",
+    "laud"
+   ],
+   "mnemonic": "CAST out with harsh words.",
+   "root": "Latin castigare, to punish",
+   "nuance": "Castigate is harsh scolding. Censure is formal disapproval. Denigrate is unfair belittling.",
+   "family": "scold",
+   "unit": 7,
+   "image": "data/img/castigate.webp"
+  },
+  {
+   "word": "censure",
+   "partOfSpeech": "verb",
+   "definition": "to express severe formal disapproval of",
+   "sentence": "The board voted to ___ the director for misusing funds.",
+   "synonyms": [
+    "condemn",
+    "reprimand"
+   ],
+   "antonyms": [
+    "praise",
+    "commend"
+   ],
+   "mnemonic": "Sounds like CENSOR: the official stamp of disapproval.",
+   "root": "Latin censura, judgment",
+   "nuance": "Censure is formal and official.",
+   "family": "scold",
+   "unit": 7,
+   "image": "data/img/censure.webp"
+  },
+  {
+   "word": "conciliatory",
+   "partOfSpeech": "adjective",
+   "definition": "intended to make peace or win back goodwill",
+   "sentence": "After the argument, he sent a ___ email offering to split the work.",
+   "synonyms": [
+    "appeasing",
+    "placatory"
+   ],
+   "antonyms": [
+    "antagonistic",
+    "hostile"
+   ],
+   "mnemonic": "A COUNCIL meeting to make peace.",
+   "root": "Latin conciliare, to bring together",
+   "nuance": "Conciliatory aims to restore goodwill. Placate calms anger.",
+   "family": "placate",
+   "unit": 7,
+   "image": "data/img/conciliatory.webp"
+  },
+  {
+   "word": "corroborate",
+   "partOfSpeech": "verb",
+   "definition": "to confirm or give support to a claim",
+   "sentence": "Two witnesses were able to ___ her account.",
+   "synonyms": [
+    "substantiate",
+    "verify"
+   ],
+   "antonyms": [
+    "refute",
+    "contradict",
+    "disprove"
+   ],
+   "mnemonic": "CO-ROBORATE: a co-worker's account ROBUSTLY backs yours.",
+   "root": "Latin robur, strength",
+   "nuance": "Corroborate confirms with extra evidence.",
+   "family": "confirm",
+   "unit": 7,
+   "image": "data/img/corroborate.webp"
+  },
+  {
+   "word": "deference",
+   "partOfSpeech": "noun",
+   "definition": "humble submission and respect",
+   "sentence": "Out of ___ to the elders, the youngest spoke last.",
+   "synonyms": [
+    "respect",
+    "submission"
+   ],
+   "antonyms": [
+    "disrespect",
+    "defiance"
+   ],
+   "mnemonic": "You DEFER to the expert and give way out of respect.",
+   "root": "Latin deferre, to yield",
+   "nuance": "Deference is respectful yielding. Obsequious is excessive, fawning deference.",
+   "family": "revere",
+   "unit": 7,
+   "image": "data/img/deference.webp"
+  },
+  {
+   "word": "denigrate",
+   "partOfSpeech": "verb",
+   "definition": "to criticize unfairly; to belittle",
+   "sentence": "It is easy to ___ the work of others while producing none yourself.",
+   "synonyms": [
+    "disparage",
+    "belittle"
+   ],
+   "antonyms": [
+    "praise",
+    "extol",
+    "laud"
+   ],
+   "mnemonic": "DE-NIGR-ate: blacken someone's name.",
+   "root": "Latin denigrare, to blacken",
+   "nuance": "Denigrate is unfair criticism. Castigate is harsh, deserved or not.",
+   "family": "belittle",
+   "unit": 7,
+   "image": "data/img/denigrate.webp"
+  },
+  {
+   "word": "diatribe",
+   "partOfSpeech": "noun",
+   "definition": "a forceful and bitter verbal attack",
+   "sentence": "His blog post was a ten-page ___ against modern architecture.",
+   "synonyms": [
+    "tirade",
+    "harangue"
+   ],
+   "antonyms": [
+    "eulogy",
+    "praise"
+   ],
+   "mnemonic": "One tribe's bitter speech against another tribe.",
+   "root": "Greek diatribe, discourse",
+   "nuance": "A diatribe is a bitter, often written attack. A tirade is a long angry outburst.",
+   "family": "tirade",
+   "unit": 8,
+   "image": "data/img/diatribe.webp"
+  },
+  {
+   "word": "diffident",
+   "partOfSpeech": "adjective",
+   "definition": "modest or shy from a lack of self-confidence",
+   "sentence": "The ___ intern hesitated to share her idea, which turned out to be the best one.",
+   "synonyms": [
+    "timid",
+    "self-effacing"
+   ],
+   "antonyms": [
+    "confident",
+    "assertive"
+   ],
+   "mnemonic": "DIF-FIDENT: lacks FIDELITY (faith) in yourself.",
+   "root": "Latin dis, not, plus fidere, to trust",
+   "nuance": "Diffident means shy from low confidence. Reticent means choosing not to share.",
+   "family": "quiet",
+   "unit": 8,
+   "image": "data/img/diffident.webp"
+  },
+  {
+   "word": "disparate",
+   "partOfSpeech": "adjective",
+   "definition": "essentially different in kind",
+   "sentence": "The book weaves together ___ threads of history, biology, and economics.",
+   "synonyms": [
+    "dissimilar",
+    "divergent"
+   ],
+   "antonyms": [
+    "similar",
+    "alike",
+    "homogeneous"
+   ],
+   "mnemonic": "DIS-PAR: not on par, not alike. Not the same as desperate.",
+   "root": "Latin disparare, to separate",
+   "nuance": "Disparate means fundamentally different. Eclectic means drawn from many sources.",
+   "family": "varied",
+   "unit": 8,
+   "image": "data/img/disparate.webp"
+  },
+  {
+   "word": "dissemble",
+   "partOfSpeech": "verb",
+   "definition": "to conceal one's true motives or feelings",
+   "sentence": "Asked where the money went, he chose to ___.",
+   "synonyms": [
+    "dissimulate",
+    "feign"
+   ],
+   "antonyms": [
+    "reveal",
+    "disclose"
+   ],
+   "mnemonic": "Puts on a false reSEMBLance.",
+   "root": "Old French dessembler",
+   "nuance": "Dissemble hides true feelings. Equivocate is vague on purpose.",
+   "family": "evade",
+   "unit": 8,
+   "image": "data/img/dissemble.webp"
+  },
+  {
+   "word": "ebullient",
+   "partOfSpeech": "adjective",
+   "definition": "cheerful and full of energy",
+   "sentence": "The ___ crowd sang all the way home.",
+   "synonyms": [
+    "exuberant",
+    "buoyant"
+   ],
+   "antonyms": [
+    "dour",
+    "morose",
+    "subdued"
+   ],
+   "mnemonic": "BUBBLING over (Latin bullire, to boil) with cheer.",
+   "root": "Latin ebullire, to boil over",
+   "nuance": "Ebullient means bubbly and cheerful. Fervent means passionate.",
+   "family": "cheer",
+   "unit": 8,
+   "image": "data/img/ebullient.webp"
+  },
+  {
+   "word": "enigma",
+   "partOfSpeech": "noun",
+   "definition": "a person or thing that is mysterious",
+   "sentence": "Even to his closest friends, the reclusive author remained a complete ___.",
+   "synonyms": [
+    "mystery",
+    "puzzle"
+   ],
+   "antonyms": [],
+   "mnemonic": "The Enigma machine: the WWII code few could crack.",
+   "root": "Greek ainigma, riddle",
+   "nuance": "An enigma is a person or thing. Enigmatic is the adjective.",
+   "family": "enigma",
+   "unit": 8
+  },
+  {
+   "word": "erudite",
+   "partOfSpeech": "adjective",
+   "definition": "having or showing great knowledge",
+   "sentence": "The ___ historian could quote primary sources from memory.",
+   "synonyms": [
+    "learned",
+    "scholarly"
+   ],
+   "antonyms": [
+    "ignorant",
+    "uneducated",
+    "unlettered"
+   ],
+   "mnemonic": "E-RUDE-ite: brought out of rudeness (Latin rudis, rough) into learning.",
+   "root": "Latin erudire, to instruct",
+   "nuance": "Erudite means deeply learned. Sagacious means wise in judgment.",
+   "family": "learned",
+   "unit": 8
+  },
+  {
+   "word": "exculpate",
+   "partOfSpeech": "verb",
+   "definition": "to clear from blame",
+   "sentence": "New DNA evidence served to ___ the accused.",
+   "synonyms": [
+    "exonerate",
+    "absolve"
+   ],
+   "antonyms": [
+    "incriminate",
+    "inculpate",
+    "blame"
+   ],
+   "mnemonic": "EX-CULPA: off the CULPRIT list.",
+   "root": "Latin culpa, blame",
+   "nuance": "Exculpate clears from blame. Vindicate proves someone right after doubt.",
+   "family": "clear",
+   "unit": 8
+  },
+  {
+   "word": "extol",
+   "partOfSpeech": "verb",
+   "definition": "to praise enthusiastically",
+   "sentence": "Critics were quick to ___ the novel as the best debut of the decade.",
+   "synonyms": [
+    "laud",
+    "acclaim"
+   ],
+   "antonyms": [
+    "denigrate",
+    "disparage",
+    "criticize"
+   ],
+   "mnemonic": "EXTOL sounds like EXALT: lift high with praise.",
+   "root": "Latin extollere, to raise up",
+   "nuance": "Extol and laud mean praise. Lionize means treat as a celebrity.",
+   "family": "praise",
+   "unit": 8
+  },
+  {
+   "word": "feckless",
+   "partOfSpeech": "adjective",
+   "definition": "lacking initiative or strength of character",
+   "sentence": "The ___ committee met for months and decided nothing.",
+   "synonyms": [
+    "ineffectual",
+    "incompetent"
+   ],
+   "antonyms": [
+    "effective",
+    "competent",
+    "responsible"
+   ],
+   "mnemonic": "FECK-LESS: EFFECT-less, no drive and no results.",
+   "root": "Scots feck, effect",
+   "nuance": "Feckless means weak and irresponsible. Futile describes an effort, not a person.",
+   "family": "feckless",
+   "unit": 8
+  },
+  {
+   "word": "fervent",
+   "partOfSpeech": "adjective",
+   "definition": "having or showing passionate intensity",
+   "sentence": "She is a ___ supporter of public libraries.",
+   "synonyms": [
+    "ardent",
+    "passionate"
+   ],
+   "antonyms": [
+    "apathetic",
+    "indifferent"
+   ],
+   "mnemonic": "FERVENT, like FEVER: burning with passion.",
+   "root": "Latin fervere, to boil",
+   "nuance": "Fervent means passionate. Zealous can tip into fanatical.",
+   "family": "zeal",
+   "unit": 9
+  },
+  {
+   "word": "frugal",
+   "partOfSpeech": "adjective",
+   "definition": "sparing or economical with money or food",
+   "sentence": "Their ___ habits let them retire at forty.",
+   "synonyms": [
+    "thrifty",
+    "economical"
+   ],
+   "antonyms": [
+    "prodigal",
+    "profligate",
+    "extravagant"
+   ],
+   "mnemonic": "Frugal shoppers buy FRUit only on sale.",
+   "root": "Latin frugalis, economical",
+   "nuance": "Frugal is careful and positive. Parsimonious and miserly are stingy and negative.",
+   "family": "frugal",
+   "unit": 9
+  },
+  {
+   "word": "futile",
+   "partOfSpeech": "adjective",
+   "definition": "incapable of producing any useful result",
+   "sentence": "Arguing with the automated phone system proved ___.",
+   "synonyms": [
+    "fruitless",
+    "pointless"
+   ],
+   "antonyms": [
+    "effective",
+    "fruitful",
+    "useful"
+   ],
+   "mnemonic": "Like filling a leaky (Latin futtilis) jar: pointless.",
+   "root": "Latin futtilis, leaky",
+   "nuance": "Futile describes an effort that cannot work. Feckless describes a person.",
+   "family": "futile",
+   "unit": 9
+  },
+  {
+   "word": "iconoclast",
+   "partOfSpeech": "noun",
+   "definition": "a person who attacks cherished beliefs or institutions",
+   "sentence": "The young economist was a true ___, questioning every textbook assumption.",
+   "synonyms": [
+    "rebel",
+    "dissenter"
+   ],
+   "antonyms": [
+    "conformist",
+    "traditionalist"
+   ],
+   "mnemonic": "ICON-O-CLAST: smashes (Greek klastes) icons.",
+   "root": "Greek eikon, image, plus klan, to break",
+   "nuance": "An iconoclast attacks cherished beliefs. A dissident opposes official policy.",
+   "family": "rebel",
+   "unit": 9
+  },
+  {
+   "word": "impetuous",
+   "partOfSpeech": "adjective",
+   "definition": "acting quickly without thought or care",
+   "sentence": "His ___ decision to quit by text surprised everyone.",
+   "synonyms": [
+    "rash",
+    "impulsive"
+   ],
+   "antonyms": [
+    "cautious",
+    "prudent",
+    "deliberate"
+   ],
+   "mnemonic": "All IMPETUS and no brakes.",
+   "root": "Latin impetus, attack",
+   "nuance": "Impetuous means acting without thought. Precipitate as an adjective means the same.",
+   "family": "rash",
+   "unit": 9
+  },
+  {
+   "word": "indolent",
+   "partOfSpeech": "adjective",
+   "definition": "wanting to avoid activity or exertion; lazy",
+   "sentence": "The ___ cat moved only to follow the patch of sunlight.",
+   "synonyms": [
+    "lazy",
+    "slothful"
+   ],
+   "antonyms": [
+    "industrious",
+    "diligent"
+   ],
+   "mnemonic": "IN-DOLENT: no pain (Latin dolor), so no effort.",
+   "root": "Latin in, not, plus dolere, to feel pain",
+   "nuance": "Indolent means habitually lazy. Torpor is a state of inactivity.",
+   "family": "sluggish",
+   "unit": 9
+  },
+  {
+   "word": "ingenuous",
+   "partOfSpeech": "adjective",
+   "definition": "innocent and unsuspecting",
+   "sentence": "Her ___ trust in strangers worried her parents.",
+   "synonyms": [
+    "naive",
+    "guileless"
+   ],
+   "antonyms": [
+    "disingenuous",
+    "cunning",
+    "artful"
+   ],
+   "mnemonic": "IN-GENUINE-ous: genuinely innocent. Not the same as ingenious.",
+   "root": "Latin ingenuus, freeborn, frank",
+   "nuance": "Ingenuous means innocent and trusting. Ingenious means clever.",
+   "family": "naive",
+   "unit": 9
+  },
+  {
+   "word": "laud",
+   "partOfSpeech": "verb",
+   "definition": "to praise highly",
+   "sentence": "Scientists continue to ___ her work on vaccine design.",
+   "synonyms": [
+    "acclaim",
+    "extol"
+   ],
+   "antonyms": [
+    "denigrate",
+    "criticize"
+   ],
+   "mnemonic": "LAUD sounds like LOUD: loud praise.",
+   "root": "Latin laus, praise",
+   "nuance": "Laud and extol mean the same thing.",
+   "family": "praise",
+   "unit": 9
+  },
+  {
+   "word": "malleable",
+   "partOfSpeech": "adjective",
+   "definition": "easily influenced or shaped",
+   "sentence": "Young children's opinions are highly ___.",
+   "synonyms": [
+    "pliable",
+    "impressionable"
+   ],
+   "antonyms": [
+    "rigid",
+    "intractable",
+    "obstinate"
+   ],
+   "mnemonic": "Hammer (Latin malleus, mallet) it into shape.",
+   "root": "Latin malleus, hammer",
+   "nuance": "Malleable means easily shaped or influenced. Tractable means easily controlled.",
+   "family": "pliable",
+   "unit": 9
+  },
+  {
+   "word": "nascent",
+   "partOfSpeech": "adjective",
+   "definition": "just coming into existence",
+   "sentence": "The ___ industry had few regulations and fewer profits.",
+   "synonyms": [
+    "emerging",
+    "budding"
+   ],
+   "antonyms": [
+    "mature",
+    "established",
+    "developed"
+   ],
+   "mnemonic": "NASCENT, like a NATIVITY scene: just born.",
+   "root": "Latin nasci, to be born",
+   "nuance": "Nascent means just coming into being. Inchoate means begun but not yet formed.",
+   "family": "new",
+   "unit": 9
+  },
+  {
+   "word": "penchant",
+   "partOfSpeech": "noun",
+   "definition": "a strong liking or inclination",
+   "sentence": "He has a ___ for long, overcomplicated metaphors.",
+   "synonyms": [
+    "fondness",
+    "proclivity"
+   ],
+   "antonyms": [
+    "aversion",
+    "dislike"
+   ],
+   "mnemonic": "You lean (French pencher) toward it.",
+   "root": "French pencher, to lean",
+   "nuance": "Penchant means a strong liking. Proclivity often hints at a bad tendency.",
+   "family": "liking",
+   "unit": 10
+  },
+  {
+   "word": "perfunctory",
+   "partOfSpeech": "adjective",
+   "definition": "carried out with minimal effort or reflection",
+   "sentence": "The guard gave our passports a ___ glance and waved us through.",
+   "synonyms": [
+    "cursory",
+    "superficial"
+   ],
+   "antonyms": [
+    "thorough",
+    "careful",
+    "diligent"
+   ],
+   "mnemonic": "Just enough to PERform the FUNCTion, nothing more.",
+   "root": "Latin perfungi, to get through",
+   "nuance": "Perfunctory means done with minimum effort. Cursory means hasty.",
+   "family": "cursory",
+   "unit": 10
+  },
+  {
+   "word": "placid",
+   "partOfSpeech": "adjective",
+   "definition": "calm and peaceful",
+   "sentence": "The lake was ___ at dawn, without a single ripple.",
+   "synonyms": [
+    "tranquil",
+    "serene"
+   ],
+   "antonyms": [
+    "agitated",
+    "turbulent",
+    "excitable"
+   ],
+   "mnemonic": "A placid lake with no ripples.",
+   "root": "Latin placidus, calm",
+   "nuance": "Placid means calm and undisturbed. Stolid means unemotional, even dull.",
+   "family": "calm",
+   "unit": 10
+  },
+  {
+   "word": "precipitate",
+   "partOfSpeech": "verb",
+   "definition": "to cause something to happen suddenly",
+   "sentence": "The scandal helped ___ the minister's resignation.",
+   "synonyms": [
+    "trigger",
+    "hasten"
+   ],
+   "antonyms": [
+    "prevent",
+    "forestall"
+   ],
+   "mnemonic": "Like precipitation: rain that suddenly falls.",
+   "root": "Latin praeceps, headlong",
+   "nuance": "As a verb it means trigger suddenly. As an adjective it means rash.",
+   "family": "trigger",
+   "unit": 10
+  },
+  {
+   "word": "profligate",
+   "partOfSpeech": "adjective",
+   "definition": "recklessly extravagant or wasteful",
+   "sentence": "The ___ government ran deficits even in boom years.",
+   "synonyms": [
+    "wasteful",
+    "prodigal"
+   ],
+   "antonyms": [
+    "thrifty",
+    "frugal"
+   ],
+   "mnemonic": "PRO-FLIG-ate: flinging money around like a pro.",
+   "root": "Latin profligare, to ruin",
+   "nuance": "Profligate means wasteful, often with moral looseness. Prodigal means wasteful.",
+   "family": "waste",
+   "unit": 10
+  },
+  {
+   "word": "prudent",
+   "partOfSpeech": "adjective",
+   "definition": "acting with care and thought for the future",
+   "sentence": "It would be ___ to back up your files before the update.",
+   "synonyms": [
+    "judicious",
+    "sensible"
+   ],
+   "antonyms": [
+    "reckless",
+    "rash",
+    "imprudent"
+   ],
+   "mnemonic": "PRUDENT, from provident: you see ahead.",
+   "root": "Latin providens, foreseeing",
+   "nuance": "Prudent means careful about the future. Pragmatic means practical.",
+   "family": "prudent",
+   "unit": 10
+  },
+  {
+   "word": "repudiate",
+   "partOfSpeech": "verb",
+   "definition": "to refuse to accept or be associated with",
+   "sentence": "The party moved to ___ the candidate's remarks.",
+   "synonyms": [
+    "disavow",
+    "reject"
+   ],
+   "antonyms": [
+    "embrace",
+    "accept",
+    "affirm"
+   ],
+   "mnemonic": "Publicly push it away: \"that's not mine\".",
+   "root": "Latin repudium, divorce",
+   "nuance": "Repudiate means refuse to accept or be linked with. Rescind means officially cancel.",
+   "family": "revoke",
+   "unit": 10
+  },
+  {
+   "word": "rescind",
+   "partOfSpeech": "verb",
+   "definition": "to revoke or cancel officially",
+   "sentence": "The university decided to ___ the offer after the scandal broke.",
+   "synonyms": [
+    "revoke",
+    "repeal"
+   ],
+   "antonyms": [
+    "enact",
+    "ratify",
+    "uphold"
+   ],
+   "mnemonic": "RE-SCIND: cut back (Latin scindere, to cut) a law.",
+   "root": "Latin scindere, to cut",
+   "nuance": "Rescind cancels a law or order. Repudiate rejects an idea or association.",
+   "family": "revoke",
+   "unit": 10
+  },
+  {
+   "word": "sagacious",
+   "partOfSpeech": "adjective",
+   "definition": "having keen judgment; wise",
+   "sentence": "The ___ investor sold months before the crash.",
+   "synonyms": [
+    "shrewd",
+    "astute"
+   ],
+   "antonyms": [
+    "foolish",
+    "obtuse"
+   ],
+   "mnemonic": "SAGE-acious: wise as a sage.",
+   "root": "Latin sagax, keen-sighted",
+   "nuance": "Sagacious means wise. Acumen means sharp judgment.",
+   "family": "acumen",
+   "unit": 10
+  },
+  {
+   "word": "stolid",
+   "partOfSpeech": "adjective",
+   "definition": "calm and showing little emotion",
+   "sentence": "The ___ guard did not flinch as the crowd shouted.",
+   "synonyms": [
+    "impassive",
+    "unemotional"
+   ],
+   "antonyms": [
+    "emotional",
+    "excitable",
+    "animated"
+   ],
+   "mnemonic": "STOLID sounds like STONE-SOLID: no emotion shows.",
+   "root": "Latin stolidus, dull",
+   "nuance": "Stolid means unemotional. Placid means calm.",
+   "family": "calm",
+   "unit": 10
+  },
+  {
+   "word": "sycophant",
+   "partOfSpeech": "noun",
+   "definition": "a person who flatters someone powerful for personal gain",
+   "sentence": "The king kept every ___ who would tell him he was right.",
+   "synonyms": [
+    "flatterer",
+    "toady"
+   ],
+   "antonyms": [
+    "critic"
+   ],
+   "mnemonic": "SICK-O-FAN: a sick fan who flatters the star for favors.",
+   "root": "Greek sykophantes, informer",
+   "nuance": "A sycophant is the person. Obsequious describes the behavior.",
+   "family": "fawn",
+   "unit": 11
+  },
+  {
+   "word": "tirade",
+   "partOfSpeech": "noun",
+   "definition": "a long angry speech of criticism",
+   "sentence": "The coach launched into a ___ about effort after the loss.",
+   "synonyms": [
+    "rant",
+    "diatribe"
+   ],
+   "antonyms": [
+    "eulogy",
+    "praise"
+   ],
+   "mnemonic": "A TIRING tirade that goes on and on.",
+   "root": "French tirade, a long speech",
+   "nuance": "A tirade is a long angry outburst. A diatribe is a bitter attack.",
+   "family": "tirade",
+   "unit": 11
+  },
+  {
+   "word": "tractable",
+   "partOfSpeech": "adjective",
+   "definition": "easy to control or influence",
+   "sentence": "The once-rebellious horse became ___ after months of patient training.",
+   "synonyms": [
+    "docile",
+    "manageable"
+   ],
+   "antonyms": [
+    "intractable",
+    "recalcitrant",
+    "unruly"
+   ],
+   "mnemonic": "TRACT-able: easy to pull along, like a TRACTOR pulls a cart.",
+   "root": "Latin trahere, to pull",
+   "nuance": "Tractable means easy to control. Malleable means easy to shape.",
+   "family": "pliable",
+   "unit": 11
+  },
+  {
+   "word": "truculent",
+   "partOfSpeech": "adjective",
+   "definition": "eager to argue or fight; aggressively defiant",
+   "sentence": "The ___ customer demanded to see the manager within seconds.",
+   "synonyms": [
+    "belligerent",
+    "combative"
+   ],
+   "antonyms": [
+    "gentle",
+    "amiable",
+    "cooperative"
+   ],
+   "mnemonic": "Drives like a TRUCK into every fight.",
+   "root": "Latin trux, fierce",
+   "nuance": "Truculent means eager to fight. Irascible means easily angered.",
+   "family": "angry",
+   "unit": 11
+  },
+  {
+   "word": "undermine",
+   "partOfSpeech": "verb",
+   "definition": "to weaken gradually or secretly",
+   "sentence": "Constant leaks began to ___ trust within the team.",
+   "synonyms": [
+    "subvert",
+    "sabotage"
+   ],
+   "antonyms": [
+    "bolster",
+    "strengthen",
+    "support"
+   ],
+   "mnemonic": "Dig a mine UNDER the wall until it falls.",
+   "root": "",
+   "nuance": "Undermine means weaken gradually or secretly. Stymie means block progress.",
+   "family": "undermine",
+   "unit": 11
+  },
+  {
+   "word": "vindicate",
+   "partOfSpeech": "verb",
+   "definition": "to clear of blame or prove right",
+   "sentence": "The final results seemed to ___ her unpopular strategy.",
+   "synonyms": [
+    "justify",
+    "exonerate"
+   ],
+   "antonyms": [
+    "incriminate",
+    "blame"
+   ],
+   "mnemonic": "V for victory: proved right in the end.",
+   "root": "Latin vindicare, to claim",
+   "nuance": "Vindicate proves someone right. Exculpate clears from blame.",
+   "family": "clear",
+   "unit": 11
+  },
+  {
+   "word": "whimsical",
+   "partOfSpeech": "adjective",
+   "definition": "playfully quaint or fanciful",
+   "sentence": "The café's ___ decor included teacups hanging from the ceiling.",
+   "synonyms": [
+    "fanciful",
+    "playful"
+   ],
+   "antonyms": [
+    "serious",
+    "sober"
+   ],
+   "mnemonic": "Acts on every WHIM.",
+   "root": "",
+   "nuance": "Whimsical means playful. Capricious means unpredictable.",
+   "family": "fickle",
+   "unit": 11
+  },
+  {
+   "word": "zealot",
+   "partOfSpeech": "noun",
+   "definition": "a person who is fanatical in pursuit of ideals",
+   "sentence": "Only a ___ would picket a bakery over the shape of its bagels.",
+   "synonyms": [
+    "fanatic",
+    "extremist"
+   ],
+   "antonyms": [
+    "moderate",
+    "skeptic"
+   ],
+   "mnemonic": "Too much ZEAL, all the time.",
+   "root": "Greek zelotes, zealous follower",
+   "nuance": "A zealot is the person. Zeal is the energy.",
+   "family": "zealot",
+   "unit": 11
+  },
+  {
+   "word": "obviate",
+   "partOfSpeech": "verb",
+   "definition": "to remove a need or difficulty",
+   "sentence": "The new software should ___ the need for manual data entry.",
+   "synonyms": [
+    "eliminate",
+    "preclude"
+   ],
+   "antonyms": [
+    "necessitate",
+    "require"
+   ],
+   "mnemonic": "Makes the need OBVIOUSLY disappear.",
+   "root": "Latin obviare, to meet in the way",
+   "nuance": "Obviate removes a need in advance. Preclude makes something impossible.",
+   "family": "obviate",
+   "unit": 11
+  },
+  {
+   "word": "mitigate",
+   "partOfSpeech": "verb",
+   "definition": "to make less severe",
+   "sentence": "Sea walls can ___ the damage from storm surges.",
+   "synonyms": [
+    "alleviate",
+    "lessen"
+   ],
+   "antonyms": [
+    "aggravate",
+    "exacerbate",
+    "intensify"
+   ],
+   "mnemonic": "MITTENS mitigate the cold.",
+   "root": "Latin mitigare, to soften",
+   "nuance": "Mitigate is something you do to reduce harm. Abate is something easing on its own.",
+   "family": "ease",
+   "unit": 11
+  },
+  {
+   "word": "prevaricate",
+   "partOfSpeech": "verb",
+   "definition": "to speak evasively; to avoid the truth",
+   "sentence": "When pressed for a date, the contractor began to ___.",
+   "synonyms": [
+    "dodge",
+    "equivocate"
+   ],
+   "antonyms": [
+    "clarify"
+   ],
+   "mnemonic": "PRE-VARY-cate: VARIES the story before every question.",
+   "root": "Latin praevaricari, to walk crookedly",
+   "nuance": "Prevaricate means dodge the truth. Equivocate means stay vague on purpose.",
+   "family": "evade",
+   "unit": 12
+  },
+  {
+   "word": "ostentatious",
+   "partOfSpeech": "adjective",
+   "definition": "designed to impress or attract notice",
+   "sentence": "The ___ mansion had a gold-plated fountain in the driveway.",
+   "synonyms": [
+    "showy",
+    "flamboyant"
+   ],
+   "antonyms": [
+    "modest",
+    "understated",
+    "austere"
+   ],
+   "mnemonic": "OSTENT-atious: shows off with intent.",
+   "root": "Latin ostentare, to display",
+   "nuance": "Ostentatious means showy to impress. Flamboyant means bold and colorful.",
+   "family": "showy",
+   "unit": 12
+  },
+  {
+   "word": "reconcile",
+   "partOfSpeech": "verb",
+   "definition": "to make two ideas or facts compatible",
+   "sentence": "It was hard to ___ his generous words with his stingy actions.",
+   "synonyms": [
+    "harmonize",
+    "square"
+   ],
+   "antonyms": [
+    "alienate",
+    "estrange"
+   ],
+   "mnemonic": "RE-COUNCIL: bring both sides back to the council table.",
+   "root": "Latin reconciliare, to bring together again",
+   "nuance": "Reconcile means make compatible or restore friendship.",
+   "family": "reconcile",
+   "unit": 12
+  },
+  {
+   "word": "sporadic",
+   "partOfSpeech": "adjective",
+   "definition": "occurring at irregular intervals",
+   "sentence": "Power returned, but service remained ___ for weeks.",
+   "synonyms": [
+    "intermittent",
+    "occasional"
+   ],
+   "antonyms": [
+    "constant",
+    "regular",
+    "continuous"
+   ],
+   "mnemonic": "Like SPORES, scattered here and there.",
+   "root": "Greek sporadikos, scattered",
+   "nuance": "Sporadic means scattered and irregular. Intermittent means stopping and starting.",
+   "family": "sporadic",
+   "unit": 12
+  },
+  {
+   "word": "stymie",
+   "partOfSpeech": "verb",
+   "definition": "to prevent or hinder progress",
+   "sentence": "Red tape continued to ___ the bridge project.",
+   "synonyms": [
+    "thwart",
+    "impede"
+   ],
+   "antonyms": [
+    "facilitate",
+    "enable",
+    "expedite"
+   ],
+   "mnemonic": "In golf, a ball blocking your putt.",
+   "root": "Scottish golf term",
+   "nuance": "Stymie means block progress. Undermine means weaken from below.",
+   "family": "hinder",
+   "unit": 12
+  },
+  {
+   "word": "tortuous",
+   "partOfSpeech": "adjective",
+   "definition": "full of twists; excessively complex",
+   "sentence": "The ___ mountain road took three hours to drive.",
+   "synonyms": [
+    "winding",
+    "convoluted"
+   ],
+   "antonyms": [
+    "straight",
+    "direct",
+    "straightforward"
+   ],
+   "mnemonic": "Twists like a TORTILLA wrap. Not the same as torturous.",
+   "root": "Latin torquere, to twist",
+   "nuance": "Tortuous means twisting or overly complex. Torturous means painful.",
+   "family": "twisty",
+   "unit": 12
+  },
+  {
+   "word": "vex",
+   "partOfSpeech": "verb",
+   "definition": "to annoy or worry",
+   "sentence": "Small software bugs can ___ even the most patient engineers.",
+   "synonyms": [
+    "irk",
+    "exasperate"
+   ],
+   "antonyms": [
+    "soothe",
+    "placate",
+    "mollify"
+   ],
+   "mnemonic": "The X on your face when something vexes you.",
+   "root": "Latin vexare, to shake",
+   "nuance": "Vex means annoy or worry.",
+   "family": "annoy",
+   "unit": 12
+  },
+  {
+   "word": "wary",
+   "partOfSpeech": "adjective",
+   "definition": "cautious about possible dangers",
+   "sentence": "Investors grew ___ of the company's rosy forecasts.",
+   "synonyms": [
+    "leery",
+    "cautious"
+   ],
+   "antonyms": [
+    "trusting",
+    "careless",
+    "heedless"
+   ],
+   "mnemonic": "WARY, as in BEWARE.",
+   "root": "Old English waer, aware",
+   "nuance": "Wary means cautious about danger. Chary means cautious and reluctant.",
+   "family": "wary",
+   "unit": 12
+  },
+  {
+   "word": "inchoate",
+   "partOfSpeech": "adjective",
+   "definition": "just begun and not fully formed",
+   "sentence": "Her ideas for the thesis were still ___, more hunch than argument.",
+   "synonyms": [
+    "rudimentary",
+    "embryonic"
+   ],
+   "antonyms": [
+    "developed",
+    "mature",
+    "complete"
+   ],
+   "mnemonic": "IN-CHO-ATE: still in the choosing stage, nothing formed yet.",
+   "root": "Latin inchoare, to begin",
+   "nuance": "Inchoate means begun but not yet formed. Nascent means just coming into being.",
+   "family": "new",
+   "unit": 12
+  },
+  {
+   "word": "idiosyncratic",
+   "partOfSpeech": "adjective",
+   "definition": "peculiar to an individual",
+   "sentence": "His ___ habit of reading books backward amused his friends.",
+   "synonyms": [
+    "peculiar",
+    "eccentric"
+   ],
+   "antonyms": [
+    "ordinary",
+    "conventional",
+    "typical"
+   ],
+   "mnemonic": "IDIO-SYNC: in sync only with your own (Greek idios) self.",
+   "root": "Greek idios, own",
+   "nuance": "Idiosyncratic means peculiar to one person. Eccentric means odd in general.",
+   "family": "quirky",
+   "unit": 12
+  }
+ ]
+}

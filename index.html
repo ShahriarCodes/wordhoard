@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wordhoard GRE vocab</title>
-<meta name="claude:search" content="A GRE vocabulary trainer built like a language-learning game. Walk a winding path of units and answer meaning, synonym, text completion, sentence equivalence, matching and spelling questions, then keep words fresh with spaced-repetition reviews. Courses include a core set of 120 words plus imported word groups. Tracks streaks, daily XP goals, hearts and per-word mastery, and syncs progress across devices for the signed-in owner. Similar to Duolingo-style drills for GRE verbal prep.">
+<title>GRE Prep BD</title>
+<meta name="claude:search" content="A GRE vocabulary trainer built like a language-learning game. A home dashboard shows the next lesson, daily quests, words due for spaced-repetition review, trouble words and a word of the day. Lessons walk a winding path of units with rich word cards (memory hooks, synonyms, antonyms, origins) and GRE-style questions, and a Word Arcade adds a 4x4 synonym grouping puzzle, fill-in-the-blank and mnemonic matching games. Similar to Duolingo-style drills for GRE verbal prep.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#e8452c">
 <link rel="icon" href="icon-192.png">
@@ -13,11 +13,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15121e);--ink:light-dark(#1d1a2b,#f3f0fa);--mute:light-dark(#6b6780,#a9a3be);--line:light-dark(#e6e3ee,#2f2a3e);--panel:light-dark(#f6f4fa,#1f1b2b);
---red:#e8452c;--redd:#b8301b;--vi:light-dark(#5b3fd1,#8f78ff);--vid:light-dark(#40299f,#5b3fd1);--vibg:light-dark(#ece7ff,#2a2148);
---ok:#1f9d57;--okd:#167a43;--okbg:light-dark(#dff5e8,#11301f);--okt:light-dark(#157240,#6fe3a3);
---bad:#d93636;--badd:#a92222;--badbg:light-dark(#fde3e3,#3a1717);--badt:light-dark(#a92222,#ff9a9a);
---sun:#ffc23d;--lock:light-dark(#dcd9e4,#3a3549);--lockd:light-dark(#bdb8ca,#29253a)}
+:root{color-scheme:light dark;--bg:#fff;--ink:#1d1a2b;--mute:#6b6780;--line:#e6e3ee;--panel:#f6f4fa;
+--red:#e8452c;--redd:#b8301b;--vi:#5b3fd1;--vid:#40299f;--vibg:#ece7ff;
+--ok:#1f9d57;--okd:#167a43;--okbg:#dff5e8;--okt:#157240;
+--bad:#d93636;--badd:#a92222;--badbg:#fde3e3;--badt:#a92222;
+--sun:#ffc23d;--lock:#dcd9e4;--lockd:#bdb8ca}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -43,13 +43,20 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .fl .a{fill:var(--red)}.fl .b{fill:var(--sun)}.fl.off .a,.fl.off .b{fill:var(--lock)}
 #ring circle{fill:none;stroke-width:4}#ring .t{stroke:var(--line)}#ring .p{stroke:var(--sun);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dasharray .4s}
 .hrt{fill:var(--bad)}
+.meb{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--panel);display:grid;place-items:center;flex:none}
+.meb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.meb.on{border-color:var(--red);color:var(--red)}
+@media(max-width:520px){#top{gap:10px;padding:8px 14px}#top h1{font-size:20px}.chip{font-size:15px;gap:4px}.chip svg{width:22px;height:22px}.meb{width:40px;height:40px}}
+@media(min-width:920px){body{padding-left:232px}#top h1{visibility:hidden}}
 </style>
 <header id="top">
-  <h1>wordhoard</h1>
+  <h1>GRE Prep BD</h1>
   <div class="chip" title="Day streak"><svg class="fl" id="fl" viewBox="0 0 24 24"><path class="a" d="M12 1.5c1.2 4 6.5 6.2 6.5 12.5a6.5 6.5 0 0 1-13 0c0-3.2 2-5.3 3.2-6.4 0 2.1 1 3.2 2.1 3.2C10.8 6.6 9.8 4.6 12 1.5z"/><path class="b" d="M12 12c1 2 3.2 3 3.2 5.2a3.2 3.2 0 0 1-6.4 0c0-2.2 2.2-3.2 3.2-5.2z"/></svg><span id="hS">0</span></div>
   <div class="chip" title="XP today toward your daily goal"><svg id="ring" viewBox="0 0 24 24"><circle class="t" cx="12" cy="12" r="9"/><circle class="p" cx="12" cy="12" r="9" stroke-dasharray="0 57"/></svg><span id="hX">0</span></div>
   <div class="chip" title="Hearts"><svg viewBox="0 0 24 24"><path class="hrt" d="M12 21s-8.5-5.4-8.5-11.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.5 2.8C20.5 15.6 12 21 12 21z"/></svg><span id="hH">5</span></div>
+  <button class="meb" id="meB" aria-label="Account, theme and settings" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
 </header>
+<div id="pm" class="hide" role="menu" aria-label="Account menu"></div>
 
 <style>
 main{max-width:1060px;margin:0 auto;padding:12px max(16px,4vw) 120px}
@@ -85,10 +92,59 @@ main{max-width:1060px;margin:0 auto;padding:12px max(16px,4vw) 120px}
 .card p{margin:0 0 12px;color:var(--mute);font-size:15px}
 .gbar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
 .gbar i{display:block;height:100%;background:var(--sun);border-radius:99px}
-.big{font-size:44px;font-weight:800;line-height:1;margin:0}
+.big,.card p.big{font-size:44px;font-weight:800;line-height:1;margin:0;color:var(--ink)}
 </style>
 <main>
-<section id="v-learn" class="view">
+<div id="boot" class="wrap"><p class="sub" style="padding-top:30px">Loading words…</p></div>
+<style>
+.hg{display:grid;gap:18px;margin-top:18px}
+@media(min-width:760px){.hg{grid-template-columns:repeat(2,minmax(0,1fr))}.hg .wide{grid-column:1/-1}}
+.hero{background:var(--red);color:#fff;border-radius:24px;padding:22px;box-shadow:0 6px 0 var(--redd);display:grid;gap:10px}
+.hero small{font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.hero b{font-size:24px;line-height:1.15}
+.hero p{margin:0;opacity:.92}
+.hero .btn{background:#fff;color:var(--redd);box-shadow:0 4px 0 rgb(0 0 0/.25);justify-self:start}
+.qs{display:grid;gap:10px}
+.qr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.qr .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.qr.dn .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.qr .ck svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.qr em{font-style:normal;font-weight:700;color:var(--mute);font-size:14px}
+.qr .gbar{grid-column:2/4;margin:0;height:8px}
+.wod .iw{font-size:34px;margin:0}
+.mnem{background:var(--vibg);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.mnem b{color:var(--vi);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.mnem span{font-size:17px}
+.trl{display:grid;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.trl li{display:flex;justify-content:space-between;gap:10px;font-size:15px;border-bottom:1px solid var(--line);padding:6px 0}
+.trl li em{font-style:normal;color:var(--badt);font-weight:700;font-size:14px}
+.card .btn{width:100%}
+.pbar{height:16px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
+.pbar i{display:block;height:100%;background:var(--ok)}
+.games{display:grid;gap:16px;margin-top:20px}
+@media(min-width:700px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gcard{border:2px solid var(--line);border-bottom-width:6px;border-radius:22px;padding:20px;display:grid;gap:10px;align-content:start;text-align:left;background:var(--bg)}
+.gcard .gi{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:26px;font-weight:800}
+.gcard h3{margin:0;font-size:20px}.gcard p{margin:0;color:var(--mute);font-size:15px}
+.gcard em{font-style:normal;font-weight:700;font-size:13px;color:var(--vi)}
+.wcard{display:grid;gap:12px}
+.wcard .lab{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 4px}
+.wcard .ants span{border-color:var(--badbg)}
+.nu{border-left:4px solid var(--sun);padding:6px 12px;font-size:15px}
+.exp{margin-top:18px;display:grid;gap:8px;font-size:15px}
+.exp div{background:var(--panel);border-radius:12px;padding:8px 12px}
+.exp b.y{color:var(--okt)}
+
+/* dark values written out so browsers without light-dark() still switch */
+:root[data-theme=dark] .mnem{background:#2e2715}
+:root[data-theme=dark]{--bg:#15121e;--ink:#f3f0fa;--mute:#a9a3be;--line:#2f2a3e;--panel:#1f1b2b;--vi:#8f78ff;--vid:#5b3fd1;--vibg:#2a2148;--okbg:#11301f;--okt:#6fe3a3;--badbg:#3a1717;--badt:#ff9a9a;--lock:#3a3549;--lockd:#29253a}
+:root[data-theme=dark]{--bg:#15121e;--card:#211c31;--line:#332c48;--panel:#1b1729;--sh:0 8px 24px rgb(0 0 0/.35)}
+:root[data-theme=dark] .wod{background:linear-gradient(135deg,#2b2418,#231d13)!important}
+:root[data-theme=dark] .mnem b{color:#ffd36b}
+</style>
+<section id="v-home" class="view hide"><div class="wrap" id="hm"></div></section>
+<section id="v-play" class="view hide"><div class="wrap" id="pl"></div></section>
+<section id="v-learn" class="view hide">
   <div id="home">
     <div>
       <h2 class="ttl">GRE vocabulary path</h2>
@@ -124,13 +180,17 @@ main{max-width:1060px;margin:0 auto;padding:12px max(16px,4vw) 120px}
 .seg button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700;font-size:14px}
 .seg button.on{border-color:var(--vi);background:var(--vibg);color:var(--vi)}
 .wr{border-bottom:2px solid var(--line)}
-.wr summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 4px;cursor:pointer}
+.wr summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:16px 22px;cursor:pointer}
 .wr summary::-webkit-details-marker{display:none}
 .wr summary b{font-size:18px}.wr summary i{font-style:normal;color:var(--mute);font-size:14px;margin-left:6px}
 .wr summary .d{grid-column:1;color:var(--mute);font-size:15px}
 .mb{grid-row:1/3;grid-column:2;display:flex;gap:3px;align-self:center}
 .mb i{width:8px;height:22px;border-radius:3px;background:var(--line)}.mb i.f{background:var(--sun)}
-.wd{padding:0 4px 16px;display:grid;gap:10px}
+.wd{padding:4px 22px 22px;display:grid;gap:12px}
+#wl{border:2px solid var(--line);border-radius:20px;overflow:hidden}
+#wl .wr:last-child{border-bottom:0}
+#wl .wr[open]{background:color-mix(in srgb,var(--p) 4%,var(--card))}
+@media (max-width:520px){.wr summary{padding:14px 16px}.wd{padding:4px 16px 18px}}
 .wd p{margin:0}
 .wd .s{background:var(--panel);border-radius:12px;padding:10px 14px}
 .wd .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:14px}
@@ -174,13 +234,24 @@ textarea{width:100%;min-height:90px;font-size:14px;padding:10px;border:2px solid
 #nav button{flex:0 1 150px;border:0;background:none;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--mute);position:relative;min-height:60px}
 #nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #nav button.on{color:var(--red)}
+.nlogo{display:none}
+#nav .dsk{display:none}
+@media(min-width:920px){#nav{top:0;right:auto;width:232px;flex-direction:column;justify-content:flex-start;gap:6px;border-top:0;border-right:2px solid var(--line);padding:18px 14px}
+ .nlogo{display:block;font-size:28px;font-weight:800;color:var(--red);letter-spacing:-.5px;padding:0 12px 16px}
+ #nav button,#nav .dsk{display:flex;flex:none;flex-direction:row;gap:14px;font-size:16px;padding:10px 14px;border-radius:14px;min-height:54px;border:2px solid transparent}
+ #nav button.on{background:color-mix(in srgb,var(--red) 10%,transparent);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+ #dueB{position:static!important;margin-left:auto}
+ main{padding-bottom:60px}}
 #dueB{position:absolute;top:4px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:12px;border-radius:99px;padding:0 6px;min-width:20px;text-align:center}
 </style>
 <nav id="nav">
-  <button data-v="learn" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Learn</button>
-  <button data-v="review"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg>Review<span id="dueB" class="hide"></span></button>
-  <button data-v="words"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/></svg>Words</button>
-  <button data-v="me"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Progress</button>
+  <div class="nlogo"><span id="lg"></span>GRE Prep BD</div>
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-v="learn"><svg viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h12v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/></svg>Learn</button>
+  <button data-v="review"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg>Review<span id="dueB" class="hide"></span><i class="nlk" aria-hidden="true"></i></button>
+  <button data-v="play"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13.5" r=".6"/></svg>Play<i class="nlk" aria-hidden="true"></i></button>
+  <button data-v="words"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/></svg>Words<i class="nlk" aria-hidden="true"></i></button>
+  <button data-v="me" class="dsk"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Progress<i class="nlk" aria-hidden="true"></i></button>
 </nav>
 
 <style>
@@ -260,166 +331,251 @@ textarea{width:100%;min-height:90px;font-size:14px;padding:10px;border:2px solid
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);text-align:center}
 #toast.on{opacity:1}
 </style>
+<style>
+#cx{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;overflow:auto}
+#cx.on{display:flex}
+#cx .in{max-width:640px;width:100%;margin:0 auto;padding:14px max(16px,4vw) 40px}
+#cx .top{display:flex;align-items:center;gap:12px}
+#cx h2{margin:10px 0 4px;font-size:26px}
+.cxg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.cxw{border:0;border-radius:12px;background:var(--panel);min-height:66px;font-weight:700;font-size:clamp(11px,3vw,16px);padding:6px 3px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;box-shadow:0 3px 0 var(--line)}
+.cxw.sel{background:var(--ink);color:var(--bg)}
+.cxs{border-radius:12px;padding:10px 14px;margin-bottom:8px;color:#1d1a2b;text-align:center}
+.cxs b{display:block;text-transform:uppercase;font-size:14px;letter-spacing:.05em}
+.cxs span{font-size:15px}
+.cxs.full{text-align:left}.cxs.full ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.mist{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:14px;justify-content:center}
+.mist i{width:12px;height:12px;border-radius:50%;background:var(--ink)}.mist i.x{background:var(--line)}
+.cxb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cxb .btn{min-width:110px}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.cxg.shake{animation:shake .25s 2}
+</style>
+<div id="cx" role="dialog" aria-modal="true" aria-label="Synonym Connections"><div class="in" id="cxi"></div></div>
+<style>
+/* motion: short, purposeful, and fully off under reduced motion (see the global rule at the top) */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}65%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes bump{40%{transform:scale(1.25)}}
+@keyframes flick{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.05,.95) rotate(-3deg)}65%{transform:scale(.97,1.05) rotate(2deg)}}
+@keyframes wob{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
+@keyframes drop{0%{transform:translateY(-70px) scale(.5);opacity:0}60%{transform:translateY(6px) scale(1.08);opacity:1}100%{transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes slideUp{from{transform:translateY(100%)}}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}}
+@keyframes zoomIn{from{transform:scale(.95);opacity:0}}
+@keyframes glow{40%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 35%,transparent)}}
+@keyframes unlockA{0%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg) scale(1.1)}100%{transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+.vin{animation:fadeUp .22s ease-out}
+.vin .wod .iw{animation:pop .5s .25s ease-out both}
+.vin .hero{animation:fadeUp .35s ease-out both}
+.fl:not(.off){animation:flick 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.chip.bump span{display:inline-block;animation:bump .45s ease-out}
+.rv>*{animation:fadeUp .4s ease-out both;animation-delay:calc(var(--i,0)*140ms)}
+.opt.right,.tin.right{animation:pop .32s ease-out}
+.opt.wrong,.tin.wrong{animation:wob .36s ease-in-out}
+#ft.good,#ft.bad{animation:slideUp .2s ease-out}
+.fi svg path{stroke-dasharray:32;stroke-dashoffset:32;animation:draw .35s .08s ease-out forwards}
+#ls.on #q>div{animation:slideIn .25s ease-out}
+#cx.on .in{animation:zoomIn .2s ease-out}
+#md.on #mc{animation:zoomIn .18s ease-out}
+@media(hover:hover){.btn:not(:disabled):hover,.gcard:hover{transform:translateY(-2px)}.node:not(.lock):hover{transform:scale(1.07)}.btn,.gcard,.node{transition:transform .15s}}
+#nav button.on svg{animation:pop .3s ease-out}
+.node.justdone{animation:pop .5s ease-out}
+.node.unlock{animation:unlockA .6s .45s ease-in-out both,ring .8s 1s ease-out}
+.qr.newdone .ck{animation:pop .45s ease-out}
+.cxs.new{animation:pop .35s ease-out}
+.cxw{transition:transform .2s,background .15s}.cxw.lift{transform:translateY(-8px)}
+.mt.right{animation:glow .55s ease-out}
+.medal{animation:drop .6s ease-out both}
+.fin h2,.fin .tiles,.fin p{animation:fadeUp .35s .25s ease-out both}
+.ubadge{display:flex;width:fit-content;margin:10px auto 0;align-items:center;gap:8px;background:var(--sun);color:#1d1a2b;font-weight:800;border-radius:99px;padding:6px 16px;animation:drop .5s .45s ease-out both}
+.hl.fillin{animation:pop .35s ease-out;display:inline-block}
+.fc{perspective:1100px;margin:6px 0 18px;cursor:pointer}
+.fci{position:relative;min-height:230px;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:2px solid var(--line);border-bottom-width:6px;display:grid;place-items:center;padding:18px;text-align:center;background:var(--bg)}
+.fcb{transform:rotateY(180deg);background:var(--vibg);border-color:transparent;overflow:auto}
+.fcf .iw{justify-content:center}
+.fcb .idef{margin:0 0 10px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.three .opt{justify-content:center;text-align:center}.opts.three .k{display:none}
+.cfl{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.cfl i{position:absolute;width:9px;height:13px;border-radius:2px}
+.mgl{position:absolute;inset:0;pointer-events:none;overflow:visible}
+</style>
+<style>
+/* theme layer: every color below comes from the preset picked under Progress, Color theme */
+:root{--p:#5b3fd1;--pd:#40299f;--red:var(--p);--redd:var(--pd);--side:linear-gradient(180deg,#2c2166,#1d1550);--hero:linear-gradient(135deg,#7356ec,#4a2fb8);--cta:#ffc93c;--ctad:#d9a200;--ctaink:#24194f;
+ --bg:#f1ecfd;--card:#fff;--line:#e4ddf7;--panel:#f6f3fe;--sh:0 8px 24px rgb(70 45 160/.09)}
+body{background:var(--bg)}
+.card,.tile,.gcard,.rc,.wr,#mc{background:var(--card)}
+.card,.tile,.gcard{border:0;box-shadow:var(--sh);border-radius:22px}
+.gcard{border-bottom:0}
+#top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:0}
+#top .chip{background:var(--card);border-radius:99px;padding:6px 12px;box-shadow:var(--sh)}
+.fl .a{fill:#ff7a1a}.fl .b{fill:#ffc93c}
+.btn.cta{background:var(--cta);color:var(--ctaink);box-shadow:0 4px 0 var(--ctad)}
+#nav{background:var(--card)}
+@media(min-width:920px){
+ #nav{background:var(--side);border-right:0;color:#fff}
+ .nlogo{color:#fff!important;display:flex!important;align-items:center;gap:10px}
+ #nav button{color:rgb(255 255 255/.72)}
+ #nav button.on{background:rgb(255 255 255/.14)!important;border-color:transparent!important;color:#fff}
+ #nav button:hover{color:#fff}
+ #nav .tbtn{margin-top:auto}}
+.nlogo svg{width:30px;height:30px}
+#nav .tbtn{display:none}
+@media(min-width:920px){#nav .tbtn{display:flex}}
+/* home */
+.hero{background:var(--hero);box-shadow:var(--sh);border-radius:26px;padding:24px 26px;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 18px;overflow:hidden;position:relative}
+.hero>div{display:grid;gap:10px}
+.hero .ill{width:clamp(96px,18vw,170px);height:auto}
+.hero .btn{background:var(--cta);color:var(--ctaink);box-shadow:0 4px 0 var(--ctad);display:inline-flex;gap:8px;align-items:center}
+.hero .tag{justify-self:start;background:rgb(255 255 255/.18);border-radius:99px;padding:5px 14px;font-weight:700;font-size:13px}
+.hero .btn{white-space:nowrap}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);padding:20px}.hero .ill{position:absolute;right:10px;top:10px;width:78px;opacity:.95}.hero .tag{margin-right:70px}.hero b{padding-right:64px}}
+.hbar{display:flex;align-items:center;gap:12px;font-weight:800}
+.hbar div{flex:1;height:12px;border-radius:99px;background:rgb(255 255 255/.25);overflow:hidden}
+.hbar i{display:block;height:100%;background:var(--cta);border-radius:99px}
+.ch{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.ch h3{margin:0}
+.ci{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--ic) 16%,transparent);color:var(--ic);flex:none}
+.ci svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qr{background:var(--panel);border-radius:14px;padding:8px 10px}
+.wod{background:linear-gradient(135deg,#fff8e6,#ffefc4)!important;position:relative;overflow:hidden}
+.wod .mtn{position:absolute;right:-6px;bottom:-6px;width:130px;opacity:.9;pointer-events:none}
+.wod>*{position:relative}
+.mnem{background:#fff4d6;border-left:4px solid var(--cta)}
+.mnem b{color:#9a6a00}
+.pbar i{background:var(--p)}
+.gbar i{background:var(--cta)}
+.big.pct{font-size:52px}
+/* lesson + games */
+.opt,.mt{background:var(--card)}
+.opt.sel,.mt.sel{border-color:var(--p);background:color-mix(in srgb,var(--p) 12%,var(--card))}
+#ls,#cx{background:var(--bg)}
+.cxw{background:var(--card);border:2px solid color-mix(in srgb,var(--p) 30%,var(--line));box-shadow:none}
+.cxw.sel{background:var(--p);color:#fff;border-color:var(--p)}
+.fin{background:var(--hero);color:#fff;border-radius:28px;padding:30px 18px 26px;margin-top:2vh}
+.fin h2{color:#fff!important}.fin p{color:rgb(255 255 255/.88)!important}
+.fin .tile{background:rgb(255 255 255/.14);box-shadow:none;color:#fff}.fin .tile span{color:rgb(255 255 255/.8)}
+.fin .tile:first-child{background:var(--cta);color:var(--ctaink)}.fin .tile:first-child span{color:var(--ctaink)}
+.fcf,.fcb{background:var(--card)}.fcb{background:color-mix(in srgb,var(--p) 12%,var(--card))}
+/* theme picker */
+:root[data-theme=dark] .wimg,:root[data-theme=dark] .fcimg,:root[data-theme=dark] .wodimg{filter:brightness(.86) saturate(.95)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:4px}
+.seg button{border:0;background:none;border-radius:10px;padding:8px 6px;font-weight:700;font-size:14px;color:var(--mute);min-height:38px;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--card);color:var(--p);box-shadow:0 2px 8px rgb(0 0 0/.12)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.sw button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px;display:grid;gap:8px;text-align:left;font-weight:700;font-size:14px;min-height:44px}
+.sw button.on{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 25%,transparent)}
+.sw i{display:flex;height:30px;border-radius:10px;overflow:hidden}
+.sw i b{flex:1}
+</style>
+<style>
+#pm{position:fixed;top:64px;right:max(12px,4vw);z-index:15;width:min(340px,calc(100vw - 24px));background:var(--card);border-radius:20px;box-shadow:0 18px 48px rgb(20 10 60/.22);padding:16px;display:grid;gap:12px;animation:zoomIn .16s ease-out;transform-origin:top right}
+#pm h4{margin:0;font-size:14px;color:var(--mute);font-weight:700}
+#pm .sw{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#pm .sw button{padding:8px;font-size:13px}
+#pm .sw i{height:22px}
+#pm .who{font-weight:700;overflow-wrap:anywhere}
+#pm .btn{width:100%}
+</style>
 <div id="md"><div id="mc"></div></div>
 <div id="toast" role="status"></div>
 
 <style>
-#gate{position:fixed;inset:0;z-index:50;background:var(--red);color:#fff;display:grid;place-items:center;padding:24px 16px;overflow:auto}
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px 16px;overflow:auto}
 body.gated{overflow:hidden}
-#gate .gc{width:100%;max-width:420px;display:grid;gap:14px}
-#gate h1{margin:0;font-size:clamp(40px,10vw,56px);line-height:1;font-weight:800;letter-spacing:-1px}
-#gate .gt{margin:0;font-size:20px;font-weight:700}
+#gate .gw{width:100%;max-width:980px;display:grid;grid-template-columns:1.1fr 1fr;border-radius:30px;overflow:hidden;box-shadow:0 24px 60px rgb(40 20 120/.18);background:var(--card)}
+#gate .gb{background:var(--hero);color:#fff;padding:44px 40px;display:grid;align-content:center;gap:18px;position:relative;overflow:hidden}
+#gate .gb::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgb(255 255 255/.07);right:-110px;bottom:-130px}
+#gate .gbrand{display:flex;align-items:center;gap:12px}
+#gate .glogo svg{width:44px;height:44px}
+#gate h1{margin:0;font-size:clamp(34px,5vw,46px);line-height:1;font-weight:800;letter-spacing:-1px}
+#gate .gt{margin:0;font-size:20px;font-weight:700;opacity:.95}
+#gate .gf{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:14px}
+#gate .gf li{display:grid;gap:2px;padding-left:34px;position:relative}
+#gate .gf li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--cta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23231a00' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+#gate .gf span{opacity:.85;font-size:15px}
+#gate .gc{padding:44px 40px;display:grid;gap:14px;align-content:center;color:var(--ink)}
+#gate h2{margin:0;font-size:30px;font-weight:800}
+#gate .gs{margin:0 0 4px;color:var(--mute)}
 #gate p{margin:0}
-#gate .btn{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--redd);font-size:17px;width:100%}
-#gate details{background:rgb(0 0 0/.14);border-radius:16px;padding:12px 14px}
+.gG{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:17px}
+#gate .gG,#lockov .gG{background:#fff;color:#1f1f1f;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+#gate details{background:var(--panel);border-radius:16px;padding:12px 14px}
 #gate summary{cursor:pointer;font-weight:700;min-height:28px}
-#gate .auth input{color:var(--ink);background:#fff;border-color:transparent}
+#gate .auth input{color:var(--ink);background:var(--card)}
 #gate .row2 .btn{flex:1 1 120px;font-size:15px}
-#gate .row2 .btn.gh{background:transparent;color:#fff;border:2px solid rgb(255 255 255/.6);box-shadow:none}
+#gerr:empty{display:none}#gerr{color:var(--bad);font-weight:600}
+.gskip{border:0;background:none;color:var(--p);font-weight:800;font-size:16px;padding:8px 0 0;display:grid;gap:2px;text-align:left;cursor:pointer;font-family:inherit}
+.gskip span{color:var(--mute);font-weight:500;font-size:13px}
+@media(max-width:760px){#gate{padding:0;place-items:stretch}#gate .gw{grid-template-columns:1fr;border-radius:0;box-shadow:none;min-height:100%}#gate .gb{padding:34px 22px 26px}#gate .gf{display:none}#gate .gc{padding:26px 22px 34px;align-content:start}}
+.nlk{display:none;width:24px;height:24px;border-radius:50%;margin-left:auto;margin-right:4px;background:rgb(255 255 255/.1);place-items:center;flex:none}
+.nlk::before{content:"";width:12px;height:12px;background:currentColor;opacity:.85;-webkit-mask:var(--lkm) center/contain no-repeat;mask:var(--lkm) center/contain no-repeat}
+body.guest .nlk{display:grid}
+@media(max-width:919px){body.guest .nlk{position:absolute;top:2px;right:calc(50% - 34px);margin:0;width:20px;height:20px;background:var(--panel);box-shadow:0 0 0 2px var(--bg)}body.guest .nlk::before{width:11px;height:11px}#nav button{position:relative}}
+#lockov{position:fixed;z-index:45;inset:0;display:grid;place-items:center;padding:20px;background:rgb(20 12 60/.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#lockov:not(.hide) .lc{animation:pop .35s ease-out both}
+#lockov .lc{max-width:400px;width:100%;background:var(--card);border-radius:26px;padding:28px 24px;box-shadow:0 20px 50px rgb(40 20 120/.2);display:grid;gap:12px;text-align:center}
+#lockov h3{margin:0;font-size:24px;font-weight:800}#lockov p{margin:0;color:var(--mute)}
+#top h1{white-space:nowrap}.nlogo{white-space:nowrap;font-size:24px!important}
+@media(max-width:520px){#top{gap:6px!important}#top h1{font-size:17px!important}#top .chip{padding:5px 8px}#top .chip svg{width:20px;height:20px}}
+@media(max-width:370px){#top .chip[title="Hearts"]{display:none}}
+#lockov .lc{position:relative}.lkx{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:none;font-size:28px;color:var(--mute);cursor:pointer;line-height:1}
+#lockov .lki{width:64px;height:64px;border-radius:50%;margin:0 auto 4px;background:color-mix(in srgb,var(--p) 14%,var(--card));display:grid;place-items:center}
+#lockov .lki::before{content:"";width:30px;height:30px;background:var(--p);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}
+:root{--lkm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
+.uh .ulk{display:flex;align-items:center;gap:9px;padding:6px 14px 6px 12px;cursor:pointer}.uh .blk{width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:var(--lkm) center/contain no-repeat;mask:var(--lkm) center/contain no-repeat;display:inline-block}
+.btn .blk{width:16px;height:16px;margin-right:6px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;display:inline-block;flex:none}
 #gerr{min-height:1.5em;font-weight:700;background:none}
 #gerr:not(:empty){background:#fff;color:var(--badd);border-radius:12px;padding:10px 12px}
+.wimg{display:block;width:100%;max-width:360px;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:18px;background:var(--vibg);margin:0 auto}
+.wd .wimg{max-width:280px;margin:0}
+.fc:has(.fcimg) .fci{min-height:330px}
+.fcimg{display:block;width:150px;aspect-ratio:4/3;height:auto;border-radius:12px;margin:0 auto 10px;object-fit:cover}
+.wod .wodimg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:min(42%,220px);aspect-ratio:4/3;height:auto;border-radius:14px;object-fit:cover;box-shadow:0 6px 18px rgb(0 0 0/.12)}
+.wod:has(.wodimg)>p,.wod:has(.wodimg) .mnem{max-width:54%!important}
+@media (max-width:600px){.wod .wodimg{position:static;transform:none;width:100%;max-width:260px;margin-top:12px}.wod:has(.wodimg)>p,.wod:has(.wodimg) .mnem{max-width:100%!important}}
+@media (prefers-reduced-motion:no-preference){.wimg{animation:pop .45s ease-out both}}
 </style>
 <div id="gate" class="hide" role="dialog" aria-modal="true" aria-labelledby="gh1">
- <div class="gc">
-  <h1 id="gh1">wordhoard</h1>
-  <p class="gt">Sign in to keep your progress</p>
-  <p>Sign in once on each phone or laptop. Your lessons, reviews and streak follow you everywhere.</p>
-  <button class="btn" id="gg">Continue with Google</button>
-  <details><summary>Use email and password instead</summary>
-   <div class="auth"><input id="ge1" type="email" autocomplete="email" placeholder="Email" aria-label="Email"><input id="ge2" type="password" autocomplete="current-password" placeholder="Password, 6 or more characters" aria-label="Password">
-   <div class="row2"><button class="btn" id="gin">Sign in</button><button class="btn gh" id="gup">Create account</button><button class="btn gh" id="grs">Forgot password</button></div></div>
-  </details>
-  <p id="gerr" role="alert"></p>
+ <div class="gw">
+  <div class="gb">
+   <div class="gbrand"><span class="glogo" id="glg"></span><h1 id="gh1">GRE Prep BD</h1></div>
+   <p class="gt">Learn the words the GRE actually tests.</p>
+   <ul class="gf">
+    <li><b>1,100+ GRE words</b><span>Short daily lessons on a clear path, with pictures, memory hooks and real GRE-style sentences.</span></li>
+    <li><b>Spaced review</b><span>Words come back right before you would forget them, so they stick.</span></li>
+    <li><b>Games and streaks</b><span>Synonym puzzles, daily quests and XP keep you coming back.</span></li>
+   </ul>
+  </div>
+  <div class="gc">
+   <h2>Welcome</h2>
+   <p class="gs">Sign in to save your progress and unlock everything on any phone or laptop.</p>
+   <button class="btn gG" id="gg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.2-4.7 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Continue with Google</button>
+   <details><summary>Use email and password instead</summary>
+    <div class="auth"><input id="ge0" type="text" autocomplete="given-name" placeholder="First name (new accounts)" aria-label="First name"><input id="ge1" type="email" autocomplete="email" placeholder="Email" aria-label="Email"><input id="ge2" type="password" autocomplete="current-password" placeholder="Password, 6 or more characters" aria-label="Password">
+    <div class="row2"><button class="btn" id="gin">Sign in</button><button class="btn gh" id="gup">Create account</button><button class="btn gh" id="grs">Forgot password</button></div></div>
+   </details>
+   <p id="gerr" role="alert"></p>
+   <button class="gskip" id="gskip">Look around first <span>Home and Learn only, progress stays on this device</span></button>
+  </div>
  </div>
 </div>
+<div id="lockov" class="hide" role="dialog" aria-modal="true" aria-labelledby="lkt"><div class="lc"><button class="lkx" id="lkx" aria-label="Close">×</button><span class="lki"></span><h3 id="lkt">Sign in to unlock</h3><p>Guests get Home and the first unit of Core 120. Sign in to open every lesson, Review, the Arcade, the word bank and your progress. It is free and takes one tap.</p><button class="btn gG" id="lkg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.2-4.7 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Continue with Google</button><button class="btn gh" id="lke">Use email instead</button></div></div>
 
 <script>
 {
-const W=[
-["ubiquitous","adj","present or found everywhere","Smartphones have become so ___ that a person without one draws stares.","omnipresent,pervasive","omni"],
-["ephemeral","adj","lasting a very short time","The ___ beauty of the cherry blossoms draws crowds for barely two weeks.","fleeting,transient","brief"],
-["laconic","adj","using very few words","His ___ reply, a single nod, told her nothing about how he felt.","terse,succinct","quiet"],
-["capricious","adj","given to sudden, unpredictable changes of mood or behavior","The ___ manager praised the plan on Monday and scrapped it on Tuesday.","fickle,mercurial","fickle"],
-["obdurate","adj","stubbornly refusing to change one's opinion","Despite the new evidence, the judge remained ___.","intransigent,obstinate","stubborn"],
-["prodigal","adj","spending money or resources freely and recklessly","The ___ heir burned through his inheritance in three years.","profligate,spendthrift","waste"],
-["enervate","v","to weaken or drain of energy","The long humid afternoon seemed to ___ everyone in the office.","debilitate,sap","weaken"],
-["lionize","v","to treat someone as a celebrity","The press was quick to ___ the young founder, ignoring the company's losses.","celebrate,glorify","praise"],
-["pedantic","adj","overly concerned with minor details or formal rules","The ___ reviewer spent more time on comma placement than on the argument itself.","nitpicking,punctilious","pedant"],
-["venerate","v","to regard with great respect","Many cultures ___ their elders as keepers of wisdom.","revere,esteem","revere"],
-["garrulous","adj","excessively talkative","The ___ passenger narrated his entire life story before the plane left the gate.","loquacious,voluble","talk"],
-["taciturn","adj","habitually quiet and reserved in speech","The ___ farmer rarely said more than a few words at dinner.","reticent,uncommunicative","quiet"],
-["esoteric","adj","understood by only a small group with specialized knowledge","The lecture was so ___ that only two people in the audience followed it.","arcane,abstruse","obscure"],
-["mollify","v","to calm or soothe someone's anger","The airline tried to ___ stranded travelers with meal vouchers.","placate,appease","placate"],
-["placate","v","to make less angry by making concessions","The senator tried to ___ protesters by promising a review.","pacify,appease","placate"],
-["ameliorate","v","to make something bad better","New drainage helped ___ the flooding in the lower town.","improve,alleviate","ease"],
-["exacerbate","v","to make a problem worse","Cutting the budget will only ___ the staffing shortage.","aggravate,worsen","worsen"],
-["assuage","v","to make an unpleasant feeling less intense","Nothing she said could ___ his guilt.","relieve,allay","ease"],
-["dogmatic","adj","insisting that one's beliefs are undeniably true","His ___ stance left no room for debate.","doctrinaire,opinionated","dogma"],
-["equivocate","v","to use vague language to avoid committing to anything","When asked about the layoffs, the CEO chose to ___.","prevaricate,hedge","evade"],
-["anomaly","n","something that deviates from what is normal","The warm day in January was a statistical ___, not a trend.","aberration,irregularity","anomaly"],
-["alacrity","n","brisk and cheerful readiness","She accepted the invitation with ___, already packing before the call ended.","eagerness,promptness","eager"],
-["apathy","n","lack of interest or concern","Voter ___ kept turnout below thirty percent.","indifference,unconcern","apathy"],
-["candor","n","the quality of being open and honest","I appreciated the doctor's ___ about the risks.","frankness,forthrightness","candor"],
-["hubris","n","excessive pride or self-confidence","The general's ___ led him to ignore his scouts' warnings.","arrogance,conceit","pride"],
-["paucity","n","the presence of something in very small amounts","The ___ of reliable data made any conclusion premature.","scarcity,dearth","scarce"],
-["dearth","n","a scarcity or lack of something","There is a ___ of affordable housing in the city.","shortage,paucity","scarce"],
-["zeal","n","great energy or enthusiasm for a cause","The new recruits attacked the project with ___.","fervor,ardor","zeal"],
-["acumen","n","the ability to make good judgments quickly","Her business ___ turned a failing shop into a regional chain.","shrewdness,astuteness","acumen"],
-["pragmatic","adj","dealing with things sensibly and realistically","Rather than chase the ideal design, they took a ___ approach and shipped what worked.","practical,realistic","pragmatic"],
-["austere","adj","severe or strict; without decoration","The monk's ___ cell held only a cot and a candle.","spartan,ascetic","austere"],
-["banal","adj","so lacking in originality as to be boring","The film's ___ dialogue undercut its striking visuals.","trite,hackneyed","dull"],
-["trite","adj","overused to the point of losing its impact","The speech was full of ___ phrases like 'think outside the box.'","clichéd,hackneyed","dull"],
-["cogent","adj","clear, logical, and convincing","She made a ___ case for raising the minimum wage.","convincing,persuasive","clear"],
-["didactic","adj","intended to teach, often in a preachy way","The novel's ___ tone made every chapter feel like a sermon.","moralizing,instructive","didactic"],
-["eclectic","adj","drawing from a wide range of sources","Her ___ playlist jumped from Bach to Afrobeat.","diverse,wide-ranging","varied"],
-["fastidious","adj","very attentive to detail and hard to please","The ___ chef rejected any plate with a smudge on the rim.","exacting,finicky","pedant"],
-["gregarious","adj","fond of company; sociable","The ___ host knew every guest by name.","sociable,outgoing","social"],
-["inimical","adj","harmful or hostile","Constant noise is ___ to concentration.","detrimental,hostile","harm"],
-["insipid","adj","lacking flavor, interest, or vigor","The soup was ___, and so was the conversation.","bland,vapid","dull"],
-["intransigent","adj","unwilling to change one's views or agree","Talks collapsed because both sides were ___.","uncompromising,obstinate","stubborn"],
-["irascible","adj","easily made angry","The ___ professor snapped at anyone who arrived late.","irritable,choleric","angry"],
-["lucid","adj","expressed clearly; easy to follow","Her ___ explanation made the proof suddenly obvious.","clear,intelligible","clear"],
-["magnanimous","adj","generous or forgiving, especially toward a rival","In a ___ gesture, the winner praised her opponent's campaign.","generous,benevolent","generous"],
-["mundane","adj","lacking interest; dull and ordinary","He longed to escape the ___ routine of commuting and paperwork.","humdrum,prosaic","dull"],
-["obsequious","adj","excessively eager to please or obey","The ___ waiter hovered so closely that the diners felt watched.","sycophantic,servile","fawn"],
-["opaque","adj","hard to understand; not transparent","The contract's ___ language hid several fees.","obscure,impenetrable","obscure"],
-["pervasive","adj","spreading widely throughout an area or group","A ___ sense of distrust hung over the meeting.","widespread,prevalent","omni"],
-["prosaic","adj","lacking poetic beauty; commonplace","The poet turned a ___ trip to the grocery store into an elegy.","ordinary,unimaginative","dull"],
-["quixotic","adj","idealistic in an unrealistic, impractical way","His ___ plan to end traffic with a single app never got funding.","unrealistic,idealistic","quixotic"],
-["recalcitrant","adj","stubbornly uncooperative toward authority","The ___ student refused every assignment.","defiant,unruly","stubborn"],
-["reticent","adj","not revealing one's thoughts readily","She was ___ about her past, changing the subject whenever it came up.","reserved,taciturn","quiet"],
-["sanguine","adj","optimistic, especially in a difficult situation","Despite the poor quarter, the CFO remained ___ about next year.","optimistic,upbeat","hopeful"],
-["soporific","adj","tending to induce sleep","The lecturer's ___ voice put half the room to sleep.","sleep-inducing,somnolent","sleep"],
-["spurious","adj","false, though appearing genuine","The study drew a ___ link between ice cream sales and drowning.","bogus,specious","false"],
-["tenuous","adj","very weak or slight","The connection between the two events is ___ at best.","flimsy,slender","weak"],
-["torpor","n","a state of physical or mental inactivity","After the holiday feast, the family sank into a contented ___.","lethargy,inertia","sluggish"],
-["vacillate","v","to waver between opinions or choices","He continued to ___ between law school and a coding bootcamp.","waver,dither","waver"],
-["venal","adj","open to bribery","The ___ official approved any permit for the right price.","corrupt,bribable","corrupt"],
-["vociferous","adj","loud and forceful in expressing opinions","The plan drew ___ opposition from local residents.","vehement,clamorous","loud"],
-["abate","v","to become less intense","We waited for the storm to ___ before driving home.","subside,wane","ease"],
-["aberrant","adj","departing from an accepted standard","Researchers flagged the ___ readings for review.","anomalous,deviant","anomaly"],
-["bolster","v","to support or strengthen","Strong sales numbers helped ___ investor confidence.","reinforce,buttress","support"],
-["burgeon","v","to grow or expand quickly","The startup scene began to ___ after the new tax incentives.","flourish,proliferate","grow"],
-["castigate","v","to reprimand severely","The editor was quick to ___ reporters who missed deadlines.","chastise,berate","scold"],
-["censure","v","to express severe formal disapproval of","The board voted to ___ the director for misusing funds.","condemn,reprimand","scold"],
-["conciliatory","adj","intended to make peace or win back goodwill","After the argument, he sent a ___ email offering to split the work.","appeasing,placatory","placate"],
-["corroborate","v","to confirm or give support to a claim","Two witnesses were able to ___ her account.","substantiate,verify","confirm"],
-["deference","n","humble submission and respect","Out of ___ to the elders, the youngest spoke last.","respect,submission","revere"],
-["denigrate","v","to criticize unfairly; to belittle","It is easy to ___ the work of others while producing none yourself.","disparage,belittle","belittle"],
-["diatribe","n","a forceful and bitter verbal attack","His blog post was a ten-page ___ against modern architecture.","tirade,harangue","tirade"],
-["diffident","adj","modest or shy from a lack of self-confidence","The ___ intern hesitated to share her idea, which turned out to be the best one.","timid,self-effacing","quiet"],
-["disparate","adj","essentially different in kind","The book weaves together ___ threads of history, biology, and economics.","dissimilar,divergent","varied"],
-["dissemble","v","to conceal one's true motives or feelings","Asked where the money went, he chose to ___.","dissimulate,feign","evade"],
-["ebullient","adj","cheerful and full of energy","The ___ crowd sang all the way home.","exuberant,buoyant","cheer"],
-["enigma","n","a person or thing that is mysterious","Even to his closest friends, the reclusive author remained a complete ___.","mystery,puzzle","enigma"],
-["erudite","adj","having or showing great knowledge","The ___ historian could quote primary sources from memory.","learned,scholarly","learned"],
-["exculpate","v","to clear from blame","New DNA evidence served to ___ the accused.","exonerate,absolve","clear"],
-["extol","v","to praise enthusiastically","Critics were quick to ___ the novel as the best debut of the decade.","laud,acclaim","praise"],
-["feckless","adj","lacking initiative or strength of character","The ___ committee met for months and decided nothing.","ineffectual,incompetent","feckless"],
-["fervent","adj","having or showing passionate intensity","She is a ___ supporter of public libraries.","ardent,passionate","zeal"],
-["frugal","adj","sparing or economical with money or food","Their ___ habits let them retire at forty.","thrifty,economical","frugal"],
-["futile","adj","incapable of producing any useful result","Arguing with the automated phone system proved ___.","fruitless,pointless","futile"],
-["iconoclast","n","a person who attacks cherished beliefs or institutions","The young economist was a true ___, questioning every textbook assumption.","rebel,dissenter","rebel"],
-["impetuous","adj","acting quickly without thought or care","His ___ decision to quit by text surprised everyone.","rash,impulsive","rash"],
-["indolent","adj","wanting to avoid activity or exertion; lazy","The ___ cat moved only to follow the patch of sunlight.","lazy,slothful","sluggish"],
-["ingenuous","adj","innocent and unsuspecting","Her ___ trust in strangers worried her parents.","naive,guileless","naive"],
-["laud","v","to praise highly","Scientists continue to ___ her work on vaccine design.","acclaim,extol","praise"],
-["malleable","adj","easily influenced or shaped","Young children's opinions are highly ___.","pliable,impressionable","pliable"],
-["nascent","adj","just coming into existence","The ___ industry had few regulations and fewer profits.","emerging,budding","new"],
-["penchant","n","a strong liking or inclination","He has a ___ for long, overcomplicated metaphors.","fondness,proclivity","liking"],
-["perfunctory","adj","carried out with minimal effort or reflection","The guard gave our passports a ___ glance and waved us through.","cursory,superficial","cursory"],
-["placid","adj","calm and peaceful","The lake was ___ at dawn, without a single ripple.","tranquil,serene","calm"],
-["precipitate","v","to cause something to happen suddenly","The scandal helped ___ the minister's resignation.","trigger,hasten","trigger"],
-["profligate","adj","recklessly extravagant or wasteful","The ___ government ran deficits even in boom years.","wasteful,prodigal","waste"],
-["prudent","adj","acting with care and thought for the future","It would be ___ to back up your files before the update.","judicious,sensible","prudent"],
-["repudiate","v","to refuse to accept or be associated with","The party moved to ___ the candidate's remarks.","disavow,reject","revoke"],
-["rescind","v","to revoke or cancel officially","The university decided to ___ the offer after the scandal broke.","revoke,repeal","revoke"],
-["sagacious","adj","having keen judgment; wise","The ___ investor sold months before the crash.","shrewd,astute","acumen"],
-["stolid","adj","calm and showing little emotion","The ___ guard did not flinch as the crowd shouted.","impassive,unemotional","calm"],
-["sycophant","n","a person who flatters someone powerful for personal gain","The king kept every ___ who would tell him he was right.","flatterer,toady","fawn"],
-["tirade","n","a long angry speech of criticism","The coach launched into a ___ about effort after the loss.","rant,diatribe","tirade"],
-["tractable","adj","easy to control or influence","The once-rebellious horse became ___ after months of patient training.","docile,manageable","pliable"],
-["truculent","adj","eager to argue or fight; aggressively defiant","The ___ customer demanded to see the manager within seconds.","belligerent,combative","angry"],
-["undermine","v","to weaken gradually or secretly","Constant leaks began to ___ trust within the team.","subvert,sabotage","undermine"],
-["vindicate","v","to clear of blame or prove right","The final results seemed to ___ her unpopular strategy.","justify,exonerate","clear"],
-["whimsical","adj","playfully quaint or fanciful","The café's ___ decor included teacups hanging from the ceiling.","fanciful,playful","fickle"],
-["zealot","n","a person who is fanatical in pursuit of ideals","Only a ___ would picket a bakery over the shape of its bagels.","fanatic,extremist","zealot"],
-["obviate","v","to remove a need or difficulty","The new software should ___ the need for manual data entry.","eliminate,preclude","obviate"],
-["mitigate","v","to make less severe","Sea walls can ___ the damage from storm surges.","alleviate,lessen","ease"],
-["prevaricate","v","to speak evasively; to avoid the truth","When pressed for a date, the contractor began to ___.","dodge,equivocate","evade"],
-["ostentatious","adj","designed to impress or attract notice","The ___ mansion had a gold-plated fountain in the driveway.","showy,flamboyant","showy"],
-["reconcile","v","to make two ideas or facts compatible","It was hard to ___ his generous words with his stingy actions.","harmonize,square","reconcile"],
-["sporadic","adj","occurring at irregular intervals","Power returned, but service remained ___ for weeks.","intermittent,occasional","sporadic"],
-["stymie","v","to prevent or hinder progress","Red tape continued to ___ the bridge project.","thwart,impede","hinder"],
-["tortuous","adj","full of twists; excessively complex","The ___ mountain road took three hours to drive.","winding,convoluted","twisty"],
-["vex","v","to annoy or worry","Small software bugs can ___ even the most patient engineers.","irk,exasperate","annoy"],
-["wary","adj","cautious about possible dangers","Investors grew ___ of the company's rosy forecasts.","leery,cautious","wary"],
-["inchoate","adj","just begun and not fully formed","Her ideas for the thesis were still ___, more hunch than argument.","rudimentary,embryonic","new"],
-["idiosyncratic","adj","peculiar to an individual","His ___ habit of reading books backward amused his friends.","peculiar,eccentric","quirky"]
-];
 const POS={adj:'adjective',n:'noun',v:'verb',adv:'adverb',prep:'preposition'};
 const SHEETS=['Groups 1-8','Groups 9-16','Groups 17-24','Groups 25-32','Groups 33-38'];
-const words=W.map((a,i)=>({w:a[0],p:a[1],pl:POS[a[1]],d:a[2],s:a[3],syn:a[4].split(','),g:a[5],f:'',nb:false,fm:[],c:'core',u:'u'+Math.floor(i/10)}));
+const PS={adjective:'adj',noun:'n',verb:'v',adverb:'adv',preposition:'prep'};
+/* Vocabulary lives in data/core.json and gregmat.json. Nothing about words is hardcoded here. */
+const words=[];let GAMES={connections:[]};
+const fromCore=e=>({w:e.word,p:PS[e.partOfSpeech]||e.partOfSpeech,pl:e.partOfSpeech,d:e.definition,s:e.sentence,syn:e.synonyms||[],ant:e.antonyms||[],mn:e.mnemonic||'',root:e.root||'',nu:e.nuance||'',g:e.family||e.word,f:'',nb:false,fm:[],c:'core',u:'u'+((e.unit||1)-1),im:e.image||''});
 let byW={},COURSES=[],gm='loading';
 const STOP=new Set('that this with from into than then them they their there have having being been very something someone often usually especially also which what when while about without within other others such more most less much make made making person people thing things state quality kind manner acting given used using unable able showing show shows great excessively overly extremely highly typically particularly someone'.split(' '));
 const cw=d=>new Set((d.toLowerCase().match(/[a-z]{4,}/g)||[]).filter(t=>!STOP.has(t)));
@@ -432,7 +588,6 @@ function buildCourses(){
  COURSES.forEach(c=>{c.nodes=[];c.units.forEach((un,ui)=>{
   if(un.core)c.nodes.push({id:un.key+'a',ui,k:'lesson',ws:un.ws.slice(0,5),lab:'Words 1 to 5'},{id:un.key+'b',ui,k:'lesson',ws:un.ws.slice(5),lab:'Words 6 to 10'},{id:un.key+'t',ui,k:'test',ws:un.ws,lab:'Unit test'});
   else{for(let k=0;k*5<un.ws.length;k++)c.nodes.push({id:un.key+'-'+k,ui,k:'lesson',ws:un.ws.slice(k*5,k*5+5),lab:`Words ${k*5+1} to ${Math.min(un.ws.length,k*5+5)}`});c.nodes.push({id:un.key+'-t',ui,k:'test',ws:un.ws,lab:'Group test'})}})})}
-index();buildCourses();
 const COL=[['#e8452c','#b8301b','#fff'],['#5b3fd1','#40299f','#fff'],['#0e8a8a','#086363','#fff'],['#ffc23d','#cf930c','#1d1a2b']];
 const ICON={
  star:'<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
@@ -445,8 +600,8 @@ const ICON={
 };
 const KEY='wordhoard-gre-v1';
 const DAY=864e5,IV=[0,1,3,7,16,35,90];
-const blank=()=>({words:{},done:{},xp:{},total:0,streak:0,last:'',hearts:5,hday:'',goal:30,sound:true,all:false,course:'core',wc:'all'});
-let S=blank(),L=null,qid=0,view='learn',wf='all',wlim=150;
+const blank=()=>({words:{},done:{},xp:{},total:0,streak:0,last:'',hearts:5,hday:'',goal:30,sound:true,all:false,course:'core',wc:'all',qd:{},gp:{},cxd:'',theme:'indigo',mode:'light',name:''});
+let S=blank(),L=null,CX=null,qid=0,view='home',wf='all',wlim=150;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -478,107 +633,275 @@ function modal(title,body,acts){$('mc').innerHTML=`<h3>${title}</h3><p>${body}</
 
 /* questions */
 const sd=x=>{let d=x.d.split(';')[0].trim().replace(/\.$/,'');if(d.length>120)d=d.slice(0,d.lastIndexOf(' ',117))+'…';return d.charAt(0).toUpperCase()+d.slice(1)};
-const okT=(x,t)=>!((t==='syn'||t==='se')&&!x.syn.length)&&!(t==='cloze'&&x.nb);
+const okT=(x,t)=>!((t==='syn'||t==='se')&&!x.syn.length)&&!(t==='ant'&&!(x.ant&&x.ant.length))&&!(t==='cloze'&&x.nb);
 const fit=(x,ts)=>{const a=ts.filter(t=>okT(x,t));return one(a.length?a:['mcq','rev'])};
-const others=(t,n,same=true)=>pick(words.filter(x=>x.w!==t.w&&x.g!==t.g&&(!same||x.p===t.p)&&!t.syn.includes(x.w)&&!x.syn.includes(t.w)&&!near(t,x)),n);
+const shares=(a,b)=>{for(const t of a.k)if(b.k.has(t))return true;return false};
+const others=(t,n,same=true,strict=false)=>pick(words.filter(x=>x.w!==t.w&&x.g!==t.g&&(!same||x.p===t.p)&&!t.syn.includes(x.w)&&!x.syn.includes(t.w)&&!(t.ant||[]).includes(x.w)&&!near(t,x)&&!(strict&&shares(t,x))),n);
 const Q={
  intro:x=>({t:'intro',w:x.w}),
  mcq:x=>({t:'mcq',w:x.w,opts:shuf([x,...others(x,3,false)]).map(o=>({v:o.w,l:sd(o)})),ans:x.w}),
  rev:x=>({t:'rev',w:x.w,opts:shuf([x,...others(x,3)]).map(o=>({v:o.w,l:o.w})),ans:x.w}),
  syn:x=>{const s=x.syn[0];const ds=[...new Set(others(x,6).filter(o=>o.syn.length).map(o=>o.syn[0]))].filter(v=>v!==s).slice(0,3);return{t:'syn',w:x.w,opts:shuf([s,...ds]).map(v=>({v,l:v})),ans:s}},
- cloze:x=>({t:'cloze',w:x.w,opts:shuf([x,...others(x,3)]).map(o=>({v:o.w,l:o.w})),ans:x.w}),
+ cloze:x=>({t:'cloze',w:x.w,opts:shuf([x,...others(x,3,true,true)]).map(o=>({v:o.w,l:o.w})),ans:x.w}),
  se:x=>{const s=x.syn[0];const ds=others(x,4).map(o=>o.w).filter(v=>v!==s);return{t:'se',w:x.w,opts:shuf([x.w,s,...ds]).map(v=>({v,l:v})),ans:[x.w,s]}},
  type:x=>({t:'type',w:x.w,ans:x.w}),
+ ant:x=>{const a=x.ant[0],tr=x.syn.slice(0,2),ex=new Set([...x.ant,...tr,x.w]);const r=others(x,10,true,true).map(o=>o.w).filter(v=>!ex.has(v)).slice(0,3-tr.length);return{t:'ant',w:x.w,opts:shuf([a,...tr,...r]).map(v=>({v,l:v})),ans:a}},
+ mm:xs=>({t:'mm',ws:xs.map(x=>x.w)}),
+ flash:x=>({t:'flash',w:x.w}),
  match:xs=>({t:'match',ws:xs.map(x=>x.w)})
 };
-const typeFor=x=>{const b=box(x.w);return b<=1?fit(x,['mcq','rev']):b===2?fit(x,['cloze','syn','rev']):fit(x,['type','se','cloze'])};
-function buildLesson(xs){const it=[];xs.forEach(x=>{if(box(x.w)===0)it.push(Q.intro(x));it.push(Q.mcq(x))});if(xs.length>=3)it.push(Q.match(pick(xs,4)));shuf(xs).forEach(x=>it.push(Q[fit(x,['cloze','rev','syn'])](x)));const sy=xs.filter(x=>x.syn.length);it.push(sy.length?Q.se(one(sy)):Q.type(one(xs)));return it}
-function buildTest(xs){const it=shuf(xs).slice(0,12).map(x=>Q[fit(x,['cloze','se','type','rev','syn'])](x));if(xs.length>=3)it.splice(Math.min(5,it.length),0,Q.match(pick(xs,4)));return it}
+const typeFor=x=>{const b=box(x.w);return b<=1?fit(x,['mcq','rev']):b===2?fit(x,['cloze','syn','ant','rev','flash']):fit(x,['type','se','cloze','ant','flash'])};
+function buildLesson(xs){const it=[];xs.forEach(x=>{if(box(x.w)===0)it.push(Q.intro(x));it.push(Q.mcq(x))});if(xs.length>=3)it.push(Q.match(pick(xs,4)));shuf(xs).forEach(x=>it.push(Q[fit(x,['cloze','rev','syn','ant'])](x)));const sy=xs.filter(x=>x.syn.length);it.push(sy.length?Q.se(one(sy)):Q.type(one(xs)));return it}
+function buildTest(xs){const it=shuf(xs).slice(0,12).map(x=>Q[fit(x,['cloze','se','type','rev','syn','ant'])](x));if(xs.length>=3)it.splice(Math.min(5,it.length),0,Q.match(pick(xs,4)));return it}
 function buildReview(xs){const it=shuf(xs).map(x=>Q[typeFor(x)](x));if(xs.length>=4)it.splice(Math.min(3,it.length),0,Q.match(pick(xs,4)));return it}
 function reviewList(weak){const sn=seen();if(!sn.length)return[];const sc=x=>{const r=S.words[x.w];return r.b*3-r.x+Math.random()};let d=weak?[]:dueL().sort((a,b)=>S.words[a.w].due-S.words[b.w].due);if(d.length<8){const rest=sn.filter(x=>!d.includes(x)).sort((a,b)=>sc(a)-sc(b));d=d.concat(rest.slice(0,8-d.length))}return d.slice(0,10)}
 
 /* session */
-function startSession(mode,xs,node){daily();if(!xs.length)return;if(mode!=='review'&&S.hearts<=0){noHearts();return}
- const items=mode==='lesson'?buildLesson(xs):mode==='test'?buildTest(xs):buildReview(xs);
- L={mode,node,items:items.map(q=>({...q,id:++qid})),i:0,wrong:new Set(),graded:new Set(),rq:new Set(),ok:0,n:0,t0:Date.now(),applied:false,end:false};
+const free=()=>L&&(L.mode==='review'||L.mode==='game');
+function startSession(mode,xs,node,game){daily();if(!xs.length)return;if(mode==='lesson'||mode==='test'){if(S.hearts<=0){noHearts();return}}
+ const items=mode==='lesson'?buildLesson(xs):mode==='test'?buildTest(xs):mode==='game'?buildGame(game,xs):buildReview(xs);
+ L={mode,game,node,items:items.map(q=>({...q,id:++qid})),i:0,wrong:new Set(),graded:new Set(),rq:new Set(),ok:0,n:0,t0:Date.now(),applied:false,end:false,hard:new Set()};
  $('ls').classList.add('on');document.body.style.overflow='hidden';renderQ()}
 const sent=(x,fill)=>esc(x.s).replace('___',fill?`<b class="hl">${esc(x.f||x.w)}</b>`:'<span class="blank" aria-label="blank"></span>');
 const optsH=q=>`<div class="opts${q.t==='se'?' two':''}">${q.opts.map((o,j)=>`<button class="opt" data-v="${esc(o.v)}"><span class="k">${j+1}</span><span>${esc(o.l)}</span></button>`).join('')}</div>`;
 const spk=w=>`<button class="spk" data-say="${esc(w)}" aria-label="Hear ${esc(w)}">${ICON.spk}</button>`;
-function hearts(){$('lH').textContent=L&&L.mode==='review'?'Free':S.hearts}
+function hearts(){$('lH').textContent=free()?'Free':S.hearts}
 function renderQ(){const q=L.items[L.i],x=byW[q.w];L.sel=q.t==='se'?[]:null;L.done=false;
  $('bar').firstChild.style.width=(L.i/L.items.length*100)+'%';hearts();
  $('ft').className='';$('fb').innerHTML='';const go=$('go');go.className='btn';go.disabled=true;go.textContent='Check';
  let h='';
- if(q.t==='intro')h=`<p class="kind nw">New word</p><div class="iw">${esc(x.w)}${spk(x.w)}</div><p class="pos">${esc(x.pl)}</p><p class="idef">${esc(x.d)}</p><p class="sent">${sent(x,true)}</p>${x.syn.length?`<div class="syn">Similar words ${x.syn.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}${x.fm.length?`<div class="syn">Related forms ${x.fm.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}`;
+ if(q.t==='intro')h=`<p class="kind nw">New word</p>${wordCard(x,true)}`;
+ if(q.t==='flash')h=`<p class="kind">Flashcard</p><h2>Do you know this word?</h2><div class="fc" id="fc" role="button" tabindex="0" aria-label="Flip card"><div class="fci"><div class="fcf"><div><div class="iw">${esc(x.w)}</div><p class="hint" style="margin:6px 0 0">Say the meaning to yourself, then flip</p></div></div><div class="fcb"><div>${pic(x,'fcimg')}<p class="idef">${esc(x.d)}</p>${x.mn?`<div class="mnem" style="text-align:left"><b>Remember it</b><span>${esc(x.mn)}</span></div>`:''}</div></div></div></div><div class="opts three hide" id="fcr"><button class="opt" data-r="no"><span class="k">1</span><span>Didn't know</span></button><button class="opt" data-r="hard"><span class="k">2</span><span>Hard</span></button><button class="opt" data-r="yes"><span class="k">3</span><span>Knew it</span></button></div>`;
  if(q.t==='mcq')h=`<p class="kind">Meaning</p><h2><span>What does <b>${esc(x.w)}</b> mean?</span>${spk(x.w)}</h2>${optsH(q)}`;
  if(q.t==='rev')h=`<p class="kind">Recall</p><h2>Which word means this?</h2><p class="defq">${esc(x.d)}</p>${optsH(q)}`;
+ if(q.t==='ant')h=`<p class="kind">Antonym</p><h2><span>Opposite in meaning to <b>${esc(x.w)}</b></span></h2><p class="hint">Careful: some options are synonyms.</p>${optsH(q)}`;
  if(q.t==='syn')h=`<p class="kind">Synonym</p><h2><span>Closest in meaning to <b>${esc(x.w)}</b></span></h2>${optsH(q)}`;
  if(q.t==='cloze')h=`<p class="kind">Text completion</p><h2>Pick the word that best completes the sentence</h2><p class="sent">${sent(x)}</p>${x.f?'<p class="hint">The blank may need a different ending, such as &#8209;ed or &#8209;ing.</p>':''}${optsH(q)}`;
  if(q.t==='se')h=`<p class="kind">Sentence equivalence</p><h2>Pick the two words that complete the sentence and give it the same meaning</h2><p class="sent">${sent(x)}</p>${optsH(q)}`;
  if(q.t==='type')h=x.nb?`<p class="kind">Spell it</p><h2>Type the word that means this</h2><p class="defq">${esc(x.d)}</p><p class="hint">Starts with “${esc(x.w[0])}”.</p><input class="tin" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">`
   :`<p class="kind">Spell it</p><h2>Type the missing word</h2><p class="sent">${sent(x)}</p><p class="hint">Means ${esc(sd(x).toLowerCase())}. Starts with “${esc(x.w[0])}”. The base form is fine.</p><input class="tin" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">`;
- if(q.t==='match'){const l=shuf(q.ws),r=shuf(q.ws);h=`<p class="kind">Match</p><h2>Tap the matching pairs</h2><div class="mg"><div>${l.map(w=>`<button class="mt w" data-k="${esc(w)}" data-s="w">${esc(w)}</button>`).join('')}</div><div>${r.map(w=>`<button class="mt" data-k="${esc(w)}" data-s="d">${esc(sd(byW[w]))}</button>`).join('')}</div></div>`;L.m={a:null,left:q.ws.length,miss:false};go.textContent='Match all pairs'}
+ if(q.t==='match'||q.t==='mm'){const l=shuf(q.ws),r=shuf(q.ws),mm=q.t==='mm';h=`<p class="kind">${mm?'Mnemonic match':'Match'}</p><h2>${mm?'Match each word to its memory hook':'Tap the matching pairs'}</h2><div class="mg"><div>${l.map(w=>`<button class="mt w" data-k="${esc(w)}" data-s="w">${esc(w)}</button>`).join('')}</div><div>${r.map(w=>`<button class="mt" data-k="${esc(w)}" data-s="d">${esc(mm?mask(byW[w]):sd(byW[w]))}</button>`).join('')}</div></div>`;L.m={a:null,left:q.ws.length,miss:false};go.textContent='Match all pairs'}
  $('q').innerHTML=`<div>${h}</div>`;$('q').scrollTop=0;
- if(q.t==='intro'){L.done=true;go.disabled=false;go.textContent='Continue';go.focus()}
+ if(q.t==='intro'){L.done=true;go.disabled=false;go.textContent='Continue';go.focus();$('q').querySelector('.wcard').classList.add('rv');$('q').querySelectorAll('.wcard>*').forEach((e,i)=>e.style.setProperty('--i',i))}
+ if(q.t==='flash'){L.flip=false;go.disabled=false;go.textContent='Flip card'}
  if(q.t==='type'){const ti=$('ti');ti.oninput=()=>go.disabled=!ti.value.trim();setTimeout(()=>ti.focus(),30)}
 }
+function flip(){if(!L||L.flip)return;L.flip=true;SND.tap();$('fc').classList.add('flip');$('fcr').classList.remove('hide');const go=$('go');go.disabled=true;go.textContent='How well did you know it?'}
+function gradeFlash(r){const q=L.items[L.i],x=byW[q.w],ok=r!=='no';L.done=true;L.n++;L.graded.add(q.w);if(r==='hard')L.hard.add(q.w);
+ $('q').querySelectorAll('[data-r]').forEach(b=>{b.disabled=true;if(b.dataset.r===r)b.classList.add(ok?'right':'wrong')});
+ if(ok){L.ok++;SND.ok();buzz(15);if(r==='yes')burst($('q').querySelector('[data-r=yes]'),10,80)}else{L.wrong.add(q.w);SND.bad();if(!L.rq.has(q.id)){const nq={...Q.flash(x),id:++qid};L.rq.add(q.id);L.rq.add(nq.id);L.items.push(nq)}}
+ fbShow(ok,r==='yes'?'Nice recall':r==='hard'?'Marked hard. It comes back sooner':'It comes back later in this review',`<b>${esc(x.w)}</b> (${esc(x.pl)}) ${esc(sd(x))}`)}
 function fbShow(ok,title,sub){$('ft').className=ok?'good':'bad';$('fb').innerHTML=`<div class="fi">${ok?ICON.ok:ICON.no}</div><div><b>${title}</b>${sub?`<p>${sub}</p>`:''}</div>`;const go=$('go');go.disabled=false;go.textContent='Continue';go.className='btn '+(ok?'okb':'badb');go.focus()}
-function loseHeart(){if(L.mode==='review')return;S.hearts=Math.max(0,S.hearts-1);save();hearts();head()}
+function loseHeart(){if(free())return;S.hearts=Math.max(0,S.hearts-1);save();hearts();head()}
 function check(){const q=L.items[L.i],x=byW[q.w];let ok;
  if(q.t==='type'){const ti=$('ti'),v=ti.value.trim().toLowerCase();ok=v===q.ans||(!!x.f&&v===x.f.toLowerCase());ti.disabled=true;ti.classList.add(ok?'right':'wrong')}
  else if(q.t==='se')ok=L.sel.length===2&&q.ans.every(a=>L.sel.includes(a));
  else ok=L.sel===q.ans;
  if(q.opts)$('q').querySelectorAll('.opt').forEach(b=>{const v=b.dataset.v,isA=Array.isArray(q.ans)?q.ans.includes(v):v===q.ans;if(isA)b.classList.add('right');else if(b.classList.contains('sel'))b.classList.add('wrong');b.disabled=true});
  L.done=true;L.n++;L.graded.add(q.w);
- if(ok){L.ok++;SND.ok()}else{L.wrong.add(q.w);SND.bad();loseHeart();if(!L.rq.has(q.id)){const nq={...Q[q.t](x),id:++qid};L.rq.add(q.id);L.rq.add(nq.id);L.items.push(nq)}}
+ if(ok){L.ok++;SND.ok();buzz(15);burst($('q').querySelector('.opt.right')||$('ti'),9,70)}else{L.wrong.add(q.w);SND.bad();buzz([30,40,30]);loseHeart();if(!L.rq.has(q.id)){const nq={...Q[q.t](x),id:++qid};L.rq.add(q.id);L.rq.add(nq.id);L.items.push(nq)}}
+ if(q.t==='cloze'||(q.t==='type'&&!x.nb)){const bl=$('q').querySelector('.blank');if(bl)bl.outerHTML=`<b class="hl fillin">${esc(x.f||x.w)}</b>`}
+ if(q.t==='cloze')$('q').firstChild.insertAdjacentHTML('beforeend',`<div class="exp"><p class="kind" style="margin:0">Why</p>${q.opts.map(o=>{const y=byW[o.v];return `<div><b class="${o.v===q.ans?'y':''}">${esc(o.v)}</b> ${esc(sd(y).toLowerCase())}${o.v===q.ans?'. Fits the sentence.':''}</div>`}).join('')}</div>`);
  const ans=Array.isArray(q.ans)?q.ans.join(' and '):q.ans;
  fbShow(ok,ok?one(['Nicely done','Correct','Spot on','Exactly right']):'Answer: '+esc(ans),`<b>${esc(x.w)}</b> (${esc(x.pl)}) ${esc(sd(x))}`)}
 function matchTap(b){const a=L.m.a;SND.tap();
  if(!a||a.dataset.s===b.dataset.s){if(a)a.classList.remove('sel');L.m.a=b;b.classList.add('sel');return}
  a.classList.remove('sel');L.m.a=null;
- if(a.dataset.k===b.dataset.k){[a,b].forEach(z=>{z.classList.add('right');z.disabled=true});L.graded.add(b.dataset.k);SND.ok();
+ if(a.dataset.k===b.dataset.k){mgLine(a,b);[a,b].forEach(z=>{z.classList.add('right');z.disabled=true});L.graded.add(b.dataset.k);SND.ok();
   if(--L.m.left===0){L.n++;if(!L.m.miss)L.ok++;L.done=true;fbShow(!L.m.miss,L.m.miss?'All matched, with slips':'All pairs matched','')}}
  else{[a,b].forEach(z=>{z.classList.add('wrong');setTimeout(()=>z.classList.remove('wrong'),450)});SND.bad();L.m.miss=true;L.wrong.add((a.dataset.s==='w'?a:b).dataset.k);loseHeart();
-  if(L.mode!=='review'&&S.hearts<=0){L.done=true;L.n++;fbShow(false,'Out of hearts','')}}}
+  if(!free()&&S.hearts<=0){L.done=true;L.n++;fbShow(false,'Out of hearts','')}}}
 function applySRS(){if(L.applied)return;L.applied=true;const n=Date.now();
- L.graded.forEach(w=>{const r=rec(w);r.t=n;if(L.wrong.has(w)){r.x++;r.b=1;r.due=n}else{r.c++;r.b=Math.min(6,r.b+1);r.due=n+IV[r.b]*DAY}});save()}
-function next(){if(L.end){close();return}if(L.mode!=='review'&&S.hearts<=0){applySRS();noHearts();return}L.i++;if(L.i>=L.items.length)finish();else renderQ()}
-function finish(){applySRS();const base={lesson:10,test:20,review:10}[L.mode],perfect=L.wrong.size===0,xp=base+(perfect?5:0),before=today();
- S.xp[dk()]=before+xp;S.total+=xp;
- if(S.last!==dk()){S.streak=S.last===yest()?S.streak+1:1;S.last=dk()}
+ const q=qd();let nw=0;
+ L.graded.forEach(w=>{if(L.mode==='game'&&box(w)===0)return;const r=rec(w);if(r.b===0)nw++;r.t=n;if(L.wrong.has(w)){r.x++;r.b=1;r.due=n}else if(L.hard.has(w)){r.c++;r.b=Math.max(1,r.b);r.due=n+IV[Math.max(1,r.b-1)]*DAY}else{r.c++;r.b=Math.min(6,r.b+1);r.due=n+IV[r.b]*DAY}});
+ q.nw+=nw;if(L.mode==='review')q.rv+=L.graded.size;save()}
+function next(){if(L.end){close();return}if(!free()&&S.hearts<=0){applySRS();noHearts();return}L.i++;if(L.i>=L.items.length)finish();else renderQ()}
+function finish(){applySRS();const base={lesson:10,test:20,review:10,game:10}[L.mode],perfect=L.wrong.size===0,xp=base+(perfect?5:0),before=today();
+ const acc=L.n?Math.round(L.ok/L.n*100):100,sec=Math.round((Date.now()-L.t0)/1000);
+ addXP(xp);
  if(L.node)S.done[L.node.id]=true;
  if(L.mode==='review')S.hearts=Math.min(5,S.hearts+1);
+ const q=qd();if((L.mode==='lesson'||L.mode==='test')&&acc>=80)q.ac=1;if(L.mode==='game'){q.gm++;S.gp[L.game]=(S.gp[L.game]||0)+1}
+ const bonus=questBonus();
  save();SND.win();L.end=true;
- const acc=L.n?Math.round(L.ok/L.n*100):100,sec=Math.round((Date.now()-L.t0)/1000),goal=before<S.goal&&today()>=S.goal;
- const title={lesson:'Lesson complete',test:'Test passed',review:'Review done'}[L.mode];
+ const goal=before<S.goal&&today()>=S.goal;
+ const unit=L.mode==='test'&&!!L.node;if(L.node)justDone=L.node.id;
+ const title=L.mode==='game'?GN[L.game]+' done':unit?(course()&&course().id==='core'?'Unit complete':'Group complete'):{lesson:'Lesson complete',test:'Test passed',review:'Review done'}[L.mode];
  $('bar').firstChild.style.width='100%';
- $('q').innerHTML=`<div class="fin"><svg class="medal" viewBox="0 0 120 120"><circle cx="60" cy="64" r="44" fill="#ffc23d"/><circle cx="60" cy="64" r="34" fill="#ffd970"/><path d="M60 40l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#e8452c"/><path d="M38 22l14 22M82 22L68 44" stroke="#5b3fd1" stroke-width="10" stroke-linecap="round"/></svg><h2>${title}</h2>
- <div class="tiles"><div class="tile"><b>+${xp}</b><span>XP${perfect?' with perfect bonus':''}</span></div><div class="tile"><b>${acc}%</b><span>Accuracy</span></div><div class="tile"><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b><span>Time</span></div></div>
+ $('q').innerHTML=`<div class="fin"><svg class="medal" viewBox="0 0 120 120"><circle cx="60" cy="64" r="44" fill="#ffc23d"/><circle cx="60" cy="64" r="34" fill="#ffd970"/><path d="M60 40l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#e8452c"/><path d="M38 22l14 22M82 22L68 44" stroke="#5b3fd1" stroke-width="10" stroke-linecap="round"/></svg>${unit?'<span class="ubadge">'+ICON.crown.replace('<svg','<svg width="20" height="20" fill="currentColor"')+' Unit badge earned</span>':''}<h2>${title}</h2>
+ <div class="tiles"><div class="tile"><b id="fxp">+0</b><span>XP${perfect?' with perfect bonus':''}</span></div><div class="tile"><b>${acc}%</b><span>Accuracy</span></div><div class="tile"><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b><span>Time</span></div></div>
+ ${bonus?'<p><b>All four daily quests done. +20 bonus XP.</b></p>':''}
  ${goal?`<p>Daily goal reached. Streak now ${streakNow()} ${streakNow()===1?'day':'days'}.</p>`:''}
- ${L.wrong.size?`<p>Queued for review: ${[...L.wrong].map(esc).join(', ')}</p>`:''}
+ ${L.wrong.size?`<p>${L.mode==='game'?'Missed':'Queued for review'}: ${[...L.wrong].map(esc).join(', ')}</p>`:''}
  ${L.mode==='review'?'<p>You earned back a heart.</p>':''}</div>`;
- $('ft').className='';$('fb').innerHTML='';const go=$('go');go.className='btn';go.disabled=false;go.textContent='Continue';go.focus()}
-function close(){$('ls').classList.remove('on');document.body.style.overflow='';L=null;renderAll()}
+ $('ft').className='';$('fb').innerHTML='';const go=$('go');go.className='btn';go.disabled=false;go.textContent='Continue';go.focus();
+ setTimeout(()=>countUp($('fxp'),0,xp,700,'+'),RM()?0:350);buzz(unit?[20,60,20,60,40]:25);
+ const md=$('q').querySelector('.medal');setTimeout(()=>{burst(md,unit?40:perfect?26:14,unit?220:150);if(unit)setTimeout(()=>burst(md,24,180),450)},RM()?0:420)}
+function close(){$('ls').classList.remove('on');document.body.style.overflow='';L=null;renderAll();enter($('v-'+view));if(view==='learn'&&justDone)setTimeout(()=>{const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})},250);justDone=null}
 function noHearts(){modal('Out of hearts','Hearts refill to 5 each day. A review session wins one back right now and never costs hearts.',
  seen().length?[{l:'Review now',c:'vi',f:()=>{if(L)close();startSession('review',reviewList(false))}},{l:'Later',c:'gh',f:()=>{if(L)close()}}]:[{l:'OK',c:'gh',f:()=>{if(L)close()}}])}
 
+/* motion helpers: every one of these does nothing when the person asks the OS for reduced motion */
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const buzz=p=>{try{if(!RM()&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
+const CONF=['#e8452c','#5b3fd1','#ffc23d','#1f9d57','#0e8a8a','#f5a3c7'];
+function burst(el,n=14,spread=110){if(RM()||!el||!el.getBoundingClientRect)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const lay=document.createElement('div');lay.className='cfl';document.body.appendChild(lay);
+ for(let i=0;i<n;i++){const s=document.createElement('i');s.style.left=cx+'px';s.style.top=cy+'px';s.style.background=CONF[i%CONF.length];lay.appendChild(s);
+  const a=Math.random()*Math.PI*2,d=spread*(.45+Math.random()*.7),dx=Math.cos(a)*d,dy=Math.sin(a)*d-spread*.35;
+  s.animate([{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy+spread*.8}px) rotate(${Math.random()*540-270}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'})}
+ setTimeout(()=>lay.remove(),1600)}
+function countUp(el,from,to,ms=600,pre=''){if(!el)return;if(RM()||from===to){el.textContent=pre+to;return}const t0=performance.now();
+ const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function growBars(root){if(RM()||!root)return;root.querySelectorAll('.gbar i,.pbar i,.br div i').forEach((b,i)=>{const w=b.style.width;if(!w||w==='0%')return;b.animate([{width:'0%'},{width:w}],{duration:650,delay:80+i*25,easing:'cubic-bezier(.3,.7,.3,1)',fill:'backwards'})})}
+function enter(sec){if(!sec)return;sec.classList.remove('vin');void sec.offsetWidth;sec.classList.add('vin');growBars(sec)}
+function bumpChip(id){const c=$(id)&&$(id).closest('.chip');if(!c)return;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+function mgLine(a,b){if(RM())return;const g=a.closest('.mg');if(!g)return;g.style.position='relative';const gr=g.getBoundingClientRect(),ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+ const L1=ra.left<rb.left?ra:rb,R1=ra.left<rb.left?rb:ra,x1=L1.right-gr.left,y1=L1.top+L1.height/2-gr.top,x2=R1.left-gr.left,y2=R1.top+R1.height/2-gr.top,len=Math.hypot(x2-x1,y2-y1);
+ const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','mgl');sv.innerHTML=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len}"/>`;g.appendChild(sv);
+ const ln=sv.firstChild;ln.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:260,easing:'ease-out',fill:'forwards'});
+ sv.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:900,fill:'forwards'});setTimeout(()=>sv.remove(),950)}
+let justDone=null,lastQ=null,lastX=null,lastS=null;
+
+/* color themes: picked under Progress, saved in progress so they follow the account */
+const THEMES=[
+ {id:'indigo',name:'Indigo',p:'#5b3fd1',pd:'#40299f',vi:'#7a5cf0',side:'linear-gradient(180deg,#2c2166,#1d1550)',hero:'linear-gradient(135deg,#7356ec,#4a2fb8)',bg:'#f1ecfd',line:'#e4ddf7',panel:'#f6f3fe',cta:'#ffc93c',ctad:'#d9a200',ctaink:'#24194f',
+  d:{p:'#8f78ff',pd:'#5b3fd1',vi:'#a88bff',side:'linear-gradient(180deg,#1a1530,#100c1f)',hero:'linear-gradient(135deg,#4f3cb0,#2a1f6a)',bg:'#15121e',card:'#211c31',line:'#332c48',panel:'#1b1729',vibg:'#2a2148',ctaink:'#1a1530'}},
+ {id:'ocean',name:'Ocean',p:'#1f6fd1',pd:'#15519c',vi:'#0e8a9a',side:'linear-gradient(180deg,#123a66,#0b2547)',hero:'linear-gradient(135deg,#2f92e6,#1a4fa8)',bg:'#e9f2fc',line:'#d7e5f6',panel:'#f2f7fd',cta:'#ffd54a',ctad:'#d6a900',ctaink:'#0b2547',
+  d:{p:'#4da3ff',pd:'#1f6fd1',vi:'#3cc4d6',side:'linear-gradient(180deg,#0d2440,#081729)',hero:'linear-gradient(135deg,#1d5fa8,#0f3466)',bg:'#0e1620',card:'#16212e',line:'#243447',panel:'#121c27',vibg:'#15304a',ctaink:'#081729'}},
+ {id:'forest',name:'Forest',p:'#1f8a5b',pd:'#146843',vi:'#2f7d8a',side:'linear-gradient(180deg,#17402f,#0e2b1f)',hero:'linear-gradient(135deg,#2fae75,#156b45)',bg:'#eaf6ef',line:'#d5eadd',panel:'#f2faf5',cta:'#ffcf4a',ctad:'#d4a300',ctaink:'#0e2b1f',
+  d:{p:'#3fcf8e',pd:'#1f8a5b',vi:'#4fb8c4',side:'linear-gradient(180deg,#12301f,#0a1d13)',hero:'linear-gradient(135deg,#1f7a50,#0f4229)',bg:'#0f1813',card:'#17241c',line:'#26382c',panel:'#131e17',vibg:'#173726',ctaink:'#0a1d13'}},
+ {id:'sunset',name:'Sunset',p:'#e8452c',pd:'#b8301b',vi:'#c2385a',side:'linear-gradient(180deg,#4a1a2c,#2e0f1c)',hero:'linear-gradient(135deg,#f5734f,#c2385a)',bg:'#fdf0eb',line:'#f5dcd3',panel:'#fef6f3',cta:'#ffc23d',ctad:'#d69a00',ctaink:'#2e0f1c',
+  d:{p:'#ff7a5c',pd:'#e8452c',vi:'#ff6f91',side:'linear-gradient(180deg,#3a1422,#220a13)',hero:'linear-gradient(135deg,#b8452e,#6e1f37)',bg:'#1c1113',card:'#2a191c',line:'#402a2e',panel:'#22151a',vibg:'#3e1c24',ctaink:'#220a13'}}];
+const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+const isDark=()=>S.mode==='dark'||(S.mode==='auto'&&!!MQ&&MQ.matches);
+function applyTheme(){if(S.theme==='midnight'){S.theme='indigo';S.mode='dark'}
+ const t=THEMES.find(x=>x.id===S.theme)||THEMES[0],dk=isDark(),c=dk?{...t,...t.d}:t,r=document.documentElement,st=r.style;
+ ['p','pd','vi','side','hero','cta','ctad','ctaink','bg','line','panel'].forEach(k=>st.setProperty('--'+k,c[k]));
+ st.setProperty('--vid',c.pd);r.dataset.theme=dk?'dark':'light';
+ if(dk){st.setProperty('--card',c.card);st.setProperty('--vibg',c.vibg)}
+ else{st.removeProperty('--card');st.setProperty('--vibg',`color-mix(in srgb,${t.vi} 14%,#fff)`)}
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?c.bg:t.p}
+if(MQ&&MQ.addEventListener)MQ.addEventListener('change',()=>{if(S.mode==='auto')applyTheme()});
+const MODES=[['light','Light'],['dark','Dark'],['auto','Auto']];
+const modeSeg=()=>`<div class="seg" role="group" aria-label="Appearance">${MODES.map(([k,l])=>`<button data-mode="${k}" class="${(S.mode||'light')===k?'on':''}" aria-pressed="${(S.mode||'light')===k}">${l}</button>`).join('')}</div>`;
+function togglePM(on){const m=$('pm'),b=$('meB');on=on??m.classList.contains('hide');if(on){m.innerHTML=`<div class="who">${S.name&&SY.email?esc(S.name)+'<br><small style="font-weight:500;color:var(--mute)">'+esc(SY.email)+'</small>':SY.email?esc(SY.email):'Not signed in'}</div>${G()?'<button class="btn" id="pmsi">Sign in</button>':''}<h4>Appearance</h4>${modeSeg()}<h4>Color theme</h4>${swatches()}<button class="btn" id="pmp">Progress and settings</button>`;}m.classList.toggle('hide',!on);b.setAttribute('aria-expanded',on);b.classList.toggle('on',on||view==='me')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pm').classList.contains('hide'))togglePM(false)});
+const swatches=()=>`<div class="sw">${THEMES.map(t=>`<button data-th="${t.id}" class="${(S.theme||'indigo')===t.id?'on':''}" aria-pressed="${(S.theme||'indigo')===t.id}"><i><b style="background:${isDark()?t.d.p:t.p}"></b><b style="background:${isDark()?t.d.bg:t.bg}"></b><b style="background:${t.cta}"></b></i>${t.name}</button>`).join('')}</div>`;
+const IC={target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',sync:'<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/>',alert:'<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',bars:'<path d="M5 20v-6M10 20V9M15 20v-9M20 20V5"/>'};
+const ci=(n,c)=>`<span class="ci" style="--ic:${c}"><svg viewBox="0 0 24 24">${IC[n]}</svg></span>`;
+const HERO_ILL=`<svg class="ill" viewBox="0 0 160 140" aria-hidden="true"><path d="M80 36c-18-12-44-14-64-8v86c20-6 46-4 64 8z" fill="#fff" opacity=".95"/><path d="M80 36c18-12 44-14 64-8v86c-20-6-46-4-64 8z" fill="#fff" opacity=".8"/><path d="M80 36v86" stroke="var(--pd)" stroke-width="3"/><path d="M28 48c14-4 30-3 42 3M28 62c14-4 30-3 42 3M28 76c14-4 30-3 42 3M90 51c12-6 28-7 42-3M90 65c12-6 28-7 42-3M90 79c12-6 28-7 42-3" stroke="var(--p)" stroke-width="3" stroke-linecap="round" opacity=".35" fill="none"/><path d="M128 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--cta)"/><path d="M26 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--cta)"/><path d="M146 46l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff"/></svg>`;
+const MTN=`<svg class="mtn" viewBox="0 0 130 100" aria-hidden="true"><path d="M0 100L48 34l18 22 20-34 44 78z" fill="var(--p)" opacity=".55"/><path d="M48 34l-10 14 10-4 8 8 10-8z" fill="#fff" opacity=".9"/><path d="M86 22l-8 14 8-4 7 6z" fill="#fff" opacity=".9"/><path d="M86 22V4" stroke="#7a4b00" stroke-width="2"/><path d="M86 4l14 5-14 5z" fill="#ff7a1a"/></svg>`;
+const LOGO=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26C10 14 18 6 28 4c-2 9-8 17-18 20z" fill="#9fb4ff"/><path d="M6 26l9-10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+/* xp, quests, trouble words */
+function addXP(n){S.xp[dk()]=(S.xp[dk()]||0)+n;S.total+=n;if(S.last!==dk()){S.streak=S.last===yest()?S.streak+1:1;S.last=dk()}}
+const qd=()=>{if(!S.qd||S.qd.day!==dk())S.qd={day:dk(),nw:0,rv:0,gm:0,ac:0,bonus:false};return S.qd};
+const QUESTS=[['nw',5,'Learn 5 new words'],['rv',15,'Review 15 words'],['gm',1,'Play one game in the Arcade'],['ac',1,'Score 80% or more in a lesson']];
+function questBonus(){const q=qd();if(q.bonus||!QUESTS.every(([k,n])=>q[k]>=n))return false;q.bonus=true;addXP(20);return true}
+const trouble=()=>seen().filter(x=>{const r=S.words[x.w];return r.x>=2&&r.b<5}).sort((a,b)=>S.words[b.w].x-S.words[a.w].x||S.words[a.w].b-S.words[b.w].b);
+const dayN=()=>Math.floor((new Date(dk()+'T12:00:00')-new Date('2026-01-01T12:00:00'))/DAY);
+const wod=()=>{const c=words.filter(x=>x.c==='core');return c.length?c[((dayN()*37)%c.length+c.length)%c.length]:null};
+
+/* rich word card: used by new-word screens, the word bank and word of the day */
+const pic=(x,cl='wimg')=>x.im?`<img class="${cl}" src="${esc(x.im)}" alt="Picture showing what ${esc(x.w)} means" width="640" height="480" loading="lazy" decoding="async" onerror="this.remove()">`:'';
+function wordCard(x,big){const ch=(l,a,cl='')=>a&&a.length?`<div><p class="lab">${l}</p><div class="syn ${cl}">${a.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>`:'';
+ return `<div class="wcard">${pic(x)}${big?`<div class="iw">${esc(x.w)}${spk(x.w)}</div><p class="pos" style="margin:0">${esc(x.pl)}</p><p class="idef" style="margin:0">${esc(x.d)}</p>`:(sd(x).toLowerCase()===x.d.toLowerCase().replace(/\.$/,'')?'':`<p style="margin:0">${esc(x.d)}</p>`)}
+ ${x.mn?`<div class="mnem"><b>Remember it</b><span>${esc(x.mn)}</span></div>`:''}
+ <p class="sent" style="margin:0">${sent(x,true)}</p>
+ ${ch('Synonyms',x.syn)}${ch('Antonyms',x.ant,'ants')}${ch('Related forms',x.fm)}
+ ${x.root?`<div><p class="lab">Origin</p><p style="margin:0">${esc(x.root)}</p></div>`:''}
+ ${x.nu?`<div><p class="lab">Don't mix it up</p><p class="nu" style="margin:0">${esc(x.nu)}</p></div>`:''}</div>`}
+const mask=x=>{let m=x.mn;[x.w,...(x.w.length>=6?[x.w.slice(0,-2)]:[])].forEach(t=>{m=m.replace(new RegExp(t.replace(/[-]/g,'\\-'),'gi'),'____')});return m};
+
+/* arcade */
+const GN={cx:'Synonym Connections',fib:'Fill in the Blank',mm:'Mnemonic Match'};
+function gamePool(n,need){let p=seen().filter(need);if(p.length<n)p=p.concat(shuf(words.filter(x=>x.c==='core'&&need(x)&&!p.includes(x))).slice(0,n-p.length));return pick(p,n)}
+function buildGame(g,xs){if(g==='fib')return xs.map(x=>Q.cloze(x));const it=[];for(let i=0;i+5<=xs.length;i+=5)it.push(Q.mm(xs.slice(i,i+5)));return it}
+function startGame(g){if(g==='cx'){openCX(false);return}
+ const xs=g==='fib'?gamePool(8,x=>!x.nb):gamePool(10,x=>!!x.mn);startSession('game',xs,null,g)}
+
+/* synonym connections */
+const cxIdx=()=>((dayN()%GAMES.connections.length)+GAMES.connections.length)%GAMES.connections.length;
+const CXC=['#ffc23d','#7fd6a8','#a9b8ff','#f5a3c7'];
+function openCX(daily){const P=GAMES.connections;if(!P.length){toast('Puzzles are still loading');return}
+ const i=daily||S.cxd!==dk()?cxIdx():(cxIdx()+1+Math.floor(Math.random()*(P.length-1)))%P.length;
+ const p=P[i];CX={i,daily:i===cxIdx(),p,sel:[],solved:[],miss:0,guesses:new Set(),order:shuf(p.groups.flatMap(g=>g.words)),over:false};
+ $('cx').classList.add('on');document.body.style.overflow='hidden';renderCX()}
+function renderCX(){const c=CX,left=c.order.filter(w=>!c.solved.some(g=>g.words.includes(w)));
+ const sol=g=>{const k=c.p.groups.indexOf(g),nw=g===c.fresh?' new':'';return c.over?`<div class="cxs full${nw}" style="background:${CXC[k]}"><b>${esc(g.label)}</b><ul>${g.words.map(w=>`<li><b style="display:inline;text-transform:none;font-size:15px">${esc(w)}</b>${byW[w]?' '+esc(sd(byW[w]).toLowerCase()):''}</li>`).join('')}</ul></div>`:`<div class="cxs${nw}" style="background:${CXC[k]}"><b>${esc(g.label)}</b><span>${g.words.map(esc).join(', ')}</span></div>`};
+ const done=c.over?c.p.groups:c.solved;
+ $('cxi').innerHTML=`<div class="top"><button id="cxx" class="spk" style="background:none;color:var(--mute);box-shadow:none" aria-label="Close">${ICON.no.replace('<svg','<svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"')}</button><span class="kind" style="margin:0">${c.daily?'Daily puzzle':'Practice puzzle'}</span></div>
+ <h2>Synonym Connections</h2><p class="sub" style="margin:0">Find four groups of four words that share a meaning.</p>
+ <div style="margin-top:16px">${done.map(sol).join('')}</div>
+ ${c.over?`<p style="text-align:center;font-weight:800;font-size:20px">${c.solved.length===4?(c.miss===0?'Perfect. +15 XP':'Solved. +10 XP'):'Out of guesses. +5 XP for trying'}</p><div class="cxb"><button class="btn vi" id="cxn">Another puzzle</button><button class="btn gh" id="cxd">Done</button></div>`
+ :`<div class="cxg" id="cxg">${left.map(w=>`<button class="cxw${c.sel.includes(w)?' sel':''}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+ <div class="mist">Mistakes left ${[0,1,2,3].map(k=>`<i class="${k<4-c.miss?'':'x'}"></i>`).join('')}</div>
+ <div class="cxb"><button class="btn gh" id="cxs">Shuffle</button><button class="btn gh" id="cxc"${c.sel.length?'':' disabled'}>Deselect</button><button class="btn" id="cxo"${c.sel.length===4?'':' disabled'}>Submit</button></div>`}`}
+function cxSubmit(){const c=CX,key=[...c.sel].sort().join();if(c.guesses.has(key)){toast('Already guessed');return}c.guesses.add(key);
+ const g=c.p.groups.find(g=>g.words.every(w=>c.sel.includes(w)));
+ if(g){c.lock=true;SND.ok();buzz(20);document.querySelectorAll('.cxw.sel').forEach(b=>b.classList.add('lift'));setTimeout(()=>{c.lock=false;c.solved.push(g);c.fresh=g;c.sel=[];if(c.solved.length===4)cxEnd();else{renderCX();c.fresh=null}const nb=document.querySelector('.cxs.new');if(nb)burst(nb,10,90)},RM()?0:260);return}
+ const best=Math.max(...c.p.groups.filter(g=>!c.solved.includes(g)).map(g=>g.words.filter(w=>c.sel.includes(w)).length));
+ c.miss++;SND.bad();toast(best===3?'One away':'Not a group');
+ buzz([30,40,30]);if(c.miss>=4){cxEnd();return}const gEl=$('cxg');gEl.classList.add('shake');c.lock=true;setTimeout(()=>{c.lock=false;c.sel=[];renderCX()},RM()?0:520)}
+function cxEnd(){const c=CX;c.over=true;const win=c.solved.length===4;addXP(win?(c.miss===0?15:10):5);const q=qd();q.gm++;S.gp.cx=(S.gp.cx||0)+1;if(c.daily)S.cxd=dk();
+ const b=questBonus();save();(win?SND.win:SND.bad)();renderCX();c.fresh=null;if(win)setTimeout(()=>burst(document.querySelector('#cxi h2'),c.miss?20:32,200),120);head();if(b)toast('All daily quests done. +20 bonus XP')}
+function closeCX(){$('cx').classList.remove('on');document.body.style.overflow='';CX=null;renderAll();enter($('v-'+view))}
+$('cx').addEventListener('click',e=>{const t=e.target,c=CX;if(!c)return;
+ if(t.closest('#cxx')||t.closest('#cxd')){closeCX();return}
+ if(t.closest('#cxn')){openCX(false);return}
+ if(c.over||c.lock)return;
+ const w=t.closest('.cxw');if(w){const v=w.dataset.w,k=c.sel.indexOf(v);if(k>=0)c.sel.splice(k,1);else if(c.sel.length<4)c.sel.push(v);SND.tap();renderCX();return}
+ if(t.closest('#cxs')){c.order=shuf(c.order);renderCX();return}
+ if(t.closest('#cxc')){c.sel=[];renderCX();return}
+ if(t.closest('#cxo')&&c.sel.length===4)cxSubmit()});
+
+/* home + play views */
+function nextNode(){const c=course();if(!c)return null;for(let i=0;i<c.nodes.length;i++)if(unlocked(c,i)&&!S.done[c.nodes[i].id])return{c,i,n:c.nodes[i]};return null}
+function renderHome(){const h=new Date().getHours(),hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+ const nx=nextNode(),q=qd(),d=dueL().length,tr=trouble(),w=wod(),sn=seen().length,ms=words.filter(x=>box(x.w)>=5).length,t=today();
+ const was=lastQ;lastQ={};QUESTS.forEach(([k,n])=>lastQ[k]=q[k]>=n);
+ const qrow=([k,n,l])=>{const v=Math.min(n,q[k]);return `<div class="qr${v>=n?' dn':''}${v>=n&&was&&!was[k]?' newdone':''}"><span class="ck">${v>=n?ICON.ok:''}</span><span>${l}</span><em>${v}/${n}</em><div class="gbar"><i style="width:${v/n*100}%"></i></div></div>`};
+ const un=nx&&nx.c.units[nx.n.ui],uns=nx?nx.c.nodes.filter(n=>n.ui===nx.n.ui):[],up=uns.length?Math.round(uns.filter(n=>S.done[n.id]).length/uns.length*100):0,pct=words.length?Math.round(sn/words.length*100):0;
+ $('hm').innerHTML=`<h2 class="ttl">${hi}${S.name?', '+esc(S.name):''}.</h2><p class="sub">${streakNow()?`${streakNow()}-day streak. `:''}${t>=S.goal?'Daily goal done. Extra XP still counts.':`${S.goal-t} XP to your daily goal.`}</p>
+ <div class="hg">
+ <div class="hero wide"><div><span class="tag">Continue learning</span>${nx?`<b>${esc(nx.c.name)} · ${esc(un.title)}</b><p>${esc(nx.n.lab)}: ${nx.n.ws.slice(0,5).map(esc).join(', ')}${nx.n.ws.length>5?'…':''}</p><div class="hbar"><div><i style="width:${up}%"></i></div>${up}%</div><button class="btn" data-home="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>${nx.n.k==='test'?'Take the test':'Continue lesson'}</button>`:G()&&course()?`<b>Unit 1 done. Nice work.</b><p>Sign in to unlock the other 11 units, Review and the Arcade. Your progress comes with you.</p>${LKB}`:`<b>${course()?'This course is complete':'Loading your course'}</b><p>Pick another course under Learn, or keep your words fresh in Review.</p><button class="btn" data-v2="learn">Open Learn</button>`}</div>${HERO_ILL}</div>
+ ${w?`<div class="card wod"><div class="ch">${ci('cal','#e08a00')}<h3>Word of the day</h3></div><div class="iw">${esc(w.w)}${spk(w.w)}</div><p style="margin:4px 0 10px;color:var(--ink);max-width:70%">${esc(w.d)}</p>${w.mn?`<div class="mnem" style="max-width:85%"><b>Remember it</b><span>${esc(w.mn)}</span></div>`:''}${w.im?pic(w,'wodimg'):MTN}</div>`:''}
+ <div class="card"><div class="ch">${ci('target','#e8452c')}<h3>Today's quests</h3><em style="margin-left:auto;font-style:normal;font-weight:800;color:var(--mute)">${QUESTS.filter(([k,n])=>q[k]>=n).length}/4</em></div><p>${q.bonus?'All done. You earned the 20 XP bonus.':'Finish all four for a 20 XP bonus.'}</p><div class="qs">${QUESTS.map(qrow).join('')}</div></div>
+ <div class="card"><div class="ch">${ci('sync','var(--p)')}<h3>Review due</h3></div><p class="big">${d}<span style="font-size:20px"> ${d===1?'word':'words'}</span></p><p>${sn?(d?'Due now. Reviews never cost hearts.':'Nothing due. Practice anyway to lock words in.'):'Finish a lesson to start your review queue.'}</p>${sn?(G()?LKB:'<button class="btn" data-act="rev">Start review</button>'):''}</div>
+ <div class="card"><div class="ch">${ci('bars','#1f9d57')}<h3>Your progress</h3></div><p class="big pct">${pct}%</p><p>Overall completion</p><div class="pbar"><i style="width:${pct}%"></i></div><p style="margin:0"><b style="color:var(--ink)">${sn}</b> of ${words.length} words learned, ${ms} mastered.</p></div>
+ <div class="card"><div class="ch">${ci('alert','#d93636')}<h3>Your trouble words</h3></div>${tr.length?`<ul class="trl">${tr.slice(0,5).map(x=>`<li><span>${esc(x.w)}</span><em>${S.words[x.w].x} misses</em></li>`).join('')}</ul>${G()?LKB:'<button class="btn" data-act="trouble">Practice these</button>'}`:'<p>Words you miss twice or more land here, so you can drill them directly. None yet.</p>'}</div>
+ <div class="card"><div class="ch">${ci('grid','#0e8a8a')}<h3>Daily puzzle</h3></div><p>${S.cxd===dk()?'Played today. More puzzles are in the Arcade.':'Group 16 words into four sets of synonyms.'}</p>${G()?LKB:`<button class="btn cta" data-game="cx">${S.cxd===dk()?'Play another':'Play today\u2019s puzzle'}</button>`}</div>
+ </div>`}
+function renderPlay(){const n=k=>S.gp[k]||0;
+ $('pl').innerHTML=`<h2 class="ttl">Word Arcade</h2><p class="sub">Short games that drill meaning, not just recognition. Games never cost hearts and count toward your daily quest.</p>
+ <div class="games">
+ <button class="gcard" data-game="cx"><span class="gi" style="background:#e8452c">4×4</span><h3>Synonym Connections</h3><p>Sort 16 words into four groups that share a meaning. Four mistakes and you are out.</p><em>${S.cxd===dk()?'Daily played':'Daily puzzle ready'} · played ${n('cx')}</em></button>
+ <button class="gcard" data-game="fib"><span class="gi" style="background:#5b3fd1">__</span><h3>Fill in the Blank</h3><p>Eight GRE-style sentences. After each one you see why the right word fits and what the others mean.</p><em>Uses your learned words first · played ${n('fib')}</em></button>
+ <button class="gcard" data-game="mm"><span class="gi" style="background:#0e8a8a">⟷</span><h3>Mnemonic Match</h3><p>Match ten words to their memory hooks, with the word hidden in each hook.</p><em>Core 120 hooks · played ${n('mm')}</em></button>
+ </div>
+ <div class="sec"><h3>How games feed your reviews</h3><p class="sub" style="margin:0">Fill in the Blank and Mnemonic Match update the review schedule for words you have already learned. A miss sends the word back to Review and counts toward your trouble words. Connections is pure practice and leaves the schedule alone.</p></div>`}
+
 /* views */
-function head(){const st=streakNow();$('hS').textContent=st;$('fl').classList.toggle('off',st===0);$('hX').textContent=today();
+function head(){const st=streakNow(),tx=today();$('fl').classList.toggle('off',st===0);
+ if(lastS!==null&&st>lastS){bumpChip('hS')}$('hS').textContent=st;lastS=st;
+ if(lastX!==null&&tx>lastX){countUp($('hX'),lastX,tx);bumpChip('hX')}else $('hX').textContent=tx;lastX=tx;
  const p=Math.min(1,today()/S.goal)*56.5;document.querySelector('#ring .p').setAttribute('stroke-dasharray',p+' 57');$('hH').textContent=S.hearts;
  const d=dueL().length;$('dueB').textContent=d;$('dueB').classList.toggle('hide',!d)}
-const unlocked=(c,i)=>S.all||i===0||!!S.done[c.nodes[i-1].id];
+const gLock=(c,i)=>G()&&!(c.id==='core'&&c.nodes[i].ui===0);
+const unlocked=(c,i)=>!gLock(c,i)&&(S.all||i===0||!!S.done[c.nodes[i-1].id]);
 function renderTabs(){const tabs=[{id:'core',name:'Core 120'},...SHEETS.map((n,i)=>({id:'s'+i,name:n}))];
- $('ct').innerHTML=tabs.map(t=>{const c=COURSES.find(x=>x.id===t.id);const sm=c?`${c.nodes.filter(n=>S.done[n.id]).length} of ${c.nodes.length} done`:gm==='fail'?'Could not load':'Loading';return `<button role="tab" aria-selected="${S.course===t.id}" class="${S.course===t.id?'on':''}" data-c="${t.id}">${t.name}<small>${sm}</small></button>`}).join('')}
+ $('ct').innerHTML=tabs.map(t=>{const c=COURSES.find(x=>x.id===t.id);const sm=c?`${c.nodes.filter(n=>S.done[n.id]).length} of ${c.nodes.length} done`:gm==='fail'?'Could not load':'Loading';const smx=G()&&t.id!=='core'?'Sign in to unlock':G()&&t.id==='core'?'Unit 1 free':sm;return `<button role="tab" aria-selected="${S.course===t.id}" class="${S.course===t.id?'on':''}" data-c="${t.id}">${t.name}<small>${smx}</small></button>`}).join('')}
 function renderPath(){renderTabs();const c=course();
  if(!c){$('lsub').textContent=gm==='fail'?'The word groups file did not load. Reload the page to try again.':'Loading word groups from your vocab sheet.';$('path').innerHTML='';return}
  const nw=c.units.reduce((a,u)=>a+u.ws.length,0);
  $('lsub').textContent=c.id==='core'?'120 high-frequency GRE words in 12 units. Two lessons and a unit test each.':`${c.name} from your vocab sheet. ${nw} words in ${c.units.length} ${c.units.length===1?'group':'groups'}, five per lesson, then a group test. Words already in Core 120 are left out.`;
  let h='',cur=-1;for(let i=0;i<c.nodes.length;i++)if(unlocked(c,i)&&!S.done[c.nodes[i].id]){cur=i;break}
  c.units.forEach((un,ui)=>{const col=COL[ui%4],ns=c.nodes.filter(n=>n.ui===ui),dn=ns.filter(n=>S.done[n.id]).length;
-  h+=`<section class="unit" style="--c:${col[0]};--cd:${col[1]};--ct:${col[2]}"><div class="uh"><div><b>${un.title}</b><span>${un.ws.slice(0,3).map(esc).join(', ')}${un.ws.length>3?` and ${un.ws.length-3} more`:''}</span></div><em>${dn}/${ns.length}</em></div><div class="nodes">`;
+  h+=`<section class="unit" style="--c:${col[0]};--cd:${col[1]};--ct:${col[2]}"><div class="uh"><div><b>${un.title}</b><span>${un.ws.slice(0,3).map(esc).join(', ')}${un.ws.length>3?` and ${un.ws.length-3} more`:''}</span></div>${G()&&(c.id!=='core'||ui>0)?'<em class="ulk" data-lk="1"><span class="blk"></span>Sign in</em>':`<em>${dn}/${ns.length}</em>`}</div><div class="nodes">`;
   ns.forEach(n=>{const i=c.nodes.indexOf(n),off=Math.round(Math.sin(i*1.15)*72),st=S.done[n.id]?'done':unlocked(c,i)?'open':'lock',ic=st==='lock'?'lock':st==='done'?'check':n.k==='test'?'crown':'star';
-   h+=`<div class="nd" style="--x:${off}px">${i===cur?'<span class="bub">Start</span>':''}<button class="node ${st}${i===cur?' cur':''}" data-n="${i}" aria-label="${un.title}, ${n.lab}, ${st==='lock'?'locked':st==='done'?'complete':'open'}">${ICON[ic]}</button><small>${n.lab}</small></div>`});
+   const jd=justDone&&n.id===justDone,ul=justDone&&i===cur&&i>0&&c.nodes[i-1].id===justDone;
+   h+=`<div class="nd" style="--x:${off}px">${i===cur?'<span class="bub">Start</span>':''}<button class="node ${st}${i===cur?' cur':''}${jd?' justdone':''}${ul?' unlock':''}" data-n="${i}" aria-label="${un.title}, ${n.lab}, ${st==='lock'?'locked':st==='done'?'complete':'open'}">${ICON[ic]}</button><small>${n.lab}</small></div>`});
   h+='</div></section>'});
  $('path').innerHTML=h}
 function renderSide(){const d=dueL().length,t=today(),sn=seen().length,ms=words.filter(x=>box(x.w)>=5).length;
@@ -590,6 +913,7 @@ function renderReview(){const sn=seen(),d=dueL();
  if(!sn.length){$('rv').innerHTML=`<h2 class="ttl">Review</h2><p class="sub">Nothing to review yet. Finish your first lesson and the words you meet will start showing up here on a schedule.</p><div class="how">${HOW}</div>`;return}
  $('rv').innerHTML=`<h2 class="ttl">Review</h2><div class="rc"><div><p class="big">${d.length}</p><p>${d.length===1?'word is':'words are'} due now</p></div><div class="row"><button class="btn" data-act="rev">${d.length?'Start review':'Practice anyway'}</button><button class="btn gh" data-act="weak">Drill weakest words</button></div><p style="opacity:.9;font-size:14px">Reviews pull from every course, never cost hearts, and finishing one wins a heart back.</p></div>
  ${d.length?`<div class="chips">${d.slice(0,40).map(x=>`<span>${esc(x.w)}</span>`).join('')}</div>`:''}
+ <div class="sec"><h3>Your trouble words</h3>${(()=>{const tr=trouble();return tr.length?`<p class="sub" style="margin:0 0 10px">Words you have missed two or more times and not yet mastered.</p><ul class="trl">${tr.slice(0,12).map(x=>`<li><span><b>${esc(x.w)}</b> <span style="color:var(--mute)">${esc(sd(x).toLowerCase())}</span></span><em>${S.words[x.w].x} misses</em></li>`).join('')}</ul><button class="btn" data-act="trouble">Start targeted practice</button>`:'<p class="sub" style="margin:0">None yet. A word lands here after you miss it twice.</p>'})()}</div>
  <div class="sec"><h3>How spacing works</h3><div class="how">${HOW}</div></div>`}
 const WF=[['all','All'],['New','New'],['Learning','Learning'],['Familiar','Familiar'],['Mastered','Mastered']];
 function renderWords(){$('wf').innerHTML=WF.map(f=>`<button data-f="${f[0]}" class="${wf===f[0]?'on':''}">${f[1]}</button>`).join('');
@@ -597,7 +921,7 @@ function renderWords(){$('wf').innerHTML=WF.map(f=>`<button data-f="${f[0]}" cla
  const q=$('wq').value.trim().toLowerCase();
  const xs=words.filter(x=>(S.wc==='all'||x.c===S.wc)&&(wf==='all'||lvl(box(x.w))===wf)&&(!q||x.w.includes(q)||x.d.toLowerCase().includes(q)||x.syn.some(s=>s.includes(q))));
  $('wn').textContent=`${xs.length} ${xs.length===1?'word':'words'}${gm==='loading'?', more loading':''}`;
- $('wl').innerHTML=xs.length?xs.slice(0,wlim).map(x=>{const r=S.words[x.w]||{b:0,c:0,x:0};return `<details class="wr"><summary><span><b>${esc(x.w)}</b><i>${esc(x.pl)}</i></span><span class="d">${esc(sd(x))}</span><span class="mb" title="${lvl(r.b)}">${[1,2,3,4,5,6].map(k=>`<i class="${r.b>=k?'f':''}"></i>`).join('')}</span></summary><div class="wd"><p>${esc(x.d)}</p><p class="s">${sent(x,true)}</p>${x.syn.length?`<p>Similar: ${x.syn.map(esc).join(', ')}</p>`:''}${x.fm.length?`<p>Related forms: ${x.fm.map(esc).join(', ')}</p>`:''}<div class="row">${spk(x.w)}<span>${lvl(r.b)} · ${cname(x)} · ${r.c} right, ${r.x} missed</span></div></div></details>`}).join(''):'<p class="empty">No words match.</p>';
+ $('wl').innerHTML=xs.length?xs.slice(0,wlim).map(x=>{const r=S.words[x.w]||{b:0,c:0,x:0};return `<details class="wr"><summary><span><b>${esc(x.w)}</b><i>${esc(x.pl)}</i></span><span class="d">${esc(sd(x))}</span><span class="mb" title="${lvl(r.b)}">${[1,2,3,4,5,6].map(k=>`<i class="${r.b>=k?'f':''}"></i>`).join('')}</span></summary><div class="wd">${wordCard(x,false)}<div class="row">${spk(x.w)}<span>${lvl(r.b)} · ${cname(x)} · ${r.c} right, ${r.x} missed</span></div></div></details>`}).join(''):'<p class="empty">No words match.</p>';
  $('wm').classList.toggle('hide',xs.length<=wlim)}
 function renderMe(){const sn=seen().length,ms=words.filter(x=>box(x.w)>=5).length;
  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push([i===0?'Today':d.toLocaleDateString(undefined,{weekday:'short'}),S.xp[dk(d)]||0])}
@@ -607,6 +931,7 @@ function renderMe(){const sn=seen().length,ms=words.filter(x=>box(x.w)>=5).lengt
  $('me').innerHTML=`<h2 class="ttl">Your progress</h2><div class="tiles"><div class="tile"><b>${streakNow()}</b><span>Day streak</span></div><div class="tile"><b>${S.total}</b><span>Total XP</span></div><div class="tile"><b>${sn}</b><span>Words learned of ${words.length}</span></div><div class="tile"><b>${ms}</b><span>Mastered</span></div></div>
  <div class="sec"><h3>Last 7 days</h3><div class="bars">${days.map(d=>`<div class="br"><span>${d[0]}</span><div><i style="width:${d[1]/mx*100}%;background:${d[1]>=S.goal?'var(--sun)':'var(--red)'}"></i></div><em>${d[1]}</em></div>`).join('')}</div></div>
  <div class="sec"><h3>Word levels</h3><div class="bars">${cnt.map(c=>`<div class="br"><span>${c[0]}</span><div><i style="width:${c[1]/words.length*100}%;background:${cc[c[0]]}"></i></div><em>${c[1]}</em></div>`).join('')}</div></div>
+ <div class="sec"><h3>Color theme</h3><p class="sub" style="margin:0 0 12px">Saved with your progress, so it follows you to every device. Auto follows your phone or laptop setting.</p>${modeSeg()}<div style="height:12px"></div>${swatches()}</div>
  <div class="sec"><h3>Settings</h3><div class="set">
   <label for="sg">Daily goal<select id="sg">${[10,20,30,50,80].map(g=>`<option value="${g}"${S.goal===g?' selected':''}>${g} XP</option>`).join('')}</select></label>
   <label for="ss">Sound effects<input type="checkbox" id="ss"${S.sound?' checked':''}></label>
@@ -623,29 +948,41 @@ function renderMe(){const sn=seen().length,ms=words.filter(x=>box(x.w)>=5).lengt
  $('bc').onclick=()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('bk').value=c;try{navigator.clipboard.writeText(c).then(()=>toast('Code copied'),()=>toast('Select the code and copy it'))}catch(e){toast('Select the code and copy it')}};
  $('br').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));if(!o||typeof o.words!=='object')throw 0;S=Object.assign(blank(),o);S.reset=Date.now();daily();save();renderAll();toast('Progress restored')}catch(e){toast('That code did not work')}};
  $('bx').onclick=()=>modal('Reset everything?','Streak, XP and every word level go back to zero. This cannot be undone.',[{l:'Keep my progress',c:'gh'},{l:'Reset',f:()=>{S=blank();S.reset=Date.now();daily();save();renderAll();toast('Progress reset')}}])}
-function renderAll(){daily();head();if(view==='learn'){renderPath();renderSide()}if(view==='review')renderReview();if(view==='words')renderWords();if(view==='me')renderMe()}
-function show(v){view=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0);wlim=150;renderAll();if(v==='learn')toCur()}
+function renderAll(){daily();applyTheme();head();if(!COURSES.length&&$('boot'))return;if(view==='home')renderHome();if(view==='play')renderPlay();if(view==='learn'){renderPath();renderSide()}if(view==='review')renderReview();if(view==='words')renderWords();if(view==='me')renderMe()}
+function show(v){if(G()&&LOCKV.includes(v)){openLock(v);return}view=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('meB').classList.toggle('on',v==='me');window.scrollTo(0,0);wlim=150;renderAll();enter($('v-'+v));if(v==='learn')toCur()}
 function toCur(){const c=document.querySelector('.node.cur');if(c&&c.getBoundingClientRect().top>innerHeight*.7)c.scrollIntoView({block:'center'})}
-function openNode(i){const c=course(),n=c&&c.nodes[i];if(!n)return;if(!unlocked(c,i)){toast('Finish the step before this one to open it');return}
+function openNode(i){const c=course(),n=c&&c.nodes[i];if(!n)return;if(gLock(c,i)){openLock('learn');return}if(!unlocked(c,i)){toast('Finish the step before this one to open it');return}
  const un=c.units[n.ui],lab=`${un.title}, ${n.lab.toLowerCase()}`;
  const body=(n.k==='test'?`${n.ws.length>12?'12 of these words, picked at random, ':'All these words '}in harder formats. `:'')+n.ws.map(esc).join(', ');
  modal(lab,body,[{l:(S.done[n.id]?'Practice again':'Start')+` +${n.k==='test'?20:10} XP`,f:()=>startSession(n.k,n.ws.map(w=>byW[w]),n)},{l:'Not now',c:'gh'}])}
 
 /* events */
 document.addEventListener('click',e=>{const t=e.target;
- const nb=t.closest('#nav button');if(nb){show(nb.dataset.v);return}
+ const nb=t.closest('#nav button,[data-v2]');if(nb){show(nb.dataset.v||nb.dataset.v2);if(nb.dataset.tt)setTimeout(()=>{const e=$('thm');if(e)e.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})},60);return}
+ const md=t.closest('[data-mode]');if(md){S.mode=md.dataset.mode;save();applyTheme();document.querySelectorAll('[data-mode]').forEach(b=>{const on=b.dataset.mode===S.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('.sw').forEach(s=>s.outerHTML=swatches());return}
+ const th=t.closest('[data-th]');if(th){S.theme=th.dataset.th;save();applyTheme();document.querySelectorAll('[data-th]').forEach(b=>{const on=b===th;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return}
+ if(t.closest('#meB')){togglePM();return}
+ if(t.closest('#pmp')){togglePM(false);show('me');return}
+ if(t.closest('#lkx')){closeLock();return}
+ if(t.closest('#lke,#pmsi')){togglePM(false);closeLock();openGate();return}
+ if(t.closest('[data-lk]')){openLock(view==='learn'?'learn':'review');return}
+ if(t.closest('#lkg')){closeLock();$('gg').click();return}
+ if($('pm')&&!$('pm').classList.contains('hide')&&!t.closest('#pm'))togglePM(false);
+ const gb=t.closest('[data-game]');if(gb){if(G()){openLock('play');return}startGame(gb.dataset.game);return}
+ const hg=t.closest('[data-home]');if(hg){const nx=nextNode();if(nx)openNode(nx.i);return}
  const tb=t.closest('#ct button');if(tb){S.course=tb.dataset.c;save();renderPath();window.scrollTo(0,0);setTimeout(toCur,30);return}
  const nd=t.closest('.node');if(nd){openNode(+nd.dataset.n);return}
- const a=t.closest('[data-act]');if(a){startSession('review',reviewList(a.dataset.act==='weak'));return}
+ const a=t.closest('[data-act]');if(a){if(G()){openLock('review');return}const k=a.dataset.act;startSession('review',k==='trouble'?trouble().slice(0,10):reviewList(k==='weak'));return}
  const f=t.closest('#wf button');if(f){wf=f.dataset.f;wlim=150;renderWords();return}
  const sp=t.closest('[data-say]');if(sp){e.preventDefault();say(sp.dataset.say);return}
  if(!L||!t.closest('#q'))return;
  if(L.done)return;const q=L.items[L.i];
+ if(q.t==='flash'){const fr=t.closest('[data-r]');if(fr&&L.flip){gradeFlash(fr.dataset.r);return}if(t.closest('#fc'))flip();return}
  const o=t.closest('.opt');if(o){const v=o.dataset.v;SND.tap();
   if(q.t==='se'){const k=L.sel.indexOf(v);if(k>=0)L.sel.splice(k,1);else{if(L.sel.length>=2)L.sel.shift();L.sel.push(v)}$('q').querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',L.sel.includes(b.dataset.v)));$('go').disabled=L.sel.length!==2}
   else{L.sel=v;$('q').querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',b===o));$('go').disabled=false}return}
  const m=t.closest('.mt');if(m&&!m.disabled)matchTap(m)});
-$('go').onclick=()=>{if(!L)return;if(L.done)next();else check()};
+$('go').onclick=()=>{if(!L)return;if(L.done)next();else if(L.items[L.i].t==='flash')flip();else check()};
 $('lx').onclick=()=>{if(!L)return;if(L.end){close();return}modal('Quit this lesson?','Answers so far still count toward your review schedule, but you will not get XP or complete the step.',[{l:'Keep going',c:'vi'},{l:'Quit',c:'gh',f:()=>{applySRS();close()}}])};
 $('wq').oninput=()=>{wlim=150;renderWords()};
 $('wc').onchange=e=>{S.wc=e.target.value;wlim=150;save();renderWords()};
@@ -655,17 +992,32 @@ document.addEventListener('keydown',e=>{if(!L||$('md').classList.contains('on'))
  if(e.target.tagName==='INPUT')return;
  const n=+e.key;if(n>=1&&n<=9){const b=$('q').querySelectorAll('.opt,.mt')[n-1];if(b&&!b.disabled)b.click()}
  if(e.key==='Escape')$('lx').click()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('md').classList.contains('on'))$('md').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('md').classList.contains('on')){$('md').classList.remove('on');return}if(e.key==='Escape'&&CX)closeCX()});
 
 
 /* cloud sync: one private document per signed-in person */
 const SY={ref:null,st:'local',busy:false,dirty:false,t:0,pt:0,un:null,email:''};
-const SYT={local:'Off. Progress is saved on this device only. Use the progress code below to move it by hand.',signedout:'Sign in to keep your progress in your account and pick it up on any device. Without an account, progress stays on this device.',connecting:'Connecting to your Claude account…',ready:'On. Progress saves to your account, so it follows you to any phone or laptop where you sign in.',slow:'Can’t reach sync right now. Progress is safe on this device and syncs when the connection comes back.',error:'Sync stopped on this visit. Progress is still saved on this device. Reload later to try again.'};
+const SYT={local:'Off. Progress is saved on this device only. Use the progress code below to move it by hand.',signedout:'Sign in to keep your progress in your account and pick it up on any device. Without an account, progress stays on this device.',connecting:'Connecting to your account…',ready:'On. Progress saves to your account, so it follows you to any phone or laptop where you sign in.',slow:'Can’t reach sync right now. Progress is safe on this device and syncs when the connection comes back.',error:'Sync stopped on this visit. Progress is still saved on this device. Reload later to try again.'};
 function syncUI(){gate();const e=$('sy');if(!e)return;e.textContent=SYT[SY.st]+(SY.email&&SY.st!=='signedout'?' Signed in as '+SY.email+'.':'');
  const f=$('syf');if(!f)return;
  f.innerHTML=window.WH_AUTH&&SY.st!=='signedout'?'<div class="row2"><button class="btn gh" id="aout">Sign out</button></div>':'';
  if($('aout'))$('aout').onclick=()=>modal('Sign out?','Your progress stays saved in your account. This device will show the sign-in screen until someone signs in.',[{l:'Stay signed in',c:'gh'},{l:'Sign out',f:async()=>{clearTimeout(SY.pt);try{await doPush()}catch(x){}try{await window.WH_AUTH.signOut()}catch(x){toast('Could not sign out. Try again.')}}}])}
-function gate(){const g=$('gate');if(!g)return;const on=!!window.WH_AUTH&&SY.st==='signedout';g.classList.toggle('hide',!on);document.body.classList.toggle('gated',on)}
+const GK='greprep-guest',LOCKV=['review','play','words','me'];
+const G=()=>!!window.WH_AUTH&&SY.st==='signedout';
+const LKB='<button class="btn" data-lk="1"><span class="blk"></span>Sign in to unlock</button>';
+let gateOpen=false;try{gateOpen=!localStorage.getItem(GK)}catch(e){gateOpen=true}
+function openGate(){gateOpen=true;gate()}
+function gate(){const g=$('gate');if(!g)return;const on=G()&&gateOpen;g.classList.toggle('hide',!on);document.body.classList.toggle('gated',on);lockUI()}
+function lockUI(){document.body.classList.toggle('guest',G());if(G()&&LOCKV.includes(view))show('home')}
+const LKN={review:'Review',play:'the Arcade',words:'the word bank',me:'your progress',learn:'all 12 units'};
+function openLock(v){togglePM(false);$('lkt').textContent='Sign in to unlock '+(LKN[v]||'everything');$('lockov').classList.remove('hide');$('lkg').focus()}
+function closeLock(){$('lockov').classList.add('hide')}
+const skipGate=()=>{gateOpen=false;try{localStorage.setItem(GK,'1')}catch(e){}gate();if(!L)renderAll()};
+$('gskip').onclick=skipGate;
+$('gate').addEventListener('click',e=>{if(!e.target.closest('.gw'))skipGate()});
+$('lockov').addEventListener('click',e=>{if(!e.target.closest('.lc'))closeLock()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lockov').classList.contains('hide'))closeLock();else if(!$('gate').classList.contains('hide'))skipGate()}});
+let PENDNAME='';const first=n=>(n||'').trim().split(/\s+/)[0]||'';
 async function auth(fn,ok){const er=$('gerr');er.textContent='';const em=$('ge1').value.trim(),pw=$('ge2').value;
  try{await fn(em,pw);if(ok)toast(ok)}catch(x){const c=x&&x.code;if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;er.textContent=(AERR[c]||'Sign-in failed.')+' Code: '+(c||(x&&x.message)||'unknown')}}
 const AERR={'stale':'An older copy of the app is still loaded. Close it fully and open it again.','auth/configuration-not-found':'Google sign-in is not switched on in Firebase yet. Turn it on under Authentication, Sign-in method.','auth/admin-restricted-operation':'This sign-in method is not switched on in Firebase yet.','auth/internal-error':'Firebase returned an internal error. Check that Google sign-in is enabled and the domain is authorized.','auth/api-key-not-valid.-please-pass-a-valid-api-key.':'The Firebase settings in the app look wrong.','auth/popup-blocked':'Your browser blocked the Google window. Allow pop-ups for this site, then try again.','auth/unauthorized-domain':'This site is not on Firebase’s authorized domains list yet.','auth/operation-not-allowed':'That sign-in method is not switched on in Firebase yet.','auth/operation-not-supported-in-this-environment':'Google sign-in is not supported here. Open the site in Chrome and try again.','auth/invalid-email':'That email address looks wrong.','auth/missing-email':'Type your email first.','auth/missing-password':'Type your password.','auth/weak-password':'Use at least 6 characters.','auth/email-already-in-use':'That email already has an account. Sign in instead.','auth/invalid-credential':'Email or password is wrong.','auth/wrong-password':'Email or password is wrong.','auth/user-not-found':'No account with that email. Create one.','auth/too-many-requests':'Too many tries. Wait a minute.','auth/network-request-failed':'No connection right now.'};
@@ -675,16 +1027,17 @@ function switchUser(uid){const k=uid?KEY+':'+uid:KEY;if(k===CK)return;
   try{localStorage.removeItem(KEY)}catch(e){}save(false)}
  else{CK=k;S=load()}
  daily();if(!L)renderAll()}
-function attach(ref,email,uid){if(SY.un){try{SY.un()}catch(e){}SY.un=null}clearTimeout(SY.t);clearTimeout(SY.pt);SY.email=email||'';
+function attach(ref,email,uid,name){if(SY.un){try{SY.un()}catch(e){}SY.un=null}clearTimeout(SY.t);clearTimeout(SY.pt);SY.email=email||'';
  if(uid!==undefined)switchUser(uid);
+ if(ref){const nm=first(name)||PENDNAME;if(nm&&nm!==S.name){S.name=nm;save();if(!L)renderAll()}PENDNAME=''}
  if(!ref){SY.ref=null;SY.st=window.WH_AUTH?'signedout':'local';syncUI();return}
  SY.ref=ref;SY.st='connecting';syncUI();
  SY.t=setTimeout(()=>{if(SY.st==='connecting'){SY.st='slow';syncUI()}},10000);
  SY.un=ref.onSnapshot(onRemote,()=>{clearTimeout(SY.t);SY.st='error';syncUI()})}
-window.addEventListener('wh-cloud',e=>{const d=e.detail;attach(d&&d.ref,d&&d.email,d?d.uid:null)});
+window.addEventListener('wh-cloud',e=>{const d=e.detail;attach(d&&d.ref,d&&d.email,d?d.uid:null,d&&d.name)});
 $('gg').onclick=()=>auth(()=>{if(!window.WH_AUTH||!window.WH_AUTH.google)throw{code:'stale',message:'An older copy of the app is still loaded. Close it and open it again.'};return window.WH_AUTH.google()});
 $('gin').onclick=()=>auth((a,b)=>window.WH_AUTH.signIn(a,b));
-$('gup').onclick=()=>auth((a,b)=>window.WH_AUTH.signUp(a,b),'Account created');
+$('gup').onclick=()=>{PENDNAME=first($('ge0').value);auth((a,b)=>window.WH_AUTH.signUp(a,b),'Account created')};
 $('grs').onclick=()=>auth(a=>window.WH_AUTH.reset(a),'Password reset email sent');
 function merge(a,b){
  if((b.reset||0)>(a.ts||0))return Object.assign(blank(),b);
@@ -696,6 +1049,9 @@ function merge(a,b){
  o.total=Math.max(a.total||0,b.total||0,Object.values(o.xp).reduce((x,y)=>x+y,0));
  const al=a.last||'',bl=b.last||'';o.last=al>bl?al:bl;o.streak=al===bl?Math.max(a.streak||0,b.streak||0):(al>bl?a.streak:b.streak);
  const ah=a.hday||'',bh=b.hday||'';if(ah!==bh){const n=ah>bh?a:b;o.hday=n.hday;o.hearts=n.hearts}else{o.hday=ah;o.hearts=Math.min(a.hearts??5,b.hearts??5)}
+ const aq=a.qd||{},bq=b.qd||{};if((aq.day||'')!==(bq.day||''))o.qd=(aq.day||'')>(bq.day||'')?aq:bq;else{o.qd={day:aq.day||'',bonus:!!(aq.bonus||bq.bonus)};['nw','rv','gm','ac'].forEach(k=>o.qd[k]=Math.max(aq[k]||0,bq[k]||0))}
+ o.gp={...(a.gp||{})};for(const[k,v]of Object.entries(b.gp||{}))o.gp[k]=Math.max(o.gp[k]||0,v);
+ o.cxd=(a.cxd||'')>(b.cxd||'')?a.cxd:b.cxd;
  o.ts=Math.max(a.ts||0,b.ts||0);o.reset=Math.max(a.reset||0,b.reset||0);return o}
 function push(){if(!SY.ref||SY.st!=='ready')return;clearTimeout(SY.pt);SY.pt=setTimeout(doPush,1500)}
 async function doPush(){if(!SY.ref)return;if(SY.busy){SY.dirty=true;return}SY.busy=true;
@@ -715,13 +1071,17 @@ async function initSync(){try{if(!window.claude||!window.claude.use){syncUI();re
  attach(db.doc('data/users/'+id+'/progress'),'')}catch(e){SY.st='local';syncUI()}}
 
 /* data + boot */
-function loadGroups(){fetch('gregmat.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{const have=new Set(words.map(x=>x.w));a.forEach(e=>{if(have.has(e[0]))return;words.push({w:e[0],p:e[1],pl:e[2],d:e[3],s:e[4],syn:[],g:e[0],f:e[5],c:'s'+e[6],u:'g'+e[7],fm:e[8]||[],nb:e.length>9})});index();buildCourses();gm='ok';if(!L)renderAll()}).catch(()=>{gm='fail';if(!L)renderAll()})}
-const start=d=>{S=d&&d.S?Object.assign(blank(),d.S):load();daily();renderAll();setTimeout(toCur,50);loadGroups();initSync()};
+function loadGroups(){fetch('gregmat.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{const have=new Set(words.map(x=>x.w));a.forEach(e=>{if(have.has(e[0]))return;words.push({w:e[0],p:e[1],pl:e[2],d:e[3],s:e[4],syn:[],ant:[],mn:'',root:'',nu:'',g:e[0],f:e[5],c:'s'+e[6],u:'g'+e[7],fm:e[8]||[],nb:e.length>9})});index();buildCourses();gm='ok';if(!L&&!CX)renderAll()}).catch(()=>{gm='fail';if(!L&&!CX)renderAll()})}
+async function loadCore(){const r=await fetch('data/core.json');if(!r.ok)throw new Error('core '+r.status);const j=await r.json();j.words.forEach(e=>words.push(fromCore(e)));index();buildCourses();
+ fetch('data/games.json').then(r=>r.ok?r.json():null).then(g=>{if(g)GAMES=g;if(!L&&!CX&&(view==='play'||view==='home'))renderAll()}).catch(()=>{})}
+const start=async d=>{S=d&&d.S?Object.assign(blank(),d.S):load();daily();applyTheme();
+ try{await loadCore()}catch(e){$('boot').innerHTML='<h2 class="ttl">Words did not load</h2><p class="sub">Check your connection and reload. If you opened index.html straight from a folder, run it from a local server instead.</p>';return}
+ $('boot').remove();$('lg').innerHTML=LOGO;$('glg').innerHTML=LOGO;show(view);setTimeout(toCur,50);loadGroups();initSync()};
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
-<script type="module" src="cloud.js?v=4"></script>
+<script type="module" src="cloud.js?v=6"></script>
 <script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
