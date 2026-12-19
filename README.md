@@ -5,3 +5,8 @@ These are raster images. Figma's image generator does not produce vectors, so th
 
 The app serves compressed copies from `data/img/<word>.webp` on the `main` branch.
 This branch is not deployed by GitHub Pages, so these files never slow the site down.
+
+## glow-versions/
+
+The 21 pictures as they first went live (commit 1fdb875), with the black glowing background.
+Kept as their own set. The app uses the lavender-background versions on main.
