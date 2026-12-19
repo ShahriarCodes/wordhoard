@@ -484,6 +484,8 @@ body{background:var(--bg)}
 #pm .sw i{height:22px}
 #pm .who{font-weight:700;overflow-wrap:anywhere}
 #pm .btn{width:100%}
+#pm{max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:919px){html.pmo,html.pmo body{overflow:hidden;overscroll-behavior:none}html.pmo body{touch-action:none}html.pmo #pm{touch-action:pan-y}}
 </style>
 <div id="md"><div id="mc"></div></div>
 <div id="toast" role="status"></div>
@@ -787,7 +789,7 @@ function applyTheme(){if(S.theme==='midnight'){S.theme='indigo';S.mode='dark'}
 if(MQ&&MQ.addEventListener)MQ.addEventListener('change',()=>{if(S.mode==='auto')applyTheme()});
 const MODES=[['light','Light'],['dark','Dark'],['auto','Auto']];
 const modeSeg=()=>`<div class="seg" role="group" aria-label="Appearance">${MODES.map(([k,l])=>`<button data-mode="${k}" class="${(S.mode||'light')===k?'on':''}" aria-pressed="${(S.mode||'light')===k}">${l}</button>`).join('')}</div>`;
-function togglePM(on){const m=$('pm'),b=$('meB');on=on??m.classList.contains('hide');if(on){m.innerHTML=`<div class="who">${S.name&&SY.email?esc(S.name)+'<br><small style="font-weight:500;color:var(--mute)">'+esc(SY.email)+'</small>':SY.email?esc(SY.email):'Not signed in'}</div>${G()?'<button class="btn" id="pmsi">Sign in</button>':''}<h4>Appearance</h4>${modeSeg()}<h4>Color theme</h4>${swatches()}<button class="btn" id="pmp">Progress and settings</button>`;}m.classList.toggle('hide',!on);b.setAttribute('aria-expanded',on);b.classList.toggle('on',on||view==='me')}
+function togglePM(on){const m=$('pm'),b=$('meB');on=on??m.classList.contains('hide');if(on){m.innerHTML=`<div class="who">${S.name&&SY.email?esc(S.name)+'<br><small style="font-weight:500;color:var(--mute)">'+esc(SY.email)+'</small>':SY.email?esc(SY.email):'Not signed in'}</div>${G()?'<button class="btn" id="pmsi">Sign in</button>':''}<h4>Appearance</h4>${modeSeg()}<h4>Color theme</h4>${swatches()}<button class="btn" id="pmp">Progress and settings</button>`;}m.classList.toggle('hide',!on);b.setAttribute('aria-expanded',on);b.classList.toggle('on',on||view==='me');document.documentElement.classList.toggle('pmo',on)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pm').classList.contains('hide'))togglePM(false)});
 const swatches=()=>`<div class="sw">${THEMES.map(t=>`<button data-th="${t.id}" class="${(S.theme||'indigo')===t.id?'on':''}" aria-pressed="${(S.theme||'indigo')===t.id}"><i><b style="background:${isDark()?t.d.p:t.p}"></b><b style="background:${isDark()?t.d.bg:t.bg}"></b><b style="background:${t.cta}"></b></i>${t.name}</button>`).join('')}</div>`;
 const IC={target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',sync:'<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/>',alert:'<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',bars:'<path d="M5 20v-6M10 20V9M15 20v-9M20 20V5"/>'};
