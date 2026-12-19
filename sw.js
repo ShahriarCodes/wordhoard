@@ -1,6 +1,6 @@
 // App files are fetched network first with the browser cache bypassed, so a normal reload shows the newest push.
 // The cache below is only the offline fallback. Bump the name when the list of files changes.
-const CACHE = 'greprep-v8';
+const CACHE = 'greprep-v9';
 const FILES = ['./', 'index.html', 'data/core.json', 'data/games.json', 'gregmat.json', 'cloud.js', 'firebase-config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 // Only these other hosts get cached (Firebase SDK files and fonts). Firebase data traffic is never cached.
 const CDN = ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
   const own = url.origin === self.location.origin;
   if (!own && !CDN.includes(url.host)) return;
   if (own && url.pathname.includes('/data/img/')) {
-    // Word pictures never change once made: cache first.
+    // Word pictures are cache first. Bump CACHE when a picture file is replaced.
     e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => keep(e.request, res))));
   } else if (own) {
     // App files: always ask the server (revalidating past the HTTP cache), fall back to the cache when offline.

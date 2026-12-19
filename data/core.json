@@ -1562,7 +1562,8 @@
    "root": "Greek ainigma, riddle",
    "nuance": "An enigma is a person or thing. Enigmatic is the adjective.",
    "family": "enigma",
-   "unit": 8
+   "unit": 8,
+   "image": "data/img/enigma.webp"
   },
   {
    "word": "erudite",
@@ -1582,7 +1583,8 @@
    "root": "Latin erudire, to instruct",
    "nuance": "Erudite means deeply learned. Sagacious means wise in judgment.",
    "family": "learned",
-   "unit": 8
+   "unit": 8,
+   "image": "data/img/erudite.webp"
   },
   {
    "word": "exculpate",
@@ -1602,7 +1604,8 @@
    "root": "Latin culpa, blame",
    "nuance": "Exculpate clears from blame. Vindicate proves someone right after doubt.",
    "family": "clear",
-   "unit": 8
+   "unit": 8,
+   "image": "data/img/exculpate.webp"
   },
   {
    "word": "extol",
@@ -1622,7 +1625,8 @@
    "root": "Latin extollere, to raise up",
    "nuance": "Extol and laud mean praise. Lionize means treat as a celebrity.",
    "family": "praise",
-   "unit": 8
+   "unit": 8,
+   "image": "data/img/extol.webp"
   },
   {
    "word": "feckless",
@@ -1642,7 +1646,8 @@
    "root": "Scots feck, effect",
    "nuance": "Feckless means weak and irresponsible. Futile describes an effort, not a person.",
    "family": "feckless",
-   "unit": 8
+   "unit": 8,
+   "image": "data/img/feckless.webp"
   },
   {
    "word": "fervent",
@@ -1661,7 +1666,8 @@
    "root": "Latin fervere, to boil",
    "nuance": "Fervent means passionate. Zealous can tip into fanatical.",
    "family": "zeal",
-   "unit": 9
+   "unit": 9,
+   "image": "data/img/fervent.webp"
   },
   {
    "word": "frugal",
@@ -1681,7 +1687,8 @@
    "root": "Latin frugalis, economical",
    "nuance": "Frugal is careful and positive. Parsimonious and miserly are stingy and negative.",
    "family": "frugal",
-   "unit": 9
+   "unit": 9,
+   "image": "data/img/frugal.webp"
   },
   {
    "word": "futile",
@@ -1701,7 +1708,8 @@
    "root": "Latin futtilis, leaky",
    "nuance": "Futile describes an effort that cannot work. Feckless describes a person.",
    "family": "futile",
-   "unit": 9
+   "unit": 9,
+   "image": "data/img/futile.webp"
   },
   {
    "word": "iconoclast",
@@ -1720,7 +1728,8 @@
    "root": "Greek eikon, image, plus klan, to break",
    "nuance": "An iconoclast attacks cherished beliefs. A dissident opposes official policy.",
    "family": "rebel",
-   "unit": 9
+   "unit": 9,
+   "image": "data/img/iconoclast.webp"
   },
   {
    "word": "impetuous",
@@ -1740,7 +1749,8 @@
    "root": "Latin impetus, attack",
    "nuance": "Impetuous means acting without thought. Precipitate as an adjective means the same.",
    "family": "rash",
-   "unit": 9
+   "unit": 9,
+   "image": "data/img/impetuous.webp"
   },
   {
    "word": "indolent",
@@ -1759,7 +1769,8 @@
    "root": "Latin in, not, plus dolere, to feel pain",
    "nuance": "Indolent means habitually lazy. Torpor is a state of inactivity.",
    "family": "sluggish",
-   "unit": 9
+   "unit": 9,
+   "image": "data/img/indolent.webp"
   },
   {
    "word": "ingenuous",
@@ -1779,7 +1790,8 @@
    "root": "Latin ingenuus, freeborn, frank",
    "nuance": "Ingenuous means innocent and trusting. Ingenious means clever.",
    "family": "naive",
-   "unit": 9
+   "unit": 9,
+   "image": "data/img/ingenuous.webp"
   },
   {
    "word": "laud",
@@ -1798,7 +1810,8 @@
    "root": "Latin laus, praise",
    "nuance": "Laud and extol mean the same thing.",
    "family": "praise",
-   "unit": 9
+   "unit": 9,
+   "image": "data/img/laud.webp"
   },
   {
    "word": "malleable",
@@ -1818,7 +1831,8 @@
    "root": "Latin malleus, hammer",
    "nuance": "Malleable means easily shaped or influenced. Tractable means easily controlled.",
    "family": "pliable",
-   "unit": 9
+   "unit": 9,
+   "image": "data/img/malleable.webp"
   },
   {
    "word": "nascent",
@@ -1838,7 +1852,8 @@
    "root": "Latin nasci, to be born",
    "nuance": "Nascent means just coming into being. Inchoate means begun but not yet formed.",
    "family": "new",
-   "unit": 9
+   "unit": 9,
+   "image": "data/img/nascent.webp"
   },
   {
    "word": "penchant",
@@ -1857,7 +1872,8 @@
    "root": "French pencher, to lean",
    "nuance": "Penchant means a strong liking. Proclivity often hints at a bad tendency.",
    "family": "liking",
-   "unit": 10
+   "unit": 10,
+   "image": "data/img/penchant.webp"
   },
   {
    "word": "perfunctory",
@@ -1877,7 +1893,8 @@
    "root": "Latin perfungi, to get through",
    "nuance": "Perfunctory means done with minimum effort. Cursory means hasty.",
    "family": "cursory",
-   "unit": 10
+   "unit": 10,
+   "image": "data/img/perfunctory.webp"
   },
   {
    "word": "placid",
@@ -1897,7 +1914,8 @@
    "root": "Latin placidus, calm",
    "nuance": "Placid means calm and undisturbed. Stolid means unemotional, even dull.",
    "family": "calm",
-   "unit": 10
+   "unit": 10,
+   "image": "data/img/placid.webp"
   },
   {
    "word": "precipitate",
@@ -1916,7 +1934,8 @@
    "root": "Latin praeceps, headlong",
    "nuance": "As a verb it means trigger suddenly. As an adjective it means rash.",
    "family": "trigger",
-   "unit": 10
+   "unit": 10,
+   "image": "data/img/precipitate.webp"
   },
   {
    "word": "profligate",
@@ -1935,7 +1954,8 @@
    "root": "Latin profligare, to ruin",
    "nuance": "Profligate means wasteful, often with moral looseness. Prodigal means wasteful.",
    "family": "waste",
-   "unit": 10
+   "unit": 10,
+   "image": "data/img/profligate.webp"
   },
   {
    "word": "prudent",
@@ -1955,7 +1975,8 @@
    "root": "Latin providens, foreseeing",
    "nuance": "Prudent means careful about the future. Pragmatic means practical.",
    "family": "prudent",
-   "unit": 10
+   "unit": 10,
+   "image": "data/img/prudent.webp"
   },
   {
    "word": "repudiate",
@@ -1975,7 +1996,8 @@
    "root": "Latin repudium, divorce",
    "nuance": "Repudiate means refuse to accept or be linked with. Rescind means officially cancel.",
    "family": "revoke",
-   "unit": 10
+   "unit": 10,
+   "image": "data/img/repudiate.webp"
   },
   {
    "word": "rescind",
@@ -1995,7 +2017,8 @@
    "root": "Latin scindere, to cut",
    "nuance": "Rescind cancels a law or order. Repudiate rejects an idea or association.",
    "family": "revoke",
-   "unit": 10
+   "unit": 10,
+   "image": "data/img/rescind.webp"
   },
   {
    "word": "sagacious",
@@ -2014,7 +2037,8 @@
    "root": "Latin sagax, keen-sighted",
    "nuance": "Sagacious means wise. Acumen means sharp judgment.",
    "family": "acumen",
-   "unit": 10
+   "unit": 10,
+   "image": "data/img/sagacious.webp"
   },
   {
    "word": "stolid",
@@ -2034,7 +2058,8 @@
    "root": "Latin stolidus, dull",
    "nuance": "Stolid means unemotional. Placid means calm.",
    "family": "calm",
-   "unit": 10
+   "unit": 10,
+   "image": "data/img/stolid.webp"
   },
   {
    "word": "sycophant",
@@ -2052,7 +2077,8 @@
    "root": "Greek sykophantes, informer",
    "nuance": "A sycophant is the person. Obsequious describes the behavior.",
    "family": "fawn",
-   "unit": 11
+   "unit": 11,
+   "image": "data/img/sycophant.webp"
   },
   {
    "word": "tirade",
@@ -2071,7 +2097,8 @@
    "root": "French tirade, a long speech",
    "nuance": "A tirade is a long angry outburst. A diatribe is a bitter attack.",
    "family": "tirade",
-   "unit": 11
+   "unit": 11,
+   "image": "data/img/tirade.webp"
   },
   {
    "word": "tractable",
@@ -2091,7 +2118,8 @@
    "root": "Latin trahere, to pull",
    "nuance": "Tractable means easy to control. Malleable means easy to shape.",
    "family": "pliable",
-   "unit": 11
+   "unit": 11,
+   "image": "data/img/tractable.webp"
   },
   {
    "word": "truculent",
@@ -2111,7 +2139,8 @@
    "root": "Latin trux, fierce",
    "nuance": "Truculent means eager to fight. Irascible means easily angered.",
    "family": "angry",
-   "unit": 11
+   "unit": 11,
+   "image": "data/img/truculent.webp"
   },
   {
    "word": "undermine",
@@ -2131,7 +2160,8 @@
    "root": "",
    "nuance": "Undermine means weaken gradually or secretly. Stymie means block progress.",
    "family": "undermine",
-   "unit": 11
+   "unit": 11,
+   "image": "data/img/undermine.webp"
   },
   {
    "word": "vindicate",
@@ -2150,7 +2180,8 @@
    "root": "Latin vindicare, to claim",
    "nuance": "Vindicate proves someone right. Exculpate clears from blame.",
    "family": "clear",
-   "unit": 11
+   "unit": 11,
+   "image": "data/img/vindicate.webp"
   },
   {
    "word": "whimsical",
@@ -2169,7 +2200,8 @@
    "root": "",
    "nuance": "Whimsical means playful. Capricious means unpredictable.",
    "family": "fickle",
-   "unit": 11
+   "unit": 11,
+   "image": "data/img/whimsical.webp"
   },
   {
    "word": "zealot",
@@ -2188,7 +2220,8 @@
    "root": "Greek zelotes, zealous follower",
    "nuance": "A zealot is the person. Zeal is the energy.",
    "family": "zealot",
-   "unit": 11
+   "unit": 11,
+   "image": "data/img/zealot.webp"
   },
   {
    "word": "obviate",
@@ -2207,7 +2240,8 @@
    "root": "Latin obviare, to meet in the way",
    "nuance": "Obviate removes a need in advance. Preclude makes something impossible.",
    "family": "obviate",
-   "unit": 11
+   "unit": 11,
+   "image": "data/img/obviate.webp"
   },
   {
    "word": "mitigate",
@@ -2227,7 +2261,8 @@
    "root": "Latin mitigare, to soften",
    "nuance": "Mitigate is something you do to reduce harm. Abate is something easing on its own.",
    "family": "ease",
-   "unit": 11
+   "unit": 11,
+   "image": "data/img/mitigate.webp"
   },
   {
    "word": "prevaricate",
@@ -2245,7 +2280,8 @@
    "root": "Latin praevaricari, to walk crookedly",
    "nuance": "Prevaricate means dodge the truth. Equivocate means stay vague on purpose.",
    "family": "evade",
-   "unit": 12
+   "unit": 12,
+   "image": "data/img/prevaricate.webp"
   },
   {
    "word": "ostentatious",
@@ -2265,7 +2301,8 @@
    "root": "Latin ostentare, to display",
    "nuance": "Ostentatious means showy to impress. Flamboyant means bold and colorful.",
    "family": "showy",
-   "unit": 12
+   "unit": 12,
+   "image": "data/img/ostentatious.webp"
   },
   {
    "word": "reconcile",
@@ -2284,7 +2321,8 @@
    "root": "Latin reconciliare, to bring together again",
    "nuance": "Reconcile means make compatible or restore friendship.",
    "family": "reconcile",
-   "unit": 12
+   "unit": 12,
+   "image": "data/img/reconcile.webp"
   },
   {
    "word": "sporadic",
@@ -2304,7 +2342,8 @@
    "root": "Greek sporadikos, scattered",
    "nuance": "Sporadic means scattered and irregular. Intermittent means stopping and starting.",
    "family": "sporadic",
-   "unit": 12
+   "unit": 12,
+   "image": "data/img/sporadic.webp"
   },
   {
    "word": "stymie",
@@ -2324,7 +2363,8 @@
    "root": "Scottish golf term",
    "nuance": "Stymie means block progress. Undermine means weaken from below.",
    "family": "hinder",
-   "unit": 12
+   "unit": 12,
+   "image": "data/img/stymie.webp"
   },
   {
    "word": "tortuous",
@@ -2344,7 +2384,8 @@
    "root": "Latin torquere, to twist",
    "nuance": "Tortuous means twisting or overly complex. Torturous means painful.",
    "family": "twisty",
-   "unit": 12
+   "unit": 12,
+   "image": "data/img/tortuous.webp"
   },
   {
    "word": "vex",
@@ -2364,7 +2405,8 @@
    "root": "Latin vexare, to shake",
    "nuance": "Vex means annoy or worry.",
    "family": "annoy",
-   "unit": 12
+   "unit": 12,
+   "image": "data/img/vex.webp"
   },
   {
    "word": "wary",
@@ -2384,7 +2426,8 @@
    "root": "Old English waer, aware",
    "nuance": "Wary means cautious about danger. Chary means cautious and reluctant.",
    "family": "wary",
-   "unit": 12
+   "unit": 12,
+   "image": "data/img/wary.webp"
   },
   {
    "word": "inchoate",
@@ -2404,7 +2447,8 @@
    "root": "Latin inchoare, to begin",
    "nuance": "Inchoate means begun but not yet formed. Nascent means just coming into being.",
    "family": "new",
-   "unit": 12
+   "unit": 12,
+   "image": "data/img/inchoate.webp"
   },
   {
    "word": "idiosyncratic",
@@ -2424,7 +2468,8 @@
    "root": "Greek idios, own",
    "nuance": "Idiosyncratic means peculiar to one person. Eccentric means odd in general.",
    "family": "quirky",
-   "unit": 12
+   "unit": 12,
+   "image": "data/img/idiosyncratic.webp"
   }
  ]
 }
