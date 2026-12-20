@@ -323,6 +323,70 @@ textarea{width:100%;min-height:90px;font-size:calc(14px*var(--fs,1));padding:10p
 .fin p{color:var(--mute)}
 .medal{width:120px;height:120px;margin:0 auto}
 </style>
+
+<style>
+/* swipe flashcards: words already met, swipe right = know it, left = don't know. Results feed the same spaced review data as Review. */
+#ls.swm #ft{display:none}
+#ls.on.swm #q>div{animation:none}
+#ls.swm #q{overflow:hidden;display:flex;flex-direction:column}
+#ls.swm #q>div{width:100%;flex:1;display:flex;flex-direction:column}
+.swh{display:flex;align-items:center;gap:10px;width:100%;max-width:440px;margin:0 auto 12px}
+.swh .kind{margin:0}
+.swn{margin-left:auto;font-weight:800;color:var(--mute);font-size:calc(15px*var(--fs,1))}
+.swhelp{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--card,var(--bg));color:var(--ink);font-weight:800;cursor:pointer}
+.swd{position:relative;width:100%;max-width:440px;flex:1;min-height:300px;max-height:560px;margin:0 auto}
+.swc{position:absolute;inset:0;perspective:1400px;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab;outline:0;-webkit-tap-highlight-color:transparent}
+.swc:active{cursor:grabbing}
+.swc.bk{transform:translateY(calc(var(--k)*14px)) scale(calc(1 - var(--k)*.05));pointer-events:none}
+.swc.top{animation:swUp .28s ease-out}
+.swc:focus-visible .swf,.swc:focus-visible .swb{outline:3px solid var(--vi);outline-offset:3px}
+@keyframes swUp{from{transform:translateY(14px) scale(.95)}}
+.swi{position:absolute;inset:0;transition:transform .5s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.swc.flip .swi{transform:rotateY(180deg)}
+.swf,.swb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;border:2px solid var(--line);border-bottom-width:6px;background:var(--card,var(--bg));box-shadow:0 10px 26px rgb(20 10 60/.08)}
+.swf{display:grid;place-content:center;text-align:center;gap:8px;padding:24px}
+.swf .iw{justify-content:center;margin:0;overflow-wrap:anywhere}
+.swf .pos{margin:0;color:var(--mute);font-weight:700}
+.swf .hint{margin:6px 0 0}
+.swb{transform:rotateY(180deg);overflow:auto;overscroll-behavior:contain;background:color-mix(in srgb,var(--p) 10%,var(--card,var(--bg)));padding:20px;display:flex;flex-direction:column;gap:12px}
+.swb .iw{font-size:calc(30px*var(--fs,1));margin:0;gap:10px}
+.swb .pos{margin:-8px 0 0;color:var(--mute);font-weight:700}
+.swb .fcimg{width:min(100%,260px);margin:0 auto;flex:none}
+.swb .idef{margin:0;font-size:calc(19px*var(--fs,1))}
+.swb .sent{margin:0;font-size:calc(16px*var(--fs,1));background:var(--card,var(--bg))}
+.swb .lab{font-weight:800;font-size:calc(13px*var(--fs,1));text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 6px}
+.swst{position:absolute;top:24px;z-index:3;font-weight:900;text-transform:uppercase;letter-spacing:.05em;border:3px solid;border-radius:12px;padding:4px 12px;opacity:0;pointer-events:none;font-size:calc(18px*var(--fs,1));background:var(--card,var(--bg))}
+.swst.ok{left:20px;color:var(--ok);transform:rotate(-12deg)}
+.swst.no{right:20px;color:var(--bad);transform:rotate(12deg)}
+.swbtn{display:flex;gap:14px;width:100%;max-width:440px;margin:18px auto 0}
+.swbtn .btn{flex:1;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.swbtn .swno{background:var(--bad);box-shadow:0 4px 0 var(--badd)}
+.swbtn .swok{background:var(--ok);box-shadow:0 4px 0 var(--okd)}
+.swbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.swkb{display:none;text-align:center;margin:12px 0 0}
+@media(hover:hover) and (pointer:fine){.swkb{display:block}}
+.swcap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:5;background:var(--ink);color:var(--bg);font-weight:800;border-radius:12px;padding:8px 14px;white-space:nowrap;pointer-events:none;font-size:calc(15px*var(--fs,1));transition:opacity .2s}
+.swcap.hide{display:block;opacity:0}
+.swhand{position:absolute;left:50%;top:58%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgb(255 255 255/.55);border:3px solid var(--vi);box-shadow:0 4px 14px rgb(0 0 0/.25);z-index:4;pointer-events:none}
+.swhand.tap{animation:swTap .5s ease-out}
+@keyframes swTap{40%{transform:scale(.7);background:color-mix(in srgb,var(--vi) 45%,#fff)}}
+/* home entry card */
+.swhome{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.swhome>div:last-child{display:grid;gap:8px}
+.swhome p{margin:0}
+.swhome .btn{justify-self:start;width:auto;display:inline-flex;gap:8px;align-items:center}
+.swmini{position:relative;width:132px;height:120px}
+.swmini i{position:absolute;inset:8px 24px;border-radius:16px;border:2px solid var(--line);background:var(--card,var(--bg));box-shadow:0 4px 0 var(--line)}
+.swmini i:nth-child(1){transform:rotate(-12deg) translateX(-8px)}
+.swmini i:nth-child(2){transform:rotate(9deg) translateX(8px)}
+.swmini i:nth-child(3){display:grid;place-items:center;font-style:normal;font-weight:800;font-size:calc(var(--mf,13px)*var(--fs,1));padding:4px;text-align:center;overflow:hidden;white-space:nowrap;border-color:var(--vi)}
+.swmini em{position:absolute;bottom:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;z-index:2;font-size:15px}
+.swmini .l{left:6px;background:var(--bad)}.swmini .r{right:6px;background:var(--ok)}
+@media(hover:hover){.swhome:hover .swmini i:nth-child(3){animation:swWig .9s ease-in-out}}
+@keyframes swWig{25%{transform:translateX(10px) rotate(6deg)}65%{transform:translateX(-10px) rotate(-6deg)}}
+@media(max-width:600px){.swhome{grid-template-columns:minmax(0,1fr);position:relative}.swmini{position:absolute;right:8px;top:6px;width:104px;height:100px}.swmini i{inset:6px 18px 12px}.swhome .ch,.swhome p{margin-right:96px}.swhome .btn{justify-self:stretch;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.swi,.swc.top{transition:none;animation:none}}
+</style>
 <div id="ls" role="dialog" aria-modal="true" aria-label="Lesson">
   <div id="lt"><button id="lx" aria-label="Quit lesson"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="bar"><i></i></div><div class="chip"><svg viewBox="0 0 24 24"><path class="hrt" d="M12 21s-8.5-5.4-8.5-11.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.5 2.8C20.5 15.6 12 21 12 21z"/></svg><span id="lH">5</span></div></div>
   <div id="q"></div>
@@ -660,6 +724,7 @@ const Q={
  ant:x=>{const a=x.ant[0],tr=x.syn.slice(0,2),ex=new Set([...x.ant,...tr,x.w]);const r=others(x,10,true,true).map(o=>o.w).filter(v=>!ex.has(v)).slice(0,3-tr.length);return{t:'ant',w:x.w,opts:shuf([a,...tr,...r]).map(v=>({v,l:v})),ans:a}},
  mm:xs=>({t:'mm',ws:xs.map(x=>x.w)}),
  flash:x=>({t:'flash',w:x.w}),
+ swipe:x=>({t:'swipe',w:x.w}),
  match:xs=>({t:'match',ws:xs.map(x=>x.w)})
 };
 const typeFor=x=>{const b=box(x.w);return b<=1?fit(x,['mcq','rev']):b===2?fit(x,['cloze','syn','ant','rev','flash']):fit(x,['type','se','cloze','ant','flash'])};
@@ -668,17 +733,77 @@ function buildTest(xs){const it=shuf(xs).slice(0,12).map(x=>Q[fit(x,['cloze','se
 function buildReview(xs){const it=shuf(xs).map(x=>Q[typeFor(x)](x));if(xs.length>=4)it.splice(Math.min(3,it.length),0,Q.match(pick(xs,4)));return it}
 function reviewList(weak){const sn=seen();if(!sn.length)return[];const sc=x=>{const r=S.words[x.w];return r.b*3-r.x+Math.random()};let d=weak?[]:dueL().sort((a,b)=>S.words[a.w].due-S.words[b.w].due);if(d.length<8){const rest=sn.filter(x=>!d.includes(x)).sort((a,b)=>sc(a)-sc(b));d=d.concat(rest.slice(0,8-d.length))}return d.slice(0,10)}
 
+
+/* swipe flashcards. Deck = words already met (due first, then weakest), up to 20.
+   Right = know it, left = don't know. Grading goes through applySRS like every other session, so Review sees the result. */
+let SW=null;const SWK='greprep-swdemo';
+function swipeList(){const sn=seen();if(!sn.length)return[];const n=Date.now(),r=x=>S.words[x.w];
+ const due=shuf(sn.filter(x=>r(x).due<=n)),rest=sn.filter(x=>r(x).due>n).map(x=>[x,r(x).b*2-r(x).x+Math.random()*3]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+ return due.concat(rest).slice(0,20)}
+const SWX='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',SWV='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function swCard(q,k){const x=byW[q.w];
+ if(k)return `<div class="swc bk" style="--k:${k}" aria-hidden="true"><div class="swi"><div class="swf"><p class="pos">${esc(x.pl)}</p><div class="iw">${esc(x.w)}</div></div></div></div>`;
+ return `<div class="swc top" id="swc" role="button" tabindex="0" aria-label="${esc(x.w)}. Tap to flip. Swipe right if you know it, left if you don't."><span class="swst ok">Know it</span><span class="swst no">Don't know</span><div class="swi">
+ <div class="swf"><p class="pos">${esc(x.pl)}</p><div class="iw">${esc(x.w)}</div><p class="hint">Tap to see the meaning</p></div>
+ <div class="swb"><div class="iw">${esc(x.w)}${spk(x.w)}</div><p class="pos">${esc(x.pl)}</p>${pic(x,'fcimg').replace('loading="lazy"','loading="eager"')}<p class="idef">${esc(x.d)}</p><div><p class="lab">In a sentence</p><p class="sent">${sent(x,true)}</p></div>${x.mn?`<div class="mnem"><b>Remember it</b><span>${esc(x.mn)}</span></div>`:''}</div></div></div>`}
+function renderSwipe(){const it=L.items,i=L.i;
+ $('bar').firstChild.style.width=(i/it.length*100)+'%';hearts();$('ft').className='';$('fb').innerHTML='';const go=$('go');go.className='btn';go.disabled=true;
+ const deck=[2,1,0].filter(k=>it[i+k]).map(k=>swCard(it[i+k],k)).join('');
+ $('q').innerHTML=`<div><div class="swh"><p class="kind">Flashcards</p><span class="swn">${it.length-i} left</span><button class="swhelp" id="swhelp" aria-label="Show how flashcards work">?</button></div>
+ <div class="swd" id="swd">${deck}<p class="swcap hide" id="swcap" aria-live="polite"></p></div>
+ <div class="swbtn"><button class="btn swno" data-sw="l">${SWX}Don't know</button><button class="btn swok" data-sw="r">${SWV}Know it</button></div>
+ <p class="hint swkb">Keys: left arrow for don't know, right arrow for know it, space to flip</p></div>`;
+ SW={on:false,moved:false,busy:false,dx:0,demo:null};
+ const c=$('swc');c.addEventListener('pointerdown',swDown);c.addEventListener('pointermove',swMove);c.addEventListener('pointerup',swEnd);c.addEventListener('pointercancel',swEnd);
+ let seenDemo=false;try{seenDemo=!!localStorage.getItem(SWK)}catch(e){}
+ if(!seenDemo)setTimeout(()=>{if(SW&&$('swc')===c)swDemo()},450)}
+function swPos(dx,flat){const c=$('swc');if(!c)return;c.style.transform=dx?`translateX(${dx}px) rotate(${flat?0:dx/16}deg)`:'';
+ const a=Math.max(0,Math.min(1,dx/90)),b=Math.max(0,Math.min(1,-dx/90));c.querySelector('.swst.ok').style.opacity=a;c.querySelector('.swst.no').style.opacity=b}
+function swDown(e){if(!SW||SW.busy||(e.button&&e.button>0)||e.target.closest('.spk'))return;stopDemo();SW.on=true;SW.moved=false;SW.x=e.clientX;SW.y=e.clientY;SW.dx=0;SW.pid=e.pointerId;SW.hist=[[performance.now(),0]];$('swc').style.transition='none'}
+function swMove(e){if(!SW||!SW.on||e.pointerId!==SW.pid)return;const dx=e.clientX-SW.x,dy=e.clientY-SW.y;
+ if(!SW.moved){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dy)>Math.abs(dx)){SW.on=false;return}SW.moved=true;try{$('swc').setPointerCapture(e.pointerId)}catch(err){}}
+ SW.dx=dx;SW.hist.push([performance.now(),dx]);if(SW.hist.length>6)SW.hist.shift();swPos(dx)}
+function swEnd(e){if(!SW||!SW.on)return;SW.on=false;if(!SW.moved)return;const c=$('swc'),h=SW.hist,a=h[0],b=h[h.length-1],v=(b[1]-a[1])/Math.max(1,b[0]-a[0]);
+ if(Math.abs(SW.dx)>110||(Math.abs(v)>.5&&Math.abs(SW.dx)>40))swOut(SW.dx>0?1:-1);
+ else{c.style.transition='transform .35s cubic-bezier(.3,1.5,.5,1)';swPos(0)}}
+function swFlip(){if(!SW||SW.busy)return;stopDemo();const c=$('swc');if(!c)return;SND.tap();c.classList.toggle('flip')}
+function swOut(d){if(!SW||SW.busy||!L||L.end)return;stopDemo();SW.busy=true;const c=$('swc');
+ if(!RM()){c.style.transition='transform .3s ease-in, opacity .3s ease-in';c.style.transform=`translateX(${d*Math.max(innerWidth,600)}px) rotate(${d*28}deg)`;c.style.opacity='.4'}
+ c.querySelector(d>0?'.swst.ok':'.swst.no').style.opacity=1;
+ setTimeout(()=>gradeSwipe(d),RM()?150:260)}
+function gradeSwipe(d){if(!L||L.end)return;const q=L.items[L.i],x=byW[q.w];L.n++;L.graded.add(q.w);
+ if(d>0){L.ok++;SND.ok();buzz(12)}else{L.wrong.add(q.w);SND.bad();buzz([20,30,20]);if(!L.rq.has(q.id)){const nq={...Q.swipe(x),id:++qid};L.rq.add(q.id);L.rq.add(nq.id);L.items.push(nq)}}
+ L.done=true;next()}
+/* one-time guide. Touch screens have no hover, so the top card shows the moves by itself: right, left, then a tap that flips it. Any touch stops it. */
+function swDemo(){const c=$('swc'),cap=$('swcap');if(!c||!SW)return;const T=[];SW.demo=T;
+ const say=t=>{cap.textContent=t;cap.classList.remove('hide')};
+ if(RM()){say('Swipe right: know it. Left: don\u2019t know. Tap to flip.');T.push(setTimeout(()=>stopDemo(true),5000));return}
+ const hand=document.createElement('span');hand.className='swhand';c.appendChild(hand);
+ const mv=(dx,ms)=>{c.style.transition=`transform ${ms}ms cubic-bezier(.4,0,.3,1)`;swPos(dx)};
+ const at=(t,f)=>T.push(setTimeout(f,t));
+ at(0,()=>{say('Swipe right if you know it');mv(120,650)});
+ at(1300,()=>mv(0,450));
+ at(1900,()=>{say('Swipe left if you don\u2019t');mv(-120,650)});
+ at(3200,()=>mv(0,450));
+ at(3800,()=>{say('Tap to see the meaning');hand.classList.add('tap')});
+ at(4100,()=>c.classList.add('flip'));
+ at(6000,()=>c.classList.remove('flip'));
+ at(6700,()=>stopDemo(true))}
+function stopDemo(done){if(!SW||!SW.demo)return;SW.demo.forEach(clearTimeout);SW.demo=null;try{localStorage.setItem(SWK,'1')}catch(e){}
+ const c=$('swc'),cap=$('swcap');if(cap)cap.classList.add('hide');if(c){const h=c.querySelector('.swhand');if(h)h.remove();if(!done)c.classList.remove('flip');c.style.transition='transform .25s';swPos(0)}}
+function startSwipe(){const xs=swipeList();if(!xs.length){toast('Finish a lesson first. Its words become your flashcards.');return}startSession('swipe',xs)}
+
 /* session */
-const free=()=>L&&(L.mode==='review'||L.mode==='game');
+const free=()=>L&&(L.mode==='review'||L.mode==='game'||L.mode==='swipe');
 function startSession(mode,xs,node,game){daily();if(!xs.length)return;if(mode==='lesson'||mode==='test'){if(S.hearts<=0){noHearts();return}}
- const items=mode==='lesson'?buildLesson(xs):mode==='test'?buildTest(xs):mode==='game'?buildGame(game,xs):buildReview(xs);
- L={mode,game,node,items:items.map(q=>({...q,id:++qid})),i:0,wrong:new Set(),graded:new Set(),rq:new Set(),ok:0,n:0,t0:Date.now(),applied:false,end:false,hard:new Set()};
+ const items=mode==='lesson'?buildLesson(xs):mode==='test'?buildTest(xs):mode==='game'?buildGame(game,xs):mode==='swipe'?xs.map(x=>Q.swipe(x)):buildReview(xs);
+ L={mode,game,node,items:items.map(q=>({...q,id:++qid})),i:0,wrong:new Set(),graded:new Set(),rq:new Set(),ok:0,n:0,t0:Date.now(),applied:false,end:false,hard:new Set(),due:new Set(mode==='swipe'?dueL().map(x=>x.w):[])};
  $('ls').classList.add('on');document.body.style.overflow='hidden';renderQ()}
 const sent=(x,fill)=>esc(x.s).replace('___',fill?`<b class="hl">${esc(x.f||x.w)}</b>`:'<span class="blank" aria-label="blank"></span>');
 const optsH=q=>`<div class="opts${q.t==='se'?' two':''}">${q.opts.map((o,j)=>`<button class="opt" data-v="${esc(o.v)}"><span class="k">${j+1}</span><span>${esc(o.l)}</span></button>`).join('')}</div>`;
 const spk=w=>`<button class="spk" data-say="${esc(w)}" aria-label="Hear ${esc(w)}">${ICON.spk}</button>`;
 function hearts(){$('lH').textContent=free()?'Free':S.hearts}
-function renderQ(){const q=L.items[L.i],x=byW[q.w];L.sel=q.t==='se'?[]:null;L.done=false;
+function renderQ(){const q=L.items[L.i],x=byW[q.w];L.sel=q.t==='se'?[]:null;L.done=false;$('ls').classList.toggle('swm',q.t==='swipe');if(q.t==='swipe'){renderSwipe();return}
  $('bar').firstChild.style.width=(L.i/L.items.length*100)+'%';hearts();
  $('ft').className='';$('fb').innerHTML='';const go=$('go');go.className='btn';go.disabled=true;go.textContent='Check';
  let h='';
@@ -725,10 +850,10 @@ function matchTap(b){const a=L.m.a;SND.tap();
   if(!free()&&S.hearts<=0){L.done=true;L.n++;fbShow(false,'Out of hearts','')}}}
 function applySRS(){if(L.applied)return;L.applied=true;const n=Date.now();
  const q=qd();let nw=0;
- L.graded.forEach(w=>{if(L.mode==='game'&&box(w)===0)return;const r=rec(w);if(r.b===0)nw++;r.t=n;if(L.wrong.has(w)){r.x++;r.b=1;r.due=n}else if(L.hard.has(w)){r.c++;r.b=Math.max(1,r.b);r.due=n+IV[Math.max(1,r.b-1)]*DAY}else{r.c++;r.b=Math.min(6,r.b+1);r.due=n+IV[r.b]*DAY}});
- q.nw+=nw;if(L.mode==='review')q.rv+=L.graded.size;save()}
+ L.graded.forEach(w=>{if(L.mode==='game'&&box(w)===0)return;const r=rec(w);if(r.b===0)nw++;r.t=n;if(L.wrong.has(w)){r.x++;r.b=1;r.due=n}else if(L.mode==='swipe'&&!L.due.has(w)){r.c++}else if(L.hard.has(w)){r.c++;r.b=Math.max(1,r.b);r.due=n+IV[Math.max(1,r.b-1)]*DAY}else{r.c++;r.b=Math.min(6,r.b+1);r.due=n+IV[r.b]*DAY}});
+ q.nw+=nw;if(L.mode==='review'||L.mode==='swipe')q.rv+=L.graded.size;save()}
 function next(){if(L.end){close();return}if(!free()&&S.hearts<=0){applySRS();noHearts();return}L.i++;if(L.i>=L.items.length)finish();else renderQ()}
-function finish(){applySRS();const base={lesson:10,test:20,review:10,game:10}[L.mode],perfect=L.wrong.size===0,xp=base+(perfect?5:0),before=today();
+function finish(){applySRS();$('ls').classList.remove('swm');SW=null;const base={lesson:10,test:20,review:10,game:10,swipe:10}[L.mode],perfect=L.wrong.size===0,xp=base+(perfect?5:0),before=today();
  const acc=L.n?Math.round(L.ok/L.n*100):100,sec=Math.round((Date.now()-L.t0)/1000);
  addXP(xp);
  if(L.node)S.done[L.node.id]=true;
@@ -738,18 +863,18 @@ function finish(){applySRS();const base={lesson:10,test:20,review:10,game:10}[L.
  save();SND.win();L.end=true;
  const goal=before<S.goal&&today()>=S.goal;
  const unit=L.mode==='test'&&!!L.node;if(L.node)justDone=L.node.id;
- const title=L.mode==='game'?GN[L.game]+' done':unit?(course()&&course().id==='core'?'Unit complete':'Group complete'):{lesson:'Lesson complete',test:'Test passed',review:'Review done'}[L.mode];
+ const title=L.mode==='game'?GN[L.game]+' done':unit?(course()&&course().id==='core'?'Unit complete':'Group complete'):{lesson:'Lesson complete',test:'Test passed',review:'Review done',swipe:'Flashcards done'}[L.mode];
  $('bar').firstChild.style.width='100%';
  $('q').innerHTML=`<div class="fin"><svg class="medal" viewBox="0 0 120 120"><circle cx="60" cy="64" r="44" fill="#ffc23d"/><circle cx="60" cy="64" r="34" fill="#ffd970"/><path d="M60 40l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#e8452c"/><path d="M38 22l14 22M82 22L68 44" stroke="#5b3fd1" stroke-width="10" stroke-linecap="round"/></svg>${unit?'<span class="ubadge">'+ICON.crown.replace('<svg','<svg width="20" height="20" fill="currentColor"')+' Unit badge earned</span>':''}<h2>${title}</h2>
  <div class="tiles"><div class="tile"><b id="fxp">+0</b><span>XP${perfect?' with perfect bonus':''}</span></div><div class="tile"><b>${acc}%</b><span>Accuracy</span></div><div class="tile"><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b><span>Time</span></div></div>
  ${bonus?'<p><b>All four daily quests done. +20 bonus XP.</b></p>':''}
  ${goal?`<p>Daily goal reached. Streak now ${streakNow()} ${streakNow()===1?'day':'days'}.</p>`:''}
- ${L.wrong.size?`<p>${L.mode==='game'?'Missed':'Queued for review'}: ${[...L.wrong].map(esc).join(', ')}</p>`:''}
+ ${L.mode==='swipe'?`<p>${L.ok} known, ${L.wrong.size} to practice.</p>`:''}${L.wrong.size?`<p>${L.mode==='game'?'Missed':L.mode==='swipe'?'Due in Review now':'Queued for review'}: ${[...L.wrong].map(esc).join(', ')}</p>`:''}
  ${L.mode==='review'?'<p>You earned back a heart.</p>':''}</div>`;
  $('ft').className='';$('fb').innerHTML='';const go=$('go');go.className='btn';go.disabled=false;go.textContent='Continue';go.focus();
  setTimeout(()=>countUp($('fxp'),0,xp,700,'+'),RM()?0:350);buzz(unit?[20,60,20,60,40]:25);
  const md=$('q').querySelector('.medal');setTimeout(()=>{burst(md,unit?40:perfect?26:14,unit?220:150);if(unit)setTimeout(()=>burst(md,24,180),450)},RM()?0:420)}
-function close(){$('ls').classList.remove('on');document.body.style.overflow='';L=null;renderAll();enter($('v-'+view));if(view==='learn'&&justDone)setTimeout(()=>{const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})},250);justDone=null}
+function close(){$('ls').classList.remove('on','swm');SW=null;document.body.style.overflow='';L=null;renderAll();enter($('v-'+view));if(view==='learn'&&justDone)setTimeout(()=>{const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})},250);justDone=null}
 function noHearts(){modal('Out of hearts','Hearts refill to 5 each day. A review session wins one back right now and never costs hearts.',
  seen().length?[{l:'Review now',c:'vi',f:()=>{if(L)close();startSession('review',reviewList(false))}},{l:'Later',c:'gh',f:()=>{if(L)close()}}]:[{l:'OK',c:'gh',f:()=>{if(L)close()}}])}
 
@@ -810,7 +935,8 @@ const modeSeg=()=>`<div class="seg" role="group" aria-label="Appearance">${MODES
 function togglePM(on){const m=$('pm'),b=$('meB');on=on??m.classList.contains('hide');if(on){m.innerHTML=`<div class="who">${S.name&&SY.email?esc(S.name)+'<br><small style="font-weight:500;color:var(--mute)">'+esc(SY.email)+'</small>':SY.email?esc(SY.email):'Not signed in'}</div>${G()?'<button class="btn" id="pmsi">Sign in</button>':''}<h4>Appearance</h4>${modeSeg()}<h4>Color theme</h4>${swatches()}<button class="btn" id="pmp">Progress and settings</button>`;}m.classList.toggle('hide',!on);b.setAttribute('aria-expanded',on);b.classList.toggle('on',on||view==='me');document.documentElement.classList.toggle('pmo',on)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pm').classList.contains('hide'))togglePM(false)});
 const swatches=()=>`<div class="sw">${THEMES.map(t=>`<button data-th="${t.id}" class="${(S.theme||'indigo')===t.id?'on':''}" aria-pressed="${(S.theme||'indigo')===t.id}"><i><b style="background:${isDark()?t.d.p:t.p}"></b><b style="background:${isDark()?t.d.bg:t.bg}"></b><b style="background:${t.cta}"></b></i>${t.name}</button>`).join('')}</div>`;
-const IC={target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',sync:'<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/>',alert:'<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',bars:'<path d="M5 20v-6M10 20V9M15 20v-9M20 20V5"/>'};
+const swTop=()=>{const d=dueL();const x=d.length?d[0]:seen()[0];return x?x.w:''};
+const IC={cards:'<rect x="3" y="6" width="13" height="15" rx="2.5"/><path d="M8 3h10.5A2.5 2.5 0 0 1 21 5.5V16"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',sync:'<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/>',alert:'<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',bars:'<path d="M5 20v-6M10 20V9M15 20v-9M20 20V5"/>'};
 const ci=(n,c)=>`<span class="ci" style="--ic:${c}"><svg viewBox="0 0 24 24">${IC[n]}</svg></span>`;
 const HERO_ILL=`<svg class="ill" viewBox="0 0 160 140" aria-hidden="true"><path d="M80 36c-18-12-44-14-64-8v86c20-6 46-4 64 8z" fill="#fff" opacity=".95"/><path d="M80 36c18-12 44-14 64-8v86c-20-6-46-4-64 8z" fill="#fff" opacity=".8"/><path d="M80 36v86" stroke="var(--pd)" stroke-width="3"/><path d="M28 48c14-4 30-3 42 3M28 62c14-4 30-3 42 3M28 76c14-4 30-3 42 3M90 51c12-6 28-7 42-3M90 65c12-6 28-7 42-3M90 79c12-6 28-7 42-3" stroke="var(--p)" stroke-width="3" stroke-linecap="round" opacity=".35" fill="none"/><path d="M128 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--cta)"/><path d="M26 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--cta)"/><path d="M146 46l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff"/></svg>`;
 const MTN=`<svg class="mtn" viewBox="0 0 130 100" aria-hidden="true"><path d="M0 100L48 34l18 22 20-34 44 78z" fill="var(--p)" opacity=".55"/><path d="M48 34l-10 14 10-4 8 8 10-8z" fill="#fff" opacity=".9"/><path d="M86 22l-8 14 8-4 7 6z" fill="#fff" opacity=".9"/><path d="M86 22V4" stroke="#7a4b00" stroke-width="2"/><path d="M86 4l14 5-14 5z" fill="#ff7a1a"/></svg>`;
@@ -888,6 +1014,7 @@ function renderHome(){const h=new Date().getHours(),hi=h<12?'Good morning':h<18?
  $('hm').innerHTML=`<h2 class="ttl">${hi}${S.name?', '+esc(S.name):''}.</h2><p class="sub">${streakNow()?`${streakNow()}-day streak. `:''}${t>=S.goal?'Daily goal done. Extra XP still counts.':`${S.goal-t} XP to your daily goal.`}</p>
  <div class="hg">
  <div class="hero wide"><div><span class="tag">Continue learning</span>${nx?`<b>${esc(nx.c.name)} · ${esc(un.title)}</b><p>${esc(nx.n.lab)}: ${nx.n.ws.slice(0,5).map(esc).join(', ')}${nx.n.ws.length>5?'…':''}</p><div class="hbar"><div><i style="width:${up}%"></i></div>${up}%</div><button class="btn" data-home="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>${nx.n.k==='test'?'Take the test':'Continue lesson'}</button>`:G()&&course()?`<b>Unit 1 done. Nice work.</b><p>Sign in to unlock the other 11 units, Review and the Arcade. Your progress comes with you.</p>${LKB}`:`<b>${course()?'This course is complete':'Loading your course'}</b><p>Pick another course under Learn, or keep your words fresh in Review.</p><button class="btn" data-v2="learn">Open Learn</button>`}</div>${HERO_ILL}</div>
+ <div class="card wide swhome"><div class="swmini" aria-hidden="true"><i></i><i></i>${(t=>`<i style="--mf:${t.length>10?9:t.length>7?10.5:12.5}px">${t?esc(t):'?'}</i>`)(sn?swTop():'')}<em class="l">&#x2715;</em><em class="r">&#x2713;</em></div><div><div class="ch">${ci('cards','var(--vi)')}<h3>Flashcards</h3></div>${sn?`<p>Swipe through the ${sn===1?'word':sn+' words'} you've learned. Right if you know it, left if you don't. Tap a card to flip it.</p><button class="btn" data-swipe="1">${SWV.replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}Start flashcards</button>`:'<p>Finish your first lesson and its words turn into swipe cards here.</p>'}</div></div>
  ${w?`<div class="card wod"><div class="ch">${ci('cal','#e08a00')}<h3>Word of the day</h3></div><div class="iw">${esc(w.w)}${spk(w.w)}</div><p style="margin:4px 0 10px;color:var(--ink);max-width:70%">${esc(w.d)}</p>${w.mn?`<div class="mnem" style="max-width:85%"><b>Remember it</b><span>${esc(w.mn)}</span></div>`:''}${w.im?pic(w,'wodimg'):MTN}</div>`:''}
  <div class="card"><div class="ch">${ci('target','#e8452c')}<h3>Today's quests</h3><em style="margin-left:auto;font-style:normal;font-weight:800;color:var(--mute)">${QUESTS.filter(([k,n])=>q[k]>=n).length}/4</em></div><p>${q.bonus?'All done. You earned the 20 XP bonus.':'Finish all four for a 20 XP bonus.'}</p><div class="qs">${QUESTS.map(qrow).join('')}</div></div>
  <div class="card"><div class="ch">${ci('sync','var(--p)')}<h3>Review due</h3></div><p class="big">${d}<span style="font-size:calc(20px*var(--fs,1))"> ${d===1?'word':'words'}</span></p><p>${sn?(d?'Due now. Reviews never cost hearts.':'Nothing due. Practice anyway to lock words in.'):'Finish a lesson to start your review queue.'}</p>${sn?(G()?LKB:'<button class="btn" data-act="rev">Start review</button>'):''}</div>
@@ -933,7 +1060,7 @@ function renderSide(){const d=dueL().length,t=today(),sn=seen().length,ms=words.
 const HOW=[['Get it right','The word moves up a level and comes back later. Gaps grow from 1 day to 3, 7, 16, 35 and 90 days.'],['Miss it','The word drops to level 1 and is due again right away.'],['Mastered','Level 5 and up. You have recalled it correctly across weeks.']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
 function renderReview(){const sn=seen(),d=dueL();
  if(!sn.length){$('rv').innerHTML=`<h2 class="ttl">Review</h2><p class="sub">Nothing to review yet. Finish your first lesson and the words you meet will start showing up here on a schedule.</p><div class="how">${HOW}</div>`;return}
- $('rv').innerHTML=`<h2 class="ttl">Review</h2><div class="rc"><div><p class="big">${d.length}</p><p>${d.length===1?'word is':'words are'} due now</p></div><div class="row"><button class="btn" data-act="rev">${d.length?'Start review':'Practice anyway'}</button><button class="btn gh" data-act="weak">Drill weakest words</button></div><p style="opacity:.9;font-size:calc(14px*var(--fs,1))">Reviews pull from every course, never cost hearts, and finishing one wins a heart back.</p></div>
+ $('rv').innerHTML=`<h2 class="ttl">Review</h2><div class="rc"><div><p class="big">${d.length}</p><p>${d.length===1?'word is':'words are'} due now</p></div><div class="row"><button class="btn" data-act="rev">${d.length?'Start review':'Practice anyway'}</button><button class="btn gh" data-act="weak">Drill weakest words</button><button class="btn gh" data-swipe="1">Swipe flashcards</button></div><p style="opacity:.9;font-size:calc(14px*var(--fs,1))">Reviews pull from every course, never cost hearts, and finishing one wins a heart back.</p></div>
  ${d.length?`<div class="chips">${d.slice(0,40).map(x=>`<span>${esc(x.w)}</span>`).join('')}</div>`:''}
  <div class="sec"><h3>Your trouble words</h3>${(()=>{const tr=trouble();return tr.length?`<p class="sub" style="margin:0 0 10px">Words you have missed two or more times and not yet mastered.</p><ul class="trl">${tr.slice(0,12).map(x=>`<li><span><b>${esc(x.w)}</b> <span style="color:var(--mute)">${esc(sd(x).toLowerCase())}</span></span><em>${S.words[x.w].x} misses</em></li>`).join('')}</ul><button class="btn" data-act="trouble">Start targeted practice</button>`:'<p class="sub" style="margin:0">None yet. A word lands here after you miss it twice.</p>'})()}</div>
  <div class="sec"><h3>How spacing works</h3><div class="how">${HOW}</div></div>`}
@@ -993,6 +1120,7 @@ document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('#lkg')){closeLock();$('gg').click();return}
  if($('pm')&&!$('pm').classList.contains('hide')&&!t.closest('#pm'))togglePM(false);
  const gb=t.closest('[data-game]');if(gb){if(G()){openLock('play');return}startGame(gb.dataset.game);return}
+ if(t.closest('[data-swipe]')){startSwipe();return}
  const hg=t.closest('[data-home]');if(hg){const nx=nextNode();if(nx)openNode(nx.i);return}
  const tb=t.closest('#ct button');if(tb){S.course=tb.dataset.c;save();renderPath();window.scrollTo(0,0);setTimeout(toCur,30);return}
  const nd=t.closest('.node');if(nd){openNode(+nd.dataset.n);return}
@@ -1001,6 +1129,7 @@ document.addEventListener('click',e=>{const t=e.target;
  const sp=t.closest('[data-say]');if(sp){e.preventDefault();say(sp.dataset.say);return}
  if(!L||!t.closest('#q'))return;
  if(L.done)return;const q=L.items[L.i];
+ if(q.t==='swipe'){if(t.closest('#swhelp')){stopDemo();$('swc').classList.remove('flip');swDemo();return}const sb=t.closest('[data-sw]');if(sb){swOut(sb.dataset.sw==='r'?1:-1);return}if(t.closest('#swc')){if(SW&&SW.moved){SW.moved=false;return}swFlip()}return}
  if(q.t==='flash'){const fr=t.closest('[data-r]');if(fr&&L.flip){gradeFlash(fr.dataset.r);return}if(t.closest('#fc'))flip();return}
  const o=t.closest('.opt');if(o){const v=o.dataset.v;SND.tap();
   if(q.t==='se'){const k=L.sel.indexOf(v);if(k>=0)L.sel.splice(k,1);else{if(L.sel.length>=2)L.sel.shift();L.sel.push(v)}$('q').querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',L.sel.includes(b.dataset.v)));$('go').disabled=L.sel.length!==2}
@@ -1012,6 +1141,7 @@ $('wq').oninput=()=>{wlim=150;renderWords()};
 $('wc').onchange=e=>{S.wc=e.target.value;wlim=150;save();renderWords()};
 $('wm').onclick=()=>{wlim+=150;renderWords()};
 document.addEventListener('keydown',e=>{if(!L||$('md').classList.contains('on'))return;
+ const sq=!L.end&&L.items[L.i];if(sq&&sq.t==='swipe'){if(e.key==='ArrowRight'){e.preventDefault();swOut(1);return}if(e.key==='ArrowLeft'){e.preventDefault();swOut(-1);return}if((e.key===' '||e.key==='Enter')&&!e.target.closest('button:not(#swc)')){e.preventDefault();swFlip();return}}
  if(e.key==='Enter'){if(!$('go').disabled){e.preventDefault();$('go').click()}return}
  if(e.target.tagName==='INPUT')return;
  const n=+e.key;if(n>=1&&n<=9){const b=$('q').querySelectorAll('.opt,.mt')[n-1];if(b&&!b.disabled)b.click()}
