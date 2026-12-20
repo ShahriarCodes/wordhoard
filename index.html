@@ -87,7 +87,8 @@ main{max-width:1060px;margin:0 auto;padding:12px max(16px,4vw) 120px}
 .node.open:not(.cur){background:var(--bg);color:var(--c);border:4px solid var(--c)}
 .node.lock{background:var(--lock);box-shadow:0 7px 0 var(--lockd);color:var(--mute)}
 .node:active{transform:translateY(5px);box-shadow:0 2px 0 var(--cd)}
-.node.cur{outline:7px solid color-mix(in srgb,var(--c) 28%,transparent);outline-offset:6px}
+/* ring around the current lesson: centered on the face plus its 7px 3D edge */
+.node.cur{position:relative;margin-bottom:14px}.node.cur::before{content:'';position:absolute;inset:-13px -13px -20px;border-radius:50%;border:7px solid color-mix(in srgb,var(--c) 28%,transparent);pointer-events:none}
 .bub{position:absolute;bottom:calc(100% + 18px);background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:800;padding:6px 16px;border-radius:12px;animation:bob 1.6s ease-in-out infinite;white-space:nowrap}
 .bub::after{content:'';position:absolute;left:50%;top:100%;border:8px solid transparent;border-top-color:var(--line);transform:translateX(-50%)}
 @keyframes bob{50%{transform:translateY(-5px)}}
