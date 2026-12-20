@@ -789,15 +789,17 @@ const isDark=()=>S.mode==='dark'||(S.mode==='auto'&&!!MQ&&MQ.matches);
 function applyTheme(){if(S.theme==='midnight'){S.theme='indigo';S.mode='dark'}
  const t=THEMES.find(x=>x.id===S.theme)||THEMES[0],dk=isDark(),c=dk?{...t,...t.d}:t,r=document.documentElement,st=r.style;
  ['p','pd','vi','side','hero','cta','ctad','ctaink','bg','line','panel'].forEach(k=>st.setProperty('--'+k,c[k]));
- st.setProperty('--vid',c.pd);r.dataset.theme=dk?'dark':'light';
+ st.setProperty('--vid',shade(c.vi));r.dataset.theme=dk?'dark':'light';
  if(dk){st.setProperty('--card',c.card);st.setProperty('--vibg',c.vibg)}
  else{st.removeProperty('--card');st.setProperty('--vibg',`color-mix(in srgb,${t.vi} 14%,#fff)`)}
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?c.bg:t.p;
  st.setProperty('--fs',FS[S.fs??2]??1);saveUI(t)}
 /* text size steps, middle one is the normal size */
 const FS=[.85,.92,1,1.1,1.2],FSL=['Smallest','Small','Normal','Large','Largest'];
+/* darker shade of a hex color, used for the 3D bottom edge of accent buttons */
+const shade=(h,f=.68)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
 const KV=['p','pd','vi','side','hero','cta','ctad','ctaink','bg','line','panel'];
-function saveUI(t){const d={...t,...t.d},l={},k={};KV.forEach(x=>{l[x]=t[x];k[x]=d[x]});l.vid=t.pd;k.vid=d.pd;l.vibg=`color-mix(in srgb,${t.vi} 14%,#fff)`;k.card=d.card;k.vibg=d.vibg;l.meta=t.p;k.meta=d.bg;
+function saveUI(t){const d={...t,...t.d},l={},k={};KV.forEach(x=>{l[x]=t[x];k[x]=d[x]});l.vid=shade(t.vi);k.vid=shade(d.vi);l.vibg=`color-mix(in srgb,${t.vi} 14%,#fff)`;k.card=d.card;k.vibg=d.vibg;l.meta=t.p;k.meta=d.bg;
  try{localStorage.setItem('greprep-ui',JSON.stringify({t:t.id,m:S.mode||'light',fs:FS[S.fs??2]??1,fi:S.fs??2,l,d:k}))}catch(e){}}
 /* before the account loads, use what this device last showed instead of the defaults */
 function deviceUI(){try{const u=JSON.parse(localStorage.getItem('greprep-ui')||'null');if(u){if(u.t)S.theme=u.t;if(u.m)S.mode=u.m;if(u.fi!=null)S.fs=u.fi}}catch(e){}}
