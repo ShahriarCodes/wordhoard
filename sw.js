@@ -1,6 +1,6 @@
 // App files are fetched network first with the browser cache bypassed, so a normal reload shows the newest push.
 // The cache below is only the offline fallback. Bump the name when the list of files changes.
-const CACHE = 'greprep-v10';
+const CACHE = 'greprep-v11';
 const FILES = ['./', 'index.html', 'data/core.json', 'data/games.json', 'gregmat.json', 'cloud.js', 'firebase-config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 // Only these other hosts get cached (Firebase SDK files and fonts). Firebase data traffic is never cached.
 const CDN = ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
