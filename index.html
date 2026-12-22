@@ -348,10 +348,10 @@ textarea{width:100%;min-height:90px;font-size:calc(14px*var(--fs,1));padding:10p
 .swf .iw{justify-content:center;margin:0;overflow-wrap:anywhere}
 .swf .pos{margin:0;color:var(--mute);font-weight:700}
 .swf .hint{margin:6px 0 0}
-.swb{transform:rotateY(180deg);overflow:auto;overscroll-behavior:contain;background:color-mix(in srgb,var(--p) 10%,var(--card,var(--bg)));padding:20px;display:flex;flex-direction:column;gap:12px}
+.swb{transform:rotateY(180deg);overflow:auto;touch-action:pan-y;overscroll-behavior:contain;background:color-mix(in srgb,var(--p) 10%,var(--card,var(--bg)));padding:20px;display:flex;flex-direction:column;gap:12px}
 .swb .iw{font-size:calc(30px*var(--fs,1));margin:0;gap:10px}
 .swb .pos{margin:-8px 0 0;color:var(--mute);font-weight:700}
-.swb .fcimg{width:min(100%,260px);margin:0 auto;flex:none}
+.swb .fcimg{width:min(100%,260px);margin:0 auto;flex:none;pointer-events:none;-webkit-user-drag:none}
 .swb .idef{margin:0;font-size:calc(19px*var(--fs,1))}
 .swb .sent{margin:0;font-size:calc(16px*var(--fs,1));background:var(--card,var(--bg))}
 .swb .lab{font-weight:800;font-size:calc(13px*var(--fs,1));text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 6px}
@@ -754,7 +754,7 @@ function renderSwipe(){const it=L.items,i=L.i;
  <div class="swbtn"><button class="btn swno" data-sw="l">${SWX}Don't know</button><button class="btn swok" data-sw="r">${SWV}Know it</button></div>
  <p class="hint swkb">Keys: left arrow for don't know, right arrow for know it, space to flip</p></div>`;
  SW={on:false,moved:false,busy:false,dx:0,demo:null};
- const c=$('swc');c.addEventListener('pointerdown',swDown);c.addEventListener('pointermove',swMove);c.addEventListener('pointerup',swEnd);c.addEventListener('pointercancel',swEnd);
+ const c=$('swc');c.addEventListener('pointerdown',swDown);c.addEventListener('pointermove',swMove);c.addEventListener('pointerup',swEnd);c.addEventListener('pointercancel',swEnd);c.addEventListener('dragstart',e=>e.preventDefault());
  let seenDemo=false;try{seenDemo=!!localStorage.getItem(SWK)}catch(e){}
  if(!seenDemo)setTimeout(()=>{if(SW&&$('swc')===c)swDemo()},450)}
 function swPos(dx,flat){const c=$('swc');if(!c)return;c.style.transform=dx?`translateX(${dx}px) rotate(${flat?0:dx/16}deg)`:'';
