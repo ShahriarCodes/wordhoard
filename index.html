@@ -37,6 +37,9 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 try{const u=JSON.parse(localStorage.getItem('greprep-ui')||'null');if(u){const r=document.documentElement,dk=u.m==='dark'||(u.m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches),v=dk?u.d:u.l;
  for(const k in v)if(v[k])r.style.setProperty('--'+k,v[k]);r.dataset.theme=dk?'dark':'light';if(u.fs)r.style.setProperty('--fs',u.fs);
  const mt=document.querySelector('meta[name=theme-color]');if(mt&&v.meta)mt.content=v.meta}}catch(e){}
+/* Side pane: full, or a slim rail of icons. Uses the choice saved on this device; until there is one, tablets held upright start slim. */
+(()=>{const r=document.documentElement,q=matchMedia('(max-width:919px)'),set=()=>{let s=null;try{s=localStorage.getItem('greprep-nav')}catch(e){}r.dataset.nav=s==='rail'||s==='full'?s:q.matches?'rail':'full';window.navUI?.()};
+ set();q.addEventListener?.('change',set)})();
 </script>
 </head>
 <body>
@@ -53,7 +56,7 @@ try{const u=JSON.parse(localStorage.getItem('greprep-ui')||'null');if(u){const r
 .meb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .meb.on{border-color:var(--red);color:var(--red)}
 @media(max-width:520px){#top{gap:10px;padding:8px 14px}#top h1{font-size:20px}.chip{font-size:calc(15px*var(--fs,1));gap:4px}.chip svg{width:22px;height:22px}.meb{width:40px;height:40px}}
-@media(min-width:920px){body{padding-left:232px}#top h1{visibility:hidden}}
+@media(min-width:920px),(min-width:768px) and (min-height:600px){body{padding-left:232px}#top h1{visibility:hidden}}
 </style>
 <header id="top">
   <h1>GRE Prep BD</h1>
@@ -244,7 +247,7 @@ textarea{width:100%;min-height:90px;font-size:calc(14px*var(--fs,1));padding:10p
 #nav button.on{color:var(--red)}
 .nlogo{display:none}
 #nav .dsk{display:none}
-@media(min-width:920px){#nav{top:0;right:auto;width:232px;flex-direction:column;justify-content:flex-start;gap:6px;border-top:0;border-right:2px solid var(--line);padding:18px 14px}
+@media(min-width:920px),(min-width:768px) and (min-height:600px){#nav{top:0;right:auto;width:232px;flex-direction:column;justify-content:flex-start;gap:6px;border-top:0;border-right:2px solid var(--line);padding:18px 14px}
  .nlogo{display:block;font-size:28px;font-weight:800;color:var(--red);letter-spacing:-.5px;padding:0 12px 16px}
  #nav button,#nav .dsk{display:flex;flex:none;flex-direction:row;gap:14px;font-size:calc(16px*var(--fs,1));padding:10px 14px;border-radius:14px;min-height:54px;border:2px solid transparent}
  #nav button.on{background:color-mix(in srgb,var(--red) 10%,transparent);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
@@ -252,8 +255,32 @@ textarea{width:100%;min-height:90px;font-size:calc(14px*var(--fs,1));padding:10p
  main{padding-bottom:60px}}
 #dueB{position:absolute;top:4px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:calc(12px*var(--fs,1));border-radius:99px;padding:0 6px;min-width:20px;text-align:center}
 </style>
-<nav id="nav">
-  <div class="nlogo"><span id="lg"></span>GRE Prep BD</div>
+<style>
+/* side pane toggle: tablets and desktops only, phones keep the bottom bar */
+#nvT,.nhd{display:none}
+@media(min-width:920px),(min-width:768px) and (min-height:600px){
+ #nav .nhd{display:flex;align-items:center;gap:6px;padding:0 0 14px 4px}
+ #nav .nlogo{padding:0;gap:7px;font-size:19px!important}
+ #nav .nlogo svg{width:26px;height:26px;display:block}
+ #nav #nvT{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:0;border:0;border-radius:12px;background:none;color:#fff;cursor:pointer;padding:0}
+ #nav #nvT:hover{background:rgb(255 255 255/.14)}
+ #nvT:focus-visible,#nav button:focus-visible{outline:3px solid var(--cta);outline-offset:-3px}
+ #nav{overflow:hidden auto;scrollbar-width:none;transition:width .18s ease-out}
+ body{transition:padding-left .18s ease-out}
+ html[data-nav=rail] body{padding-left:88px}
+ html[data-nav=rail] #top h1{visibility:visible}
+ html[data-nav=rail] #nav{width:88px;padding-left:8px;padding-right:8px}
+ html[data-nav=rail] #nav .nhd{padding-left:14px}
+ html[data-nav=rail] #nav .nlogo{display:none!important}
+ html[data-nav=rail] #nav button[data-v]{flex-direction:column;justify-content:center;gap:3px;padding:8px 2px;min-height:60px;font-size:calc(12px*var(--fs,1))}
+ html[data-nav=rail] #nav #dueB{position:absolute!important;top:3px;left:calc(50% + 6px);margin:0}
+ html[data-nav=rail] #nav .nlk{position:absolute;top:3px;left:calc(50% + 8px);margin:0;width:20px;height:20px;background:rgb(255 255 255/.2)}
+ html[data-nav=rail] #nav .nlk::before{width:11px;height:11px}
+}
+@media(max-width:919px) and (min-height:600px){html[data-nav=full] .hg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav id="nav" aria-label="Main">
+  <div class="nhd"><button id="nvT" type="button" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button><div class="nlogo"><span id="lg"></span>GRE Prep BD</div></div>
   <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button data-v="learn"><svg viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h12v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/></svg>Learn</button>
   <button data-v="review"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg>Review<span id="dueB" class="hide"></span><i class="nlk" aria-hidden="true"></i></button>
@@ -492,7 +519,7 @@ body{background:var(--bg)}
 .fl .a{fill:#ff7a1a}.fl .b{fill:#ffc93c}
 .btn.cta{background:var(--cta);color:var(--ctaink);box-shadow:0 4px 0 var(--ctad)}
 #nav{background:var(--card)}
-@media(min-width:920px){
+@media(min-width:920px),(min-width:768px) and (min-height:600px){
  #nav{background:var(--side);border-right:0;color:#fff}
  .nlogo{color:#fff!important;display:flex!important;align-items:center;gap:10px}
  #nav button{color:rgb(255 255 255/.72)}
@@ -593,7 +620,7 @@ body.gated{overflow:hidden}
 .nlk{display:none;width:24px;height:24px;border-radius:50%;margin-left:auto;margin-right:4px;background:rgb(255 255 255/.1);place-items:center;flex:none}
 .nlk::before{content:"";width:12px;height:12px;background:currentColor;opacity:.85;-webkit-mask:var(--lkm) center/contain no-repeat;mask:var(--lkm) center/contain no-repeat}
 body.guest .nlk{display:grid}
-@media(max-width:919px){body.guest .nlk{position:absolute;top:2px;right:calc(50% - 34px);margin:0;width:20px;height:20px;background:var(--panel);box-shadow:0 0 0 2px var(--bg)}body.guest .nlk::before{width:11px;height:11px}#nav button{position:relative}}
+@media(max-width:767px),(max-width:919px) and (max-height:599px){body.guest .nlk{position:absolute;top:2px;right:calc(50% - 34px);margin:0;width:20px;height:20px;background:var(--panel);box-shadow:0 0 0 2px var(--bg)}body.guest .nlk::before{width:11px;height:11px}#nav button{position:relative}}
 #lockov{position:fixed;z-index:45;inset:0;display:grid;place-items:center;padding:20px;background:rgb(20 12 60/.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #lockov:not(.hide) .lc{animation:pop .35s ease-out both}
 #lockov .lc{max-width:400px;width:100%;background:var(--card);border-radius:26px;padding:28px 24px;box-shadow:0 20px 50px rgb(40 20 120/.2);display:grid;gap:12px;text-align:center}
@@ -1100,16 +1127,21 @@ function renderMe(){const sn=seen().length,ms=words.filter(x=>box(x.w)>=5).lengt
  $('br').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));if(!o||typeof o.words!=='object')throw 0;S=Object.assign(blank(),o);S.reset=Date.now();daily();save();renderAll();toast('Progress restored')}catch(e){toast('That code did not work')}};
  $('bx').onclick=()=>modal('Reset everything?','Streak, XP and every word level go back to zero. This cannot be undone.',[{l:'Keep my progress',c:'gh'},{l:'Reset',f:()=>{S=blank();S.reset=Date.now();daily();save();renderAll();toast('Progress reset')}}])}
 function renderAll(){daily();applyTheme();head();if(!COURSES.length&&$('boot'))return;if(view==='home')renderHome();if(view==='play')renderPlay();if(view==='learn'){renderPath();renderSide()}if(view==='review')renderReview();if(view==='words')renderWords();if(view==='me')renderMe()}
-function show(v){if(G()&&LOCKV.includes(v)){openLock(v);return}view=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('meB').classList.toggle('on',v==='me');window.scrollTo(0,0);wlim=150;renderAll();enter($('v-'+v));if(v==='learn')toCur()}
+function show(v){if(G()&&LOCKV.includes(v)){openLock(v);return}view=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('meB').classList.toggle('on',v==='me');window.scrollTo(0,0);wlim=150;renderAll();enter($('v-'+v));if(v==='learn')toCur()}
 function toCur(){const c=document.querySelector('.node.cur');if(c&&c.getBoundingClientRect().top>innerHeight*.7)c.scrollIntoView({block:'center'})}
 function openNode(i){const c=course(),n=c&&c.nodes[i];if(!n)return;if(gLock(c,i)){openLock('learn');return}if(!unlocked(c,i)){toast('Finish the step before this one to open it');return}
  const un=c.units[n.ui],lab=`${un.title}, ${n.lab.toLowerCase()}`;
  const body=(n.k==='test'?`${n.ws.length>12?'12 of these words, picked at random, ':'All these words '}in harder formats. `:'')+n.ws.map(esc).join(', ');
  modal(lab,body,[{l:(S.done[n.id]?'Practice again':'Start')+` +${n.k==='test'?20:10} XP`,f:()=>startSession(n.k,n.ws.map(w=>byW[w]),n)},{l:'Not now',c:'gh'}])}
 
+/* side pane: the hamburger switches between full and slim, remembered per device */
+window.navUI=()=>{const b=$('nvT'),full=document.documentElement.dataset.nav==='full';b.setAttribute('aria-expanded',full);b.setAttribute('aria-label',b.title=full?'Collapse menu':'Expand menu')};
+navUI();
+
 /* events */
 document.addEventListener('click',e=>{const t=e.target;
- const nb=t.closest('#nav button,[data-v2]');if(nb){show(nb.dataset.v||nb.dataset.v2);if(nb.dataset.tt)setTimeout(()=>{const e=$('thm');if(e)e.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})},60);return}
+ if(t.closest('#nvT')){const r=document.documentElement,v=r.dataset.nav==='full'?'rail':'full';r.dataset.nav=v;try{localStorage.setItem('greprep-nav',v)}catch(e){}navUI();return}
+ const nb=t.closest('#nav button[data-v],[data-v2]');if(nb){show(nb.dataset.v||nb.dataset.v2);if(nb.dataset.tt)setTimeout(()=>{const e=$('thm');if(e)e.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})},60);return}
  const md=t.closest('[data-mode]');if(md){S.mode=md.dataset.mode;save();applyTheme();document.querySelectorAll('[data-mode]').forEach(b=>{const on=b.dataset.mode===S.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('.sw').forEach(s=>s.outerHTML=swatches());return}
  const th=t.closest('[data-th]');if(th){S.theme=th.dataset.th;save();applyTheme();document.querySelectorAll('[data-th]').forEach(b=>{const on=b===th;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return}
  if(t.closest('#meB')){togglePM();return}
